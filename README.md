@@ -1,0 +1,75 @@
+# rosensweig-frozen-transport
+
+Topological colloid transport above a **frozen (cured) Rosensweig spike lattice** — a theory study.
+
+A ferrofluid Rosensweig lattice that is solidified in its field becomes a self-assembled periodic
+magnetic pattern. Paramagnetic colloids above it can be moved by slow loops of a uniform external
+field. This repository holds a first-harmonic model of that system, the symmetry analysis, and the
+scripts that reproduce every figure and table.
+
+Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon-commits/rosensweig-lattice-dynamics) (paper I, phonons of the liquid spike lattice) and
+[`rosensweig-wave-crystal`](https://github.com/cywon-commits/rosensweig-wave-crystal) (paper II, wave crystal and Θ topology).
+
+## Main results
+
+1. **Hard vs soft pattern are different topological classes.** With the colloid energy
+   $U\propto-\sum_i\mathrm{Re}[w_i\mu_i e^{-i\mathbf G_i\cdot\mathbf r}]$ (drive $w_i$, pattern $\mu_i$),
+   a purely induced (superparamagnetic, soft) pattern makes $U$ exactly even in $\mathbf H_0$:
+   the control space is $RP^2$ instead of $S^2$. Since $\pi_1(RP^2)=\mathbb Z_2$ cannot map onto the
+   torsion-free displacement group, singular objects in control space are topologically forced.
+2. **Where the singular objects sit.** Hard (remanent) pattern: a wide bistable cap around the south pole
+   (B/C sublattice degeneracy lifted only at third order, $\propto\cos3\gamma$). Soft pattern: three
+   point-like lenses on the equator at $\gamma=60°k$, half-width $\gamma_c=2.05°$ from
+   $(1-s^2)^2=16s,\ \tan\gamma_c=s/\sqrt3$. Mixed pattern: lenses on the latitude
+   $\cos\beta^*=-1/[(1+\kappa)\rho]$ (exact).
+3. **Integer step at $\rho\kappa=\chi_\perp H_0/M_r=1$.** A vertical-plane field rotation moves the
+   colloid by one lattice vector (hard) or two (soft, one per half turn). The step happens where the
+   pattern magnetization vanishes at the south pole — a "gap closing" of the landscape — so the drive
+   amplitude alone switches the class of a partially remanent pattern.
+4. **Smooth pump (soft pattern, paramagnetic colloid).** A small field loop around one lens moves the
+   colloid by one nearest-neighbour vector without crossing any bistable region.
+5. **Dislocations are quantized sinks / sources.** With Burgers vector $\mathbf b$ and transport
+   vector $\mathbf D$, particles collected at the core per loop $=(\mathbf b\times\mathbf D)\cdot\hat z/A_c$
+   (full occupancy); transparent for $\mathbf D\parallel\mathbf b$. The three lens loops therefore read
+   out the Burgers vector of every dislocation in a frozen polycrystal.
+6. **Robustness.** Unchanged with the $|\mathbf h|^2$ term (pattern/drive field up to 0.6) and with a
+   second height harmonic (lenses stay on the equator, widen to 12–20°). Diamagnetic colloids swap the
+   degenerate-phase sets ($\Phi\to\Phi+\pi$): the lenses disappear and the soft case becomes hysteretic.
+
+The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
+
+## Layout
+
+```
+src/frt/model.py       first-harmonic pattern, minima search, dislocation (Pattern), |h|^2 + 2nd harmonic energy
+src/frt/transport.py   field loops, adiabatic overdamped transport
+src/frt/lens.py        closed-form lens latitude and half-width
+scripts/01_control_space_maps.py   fig1  (~45 s)
+scripts/02_rho_transition.py       fig2, data/transport_vs_rho.csv, great_circle_sectors.csv, lens_geometry.csv (~10 min)
+scripts/03_soft_pump.py            fig3, data/lens_loops.csv (~20 s)
+scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)
+scripts/05_robustness.py           data/robustness.csv (~3 min)
+figures/   committed figures
+data/      small result tables (CSV)
+cache/     regenerable intermediates (git-ignored)
+```
+
+## Reproduce
+
+```bash
+pip install -r requirements.txt
+python scripts/01_control_space_maps.py   # each script is independent and deterministic
+```
+
+## Conventions
+
+$|\mathbf G_i|=1$, lattice constant $a=4\pi/\sqrt3$, $\mathbf a_1=2\pi(1,1/\sqrt3)$, $\mathbf a_2=2\pi(0,2/\sqrt3)$.
+$\rho=\chi H_0/M_r$, $\kappa=\chi_\perp/\chi_\parallel$; the drive direction is $(\beta,\gamma)$ (polar, azimuth).
+Dislocation phases $\theta_i=\mathbf G_i\cdot\mathbf r+(\mathbf G_i\cdot\mathbf b/2\pi)\varphi$, core amplitude $\tanh(r/\xi)$.
+
+## Limits
+
+First-harmonic, linear-response model; colloids do not interact; the stray field is evaluated in the
+local plane-wave form near the dislocation core. The exact correspondence of the hard limit with the
+hexagonal-pattern results of Loehr et al., *Nat. Commun.* 7, 11745 (2016) has not yet been checked
+against the paper.

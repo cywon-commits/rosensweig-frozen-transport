@@ -36,6 +36,14 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
    second height harmonic (lenses stay on the equator, widen to 12–20°). Diamagnetic colloids swap the
    degenerate-phase sets ($\Phi\to\Phi+\pi$): the lenses disappear and the soft case becomes hysteretic.
 
+7. **Excluded volume turns the sink into a clog.** The core holds only 4–5 colloids; afterwards a
+   compressed single-file queue (density $\rho_j=a/\sigma$ per site) grows upstream at the
+   Rankine–Hugoniot rate $f\rho_j/(\rho_j-f)$ per loop (fitted 2.50 vs 2.50, 1.49 vs 1.54 at $f=1$).
+   At $f=0.5$ part of the excess slips into vacancies of the neighbouring rows.
+8. **Grain boundaries.** A low-angle boundary (dislocation array) is a line sink: +1 per dislocation per
+   loop, transparent for $\mathbf D\parallel\mathbf b$. A high-angle boundary is an orientation filter:
+   a lens loop of radius $r_L$ stops transport into grains misoriented by $\theta\gtrsim r_L$.
+
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
 ## Layout
@@ -49,6 +57,9 @@ scripts/02_rho_transition.py       fig2, data/transport_vs_rho.csv, great_circle
 scripts/03_soft_pump.py            fig3, data/lens_loops.csv (~20 s)
 scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)
 scripts/05_robustness.py           data/robustness.csv (~3 min)
+scripts/06_exclusion_clog.py       fig5, data/exclusion_clog*.csv (~6 min; needs script 04's cache)
+scripts/07_grain_boundaries.py     fig6, data/grain_boundary_*.csv (~4 min)
+src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 figures/   committed figures
 data/      small result tables (CSV)
 cache/     regenerable intermediates (git-ignored)
@@ -69,7 +80,8 @@ Dislocation phases $\theta_i=\mathbf G_i\cdot\mathbf r+(\mathbf G_i\cdot\mathbf 
 
 ## Limits
 
-First-harmonic, linear-response model; colloids do not interact; the stray field is evaluated in the
+First-harmonic, linear-response model; colloid interactions are at most a soft excluded volume
+(no dipolar forces); the stray field is evaluated in the
 local plane-wave form near the dislocation core. The exact correspondence of the hard limit with the
 hexagonal-pattern results of Loehr et al., *Nat. Commun.* 7, 11745 (2016) has not yet been checked
 against the paper.

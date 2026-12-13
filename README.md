@@ -44,6 +44,13 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
    loop, transparent for $\mathbf D\parallel\mathbf b$. A high-angle boundary is an orientation filter:
    a lens loop of radius $r_L$ stops transport into grains misoriented by $\theta\gtrsim r_L$.
 
+9. **Induced dipoles.** By the $\sigma_vT$ symmetry the lens-loop transport is perpendicular to the
+   in-plane moments. A fully occupied pinned lattice feels no net dipolar force, so lockstep transport
+   survives up to $\Lambda=U_{dd}(a)/U_0\approx0.1$ (linear threshold 0.080–0.132 along the loop);
+   beyond, a finite-$q$ instability pairs the colloids head-to-tail along $\hat{\mathbf H}_\parallel$
+   and transport stops. For a soft pattern $\Lambda\simeq\chi_bV/(4\pi a^3\varepsilon)$ does not depend
+   on the drive amplitude. A dislocation sink nucleates the collapse already at $\Lambda=0.1$.
+
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
 ## Layout
@@ -59,7 +66,10 @@ scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 mi
 scripts/05_robustness.py           data/robustness.csv (~3 min)
 scripts/06_exclusion_clog.py       fig5, data/exclusion_clog*.csv (~6 min; needs script 04's cache)
 scripts/07_grain_boundaries.py     fig6, data/grain_boundary_*.csv (~4 min)
+scripts/08_dipolar.py              data/dipolar_*.csv, then fig7 via 08b (~20 min)
+scripts/08b_plot_dipolar.py        redraw fig7 from the saved data (seconds)
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
+src/frt/dipolar.py     induced dipolar interaction between colloids
 figures/   committed figures
 data/      small result tables (CSV)
 cache/     regenerable intermediates (git-ignored)
@@ -80,8 +90,8 @@ Dislocation phases $\theta_i=\mathbf G_i\cdot\mathbf r+(\mathbf G_i\cdot\mathbf 
 
 ## Limits
 
-First-harmonic, linear-response model; colloid interactions are at most a soft excluded volume
-(no dipolar forces); the stray field is evaluated in the
+First-harmonic, linear-response model; colloid interactions are a soft excluded volume and induced
+point dipoles along the drive (no field from neighbouring colloids acting back on the pattern); the stray field is evaluated in the
 local plane-wave form near the dislocation core. The exact correspondence of the hard limit with the
 hexagonal-pattern results of Loehr et al., *Nat. Commun.* 7, 11745 (2016) has not yet been checked
 against the paper.

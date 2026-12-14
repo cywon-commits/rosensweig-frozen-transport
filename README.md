@@ -33,7 +33,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
    (full occupancy); transparent for $\mathbf D\parallel\mathbf b$. The three lens loops therefore read
    out the Burgers vector of every dislocation in a frozen polycrystal.
 6. **Robustness.** Unchanged with the $|\mathbf h|^2$ term (pattern/drive field up to 0.6) and with a
-   second height harmonic (lenses stay on the equator, widen to 12–20°). Diamagnetic colloids swap the
+   second height harmonic up to $\eta\approx0.15$ (see result 11 for larger $\eta$). Diamagnetic colloids swap the
    degenerate-phase sets ($\Phi\to\Phi+\pi$): the lenses disappear and the soft case becomes hysteretic.
 
 7. **Excluded volume turns the sink into a clog.** The core holds only 4–5 colloids; afterwards a
@@ -57,6 +57,13 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     to the nearest lens. The best loop lies midway between lenses ($\rho\approx30°$), raising the dipolar
     tolerance from $\Lambda^*\approx0.1$ to $\approx0.3$.
 
+11. **Harmonics and the orientation filter.** The lens half-width is non-monotonic in the second-harmonic
+    weight $\eta$ (2.1° at 0, ~0 near 0.065, ~4° at 0.15), then a non-pitchfork bistable band grows and
+    merges into an equatorial ring near $\eta\approx0.25$. The best loop radius stays at 30° for every
+    $\eta$; moderate harmonics raise its threshold to ~0.41. A grain misoriented by $\theta$ passes for
+    $\theta<\min(\rho,60°-\rho)$, is blocked for $\rho<\theta$ ($\rho\le30°$) and is redirected
+    (sum of two nearest-neighbour vectors) for $60°-\rho<\theta$ ($\rho>30°$): the filter counts enclosed lens centres.
+
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
 ## Layout
@@ -75,6 +82,8 @@ scripts/07_grain_boundaries.py     fig6, data/grain_boundary_*.csv (~4 min)
 scripts/08_dipolar.py              data/dipolar_*.csv, then fig7 via 08b (~20 min)
 scripts/08b_plot_dipolar.py        redraw fig7 from the saved data (seconds)
 scripts/09_loop_design.py          fig8, data/loop_design_*.csv (~6 min)
+scripts/10_harmonics_filter.py     fig9, data/lens_width_vs_eta.csv, loop_threshold_vs_eta.csv, orientation_filter.csv (~3 min)
+src/frt/harmonics.py   second height harmonic, lens-width estimators
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids
 figures/   committed figures

@@ -63,6 +63,13 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     $\eta$; moderate harmonics raise its threshold to ~0.41. A grain misoriented by $\theta$ passes for
     $\theta<\min(\rho,60°-\rho)$, is blocked for $\rho<\theta$ ($\rho\le30°$) and is redirected
     (sum of two nearest-neighbour vectors) for $60°-\rho<\theta$ ($\rho>30°$): the filter counts enclosed lens centres.
+12. **Why the lens is a puncture.** At the lens direction the trap at the inversion centre is an *exactly
+    flat channel* along the transport direction $\mathbf D$ for any $\eta$ (first two shells): its Hessian is
+    $[[1,\kappa],[\kappa,0]]$ with channel–transverse coupling $\kappa=(\sqrt3-27\eta)/8$. This gives the
+    lens half-width in closed form, $w\simeq(27\eta-\sqrt3)^2/[48(\sqrt3-3\eta)]$ rad, zero at
+    $\eta^*=\sqrt3/27\approx0.064$ (within 0.1° of the numerics for $\eta\le0.14$); a third shell $2\mathbf G$
+    corrugates the channel. The filter edge stays at $\theta_c=\rho$ even for wide non-pitchfork lenses
+    ($w=16°$–$20°$, shift ≤1°): harmonics change the dipolar tolerance, not the orientation resolution.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -83,6 +90,7 @@ scripts/08_dipolar.py              data/dipolar_*.csv, then fig7 via 08b (~20 mi
 scripts/08b_plot_dipolar.py        redraw fig7 from the saved data (seconds)
 scripts/09_loop_design.py          fig8, data/loop_design_*.csv (~6 min)
 scripts/10_harmonics_filter.py     fig9, data/lens_width_vs_eta.csv, loop_threshold_vs_eta.csv, orientation_filter.csv (~3 min)
+scripts/11_channel_filter_edge.py  fig10, data/lens_width_closed_form.csv, filter_edges_vs_eta.csv (~2 min; needs script 10's output)
 src/frt/harmonics.py   second height harmonic, lens-width estimators
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids

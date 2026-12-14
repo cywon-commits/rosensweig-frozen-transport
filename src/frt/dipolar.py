@@ -38,15 +38,18 @@ def dip_grad(r, hhat, lam, U0, sigma, rc=3.0 * A_LAT):
     return g
 
 
-def drive_dip(pattern, loop, r0, lam, sigma, k=4.0, inner=35, eta=0.2, clip=0.05 * A_LAT):
-    """overdamped adiabatic driving with pattern + soft core + induced dipoles along H(t)"""
+def drive_dip(pattern, loop, r0, lam, sigma, k=4.0, inner=35, eta=0.2, clip=0.05 * A_LAT, U0dd=None):
+    """overdamped adiabatic driving with pattern + soft core + induced dipoles along H(t).
+    U0dd: fixed dipolar energy scale (Lam * U0dd at r = a); None uses the instantaneous max|c|,
+    which is nearly constant for small lens loops (scripts 08) but not for large loops (script 09)."""
     r = np.array(r0, float)
     for H in loop:
         c = coeffs(H, 1.0)
         U0 = np.abs(c).max() + 1e-12
         hh = H / np.linalg.norm(H)
+        Udd = U0 if U0dd is None else U0dd
         for _ in range(inner):
-            gtot = pattern.grad(r, c) + rep_grad(r, sigma, k) + dip_grad(r, hh, lam, U0, sigma)
+            gtot = pattern.grad(r, c) + rep_grad(r, sigma, k) + dip_grad(r, hh, lam, Udd, sigma)
             st = eta * gtot / U0
             nn = np.hypot(st[:, 0], st[:, 1])[:, None]
             r = r - st * np.minimum(1.0, clip / (nn + 1e-15))

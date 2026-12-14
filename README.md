@@ -51,6 +51,12 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
    and transport stops. For a soft pattern $\Lambda\simeq\chi_bV/(4\pi a^3\varepsilon)$ does not depend
    on the drive amplitude. A dislocation sink nucleates the collapse already at $\Lambda=0.1$.
 
+10. **Loop design.** Every circle of radius $\rho<60°-\gamma_c$ around a lens is in the same class.
+    The magic angle $\rho=54.7°$ makes the loop-averaged dipolar interaction vanish, but in the adiabatic
+    regime the pinning stiffness controls stability: $k_{min}\simeq U_0G^2\delta$, with $\delta$ the angle
+    to the nearest lens. The best loop lies midway between lenses ($\rho\approx30°$), raising the dipolar
+    tolerance from $\Lambda^*\approx0.1$ to $\approx0.3$.
+
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
 ## Layout
@@ -68,6 +74,7 @@ scripts/06_exclusion_clog.py       fig5, data/exclusion_clog*.csv (~6 min; needs
 scripts/07_grain_boundaries.py     fig6, data/grain_boundary_*.csv (~4 min)
 scripts/08_dipolar.py              data/dipolar_*.csv, then fig7 via 08b (~20 min)
 scripts/08b_plot_dipolar.py        redraw fig7 from the saved data (seconds)
+scripts/09_loop_design.py          fig8, data/loop_design_*.csv (~6 min)
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids
 figures/   committed figures

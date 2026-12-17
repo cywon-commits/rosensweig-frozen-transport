@@ -69,7 +69,23 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     lens half-width in closed form, $w\simeq(27\eta-\sqrt3)^2/[48(\sqrt3-3\eta)]$ rad, zero at
     $\eta^*=\sqrt3/27\approx0.064$ (within 0.1° of the numerics for $\eta\le0.14$); a third shell $2\mathbf G$
     corrugates the channel. The filter edge stays at $\theta_c=\rho$ even for wide non-pitchfork lenses
-    ($w=16°$–$20°$, shift ≤1°): harmonics change the dipolar tolerance, not the orientation resolution.
+    ($w=16°$–$20°$, shift ≤1°): harmonics change the dipolar tolerance, not the orientation resolution
+    (refined in 13).
+13. **Third harmonic: lens → point → fence, and what decides the filter.** On the channel line a Fourier
+    component and its mirror image add with phase $e^{2\pi i k_x}$, so only integer-$k_x$ components survive;
+    the first is $2\mathbf G$, a corrugation of period $a/2$ with curvature $\varepsilon=-3e_3$. The Hessian
+    $[[1-9e_3,\kappa],[\kappa,-3e_3]]$ gives $w=|{\det}_0|/{\det}'$ with ${\det}_0=-3e_3(1-9e_3)-\kappa^2$,
+    ${\det}'=\tfrac34(\sqrt3-3\eta)-6\sqrt3e_3$. Sharp cone tips ($e_3>0$) widen the lens; below
+    $e_3^*=(3-\sqrt{9+108\kappa^2})/54$ ($-0.014$ at $\eta=0$) the singular object becomes a fence: both channel
+    centres are mirror-degenerate minima on the meridian $\gamma=0$. Loops that enclose it still pump smoothly.
+    Pass/block is decided by the sign of the azimuth where the colloid's branch ends in a jump (mirror
+    meridian); circular loops therefore put the edge at $\theta_c\approx\rho-t^2/2\rho$ ($t$: meridional reach of the jump),
+    up to 4° inside $\rho$ for sharp cones. Thermal noise blurs it by ~1° at $k_BT\approx1\%$ of the trap energy range.
+14. **Fed clogs stay single file.** With a fed inflow and 140 loops, the queue at a sink grows at the single-file
+    Rankine–Hugoniot rate $f\rho_j/(\rho_j-f)$ (within 8%) for every $f$ from 0.4 to 1, with no stalled particles off its column:
+    side merging into neighbouring rows does not occur (the queue presses along the soft channel; escape needs the
+    stiff transverse direction), so there is no threshold occupancy. The shortfall at $f=0.5$ in result 6 was supply
+    running out in the unfed domain.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -91,7 +107,10 @@ scripts/08b_plot_dipolar.py        redraw fig7 from the saved data (seconds)
 scripts/09_loop_design.py          fig8, data/loop_design_*.csv (~6 min)
 scripts/10_harmonics_filter.py     fig9, data/lens_width_vs_eta.csv, loop_threshold_vs_eta.csv, orientation_filter.csv (~3 min)
 scripts/11_channel_filter_edge.py  fig10, data/lens_width_closed_form.csv, filter_edges_vs_eta.csv (~2 min; needs script 10's output)
-src/frt/harmonics.py   second height harmonic, lens-width estimators
+scripts/12_third_shell.py          fig11, data/third_shell_width.csv, third_shell_filter_edges.csv, jump_rule.csv, filter_edge_thermal.csv (~5 min)
+scripts/13_clog_long.py            fig12, data/clog_long_summary.csv, clog_long_rates.csv (~8 min; C integrator src/c/clog.c, needs gcc)
+src/frt/harmonics.py   second and third height harmonics, lens-width estimators
+src/c/clog.c           C version of the excluded-volume drive at a dislocation, with inflow/outflow
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids
 figures/   committed figures

@@ -1,6 +1,7 @@
 """Soft pattern with a second height harmonic (second shell |k| = sqrt 3), first-order colloid energy.
 
-U(r; H) = -sum_k (h_k/2)|k| Re[ (H_z - i H.khat)^2 e^{i k.r} ],  h_k = 1 (first shell), eta (second shell);
+U(r; H) = -sum_k (h_k/2)|k| Re[ (H_z - i H.khat)^2 e^{i k.r} ],  h_k = 1 (first shell), eta (second shell),
+e3 (optional third shell 2G);
 the colloid elevation is absorbed into eta (it carries e^{-(sqrt3-1) G z}).  eta = 0 reproduces frt.model.
 """
 import numpy as np
@@ -11,10 +12,13 @@ _Q = np.array([G[0] - G[1], G[1] - G[2], G[2] - G[0]])
 
 
 class HPat:
-    def __init__(self, eta):
-        self.K = np.concatenate([G, -G, _Q, -_Q])
+    """e3: weight of the third shell 2G (|k| = 2); e3 > 0 peaks at the cone tips like the first shell (sharp cones)."""
+
+    def __init__(self, eta, e3=0.0):
+        self.K = np.concatenate([G, -G, _Q, -_Q] + ([2 * G, -2 * G] if e3 else []))
         self.kn = np.linalg.norm(self.K, axis=1)
-        self.amp = np.concatenate([np.ones(6), eta * np.ones(6)]) * 0.5 * self.kn
+        w = [np.ones(6), eta * np.ones(6)] + ([e3 * np.ones(6)] if e3 else [])
+        self.amp = np.concatenate(w) * 0.5 * self.kn
         self.kh = self.K / self.kn[:, None]
 
     def C(self, H):

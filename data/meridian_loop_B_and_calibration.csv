@@ -1,0 +1,17 @@
+kind,eta,e3,B_deg,circle_edge_deg,meridian_edge_deg,t_inferred_deg
+B_dependence_rho20,0.0,0.05,4,,15.75,
+B_dependence_rho20,0.0,0.05,8,,18.25,
+B_dependence_rho20,0.0,0.05,12,,19.75,
+B_dependence_rho20,0.0,0.05,16,,20.0,
+B_dependence_rho20,0.0,0.05,20,,20.0,
+B_dependence_rho20,0.0,-0.06,3,,17.75,
+B_dependence_rho20,0.0,-0.06,5,,19.25,
+B_dependence_rho20,0.0,-0.06,8,,20.0,
+B_dependence_rho20,0.0,-0.06,12,,20.0,
+calibration_rho20_B20,0.0,-0.06,20,19.0,20.0,6.32
+calibration_rho20_B20,0.0,-0.04,20,19.75,20.0,3.16
+calibration_rho20_B20,0.0,-0.02,20,20.0,20.0,0.0
+calibration_rho20_B20,0.0,0.0,20,20.0,20.0,0.0
+calibration_rho20_B20,0.0,0.02,20,19.25,20.0,5.48
+calibration_rho20_B20,0.0,0.04,20,18.0,20.0,8.94
+calibration_rho20_B20,0.0,0.06,20,16.0,20.0,12.65

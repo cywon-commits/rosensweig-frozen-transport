@@ -5,6 +5,8 @@
  * infile (binary, little endian doubles unless noted):
  *   int32 T, inner, nloops, n0, nsite, seed
  *   double eta, k, sigma, clip, xi, ycut, f
+ *   double lam, U0dd, rcut   induced dipoles along H: U = lam*U0dd*a^3 [1 - 3 (n.rhat)^2] / max(r, sigma)^3,
+ *                            n = in-plane part of H, pairs within rcut (lam = 0: none), as frt.dipolar.dip_grad
  *   double n[3]  (dislocation winding numbers), rc[2]
  *   double H[T][3]   field directions of one loop
  *   double P0[n0][2] initial particles
@@ -32,6 +34,10 @@ int main(int argc, char **argv) {
     rng = 88172645463325252ULL ^ (unsigned long long)hdr[5] * 2654435761ULL;
     double prm[7]; fread(prm, 8, 7, fi);
     double eta = prm[0], kk = prm[1], sig = prm[2], clip = prm[3], xi = prm[4], ycut = prm[5], f = prm[6];
+    double dp[3]; fread(dp, 8, 3, fi);
+    double lam = dp[0], U0dd = dp[1], rcut = dp[2];
+    const double ALAT = 4.0 * M_PI / sqrt(3.0);
+    double Add = lam * U0dd * ALAT * ALAT * ALAT;
     double nw[3], rc[2]; fread(nw, 8, 3, fi); fread(rc, 8, 2, fi);
     double *H = malloc(sizeof(double) * 3 * T); fread(H, 8, 3 * T, fi);
     int cap = 20000;
@@ -48,7 +54,7 @@ int main(int argc, char **argv) {
     for (int i = 0; i < N; i++) { if (P[2*i] < xmin) xmin = P[2*i]; if (P[2*i] > xmax) xmax = P[2*i];
                                   if (P[2*i+1] < ymin) ymin = P[2*i+1]; if (P[2*i+1] > ymax) ymax = P[2*i+1]; }
     xmin -= 5; xmax += 5; ymin -= 5; ymax = ycut + 5;
-    double cs = sig > 0 ? sig : 1.0;
+    double cs = lam != 0 ? (rcut > sig ? rcut : sig) : (sig > 0 ? sig : 1.0);
     int nx = (int)((xmax - xmin) / cs) + 1, ny = (int)((ymax - ymin) / cs) + 1;
     int *head = malloc(sizeof(int) * nx * ny), *next = malloc(sizeof(int) * cap);
     FILE *fo = fopen(argv[2], "wb");
@@ -81,7 +87,7 @@ int main(int argc, char **argv) {
                     }
                     g[2*p] = gx; g[2*p+1] = gy;
                 }
-                if (sig > 0) {
+                if (sig > 0 || lam != 0) {
                     for (int c = 0; c < nx * ny; c++) head[c] = -1;
                     for (int p = 0; p < N; p++) {
                         int ix = (int)((P[2*p] - xmin) / cs), iy = (int)((P[2*p+1] - ymin) / cs);
@@ -102,6 +108,17 @@ int main(int argc, char **argv) {
                                     double fac = kk * (sig - d) / (d + 1e-12);
                                     g[2*p] -= fac * ex; g[2*p+1] -= fac * ey;
                                     g[2*q] += fac * ex; g[2*q+1] += fac * ey;
+                                }
+                                if (lam != 0 && d < rcut && d > 0) {
+                                    double re = d > sig ? d : sig, ux = ex / d, uy = ey / d;
+                                    double nr = ux * hx + uy * hy;
+                                    double re3 = re * re * re, re4 = re3 * re;
+                                    double dUdr = Add * (-3.0 / re4 + 9.0 * nr * nr / re4);
+                                    double dUdnr = Add * (-6.0 * nr / re3);
+                                    double gx = dUdr * ux + dUdnr / d * (hx - nr * ux);
+                                    double gy = dUdr * uy + dUdnr / d * (hy - nr * uy);
+                                    g[2*p] += gx; g[2*p+1] += gy;
+                                    g[2*q] -= gx; g[2*q+1] -= gy;
                                 }
                             }
                         }

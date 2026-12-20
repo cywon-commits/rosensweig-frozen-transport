@@ -39,6 +39,7 @@ def write_input(path, f, nloops, seed, P0):
     with open(path, 'wb') as fh:
         fh.write(struct.pack('<6i', T, INNER, nloops, len(P0), len(INFLOW), seed))
         fh.write(struct.pack('<7d', ETA, K, SIG, CLIP, XI, YCUT, f))
+        fh.write(struct.pack('<3d', 0.0, 1.0, 3 * a))       # no induced dipoles here (script 14 adds them)
         fh.write(np.asarray(disl.n, '<f8').tobytes()); fh.write(np.asarray(disl.rc, '<f8').tobytes())
         fh.write(np.asarray(L, '<f8').tobytes()); fh.write(np.asarray(P0, '<f8').tobytes())
         fh.write(np.asarray(INFLOW, '<f8').tobytes())

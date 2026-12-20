@@ -105,3 +105,24 @@ def global_min_full(H, lam, kappa, eps, eta, sign, n=40):
     U1, U2 = np.meshgrid(u, u)
     P = U1.ravel()[:, None] * A1 + U2.ravel()[:, None] * A2
     return P[np.argmin(U_full(P, H, lam, kappa, eps, eta, sign))][None]
+
+
+def rect_loop(b0, g0, rho, B, T=300, sense=1):
+    """'meridian loop': spherical rectangle around (b0, g0) with meridian legs at azimuth g0 +- rho
+    (latitudes b0 - B .. b0 + B) joined by legs of constant latitude b0 +- B.
+    Same circulation as small_loop(..., sense): from the south side towards +azimuth, then north."""
+    legs = [((b0 + B, g0), (b0 + B, g0 + rho)),          # south latitude leg, half
+            ((b0 + B, g0 + rho), (b0 - B, g0 + rho)),    # east meridian leg, going north
+            ((b0 - B, g0 + rho), (b0 - B, g0 - rho)),    # north latitude leg
+            ((b0 - B, g0 - rho), (b0 + B, g0 - rho)),    # west meridian leg, going south
+            ((b0 + B, g0 - rho), (b0 + B, g0))]          # south latitude leg, other half
+    lens = [abs(e[1] - s[1]) * np.sin(s[0]) + abs(e[0] - s[0]) for s, e in legs]
+    n = np.maximum(2, np.round(np.array(lens) / sum(lens) * T).astype(int))
+    pts = []
+    for (s, e), k in zip(legs, n):
+        u = np.linspace(0, 1, k, endpoint=False)
+        pts.append(hvec(s[0] + u * (e[0] - s[0]), s[1] + u * (e[1] - s[1])))
+    L = np.concatenate(pts)
+    if sense < 0:
+        L = L[::-1]
+    return L

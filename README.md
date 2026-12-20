@@ -81,11 +81,22 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     Pass/block is decided by the sign of the azimuth where the colloid's branch ends in a jump (mirror
     meridian); circular loops therefore put the edge at $\theta_c\approx\rho-t^2/2\rho$ ($t$: meridional reach of the jump),
     up to 4° inside $\rho$ for sharp cones. Thermal noise blurs it by ~1° at $k_BT\approx1\%$ of the trap energy range.
-14. **Fed clogs stay single file.** With a fed inflow and 140 loops, the queue at a sink grows at the single-file
+14. **Fed clogs stay single file (no dipoles; see 16).** With a fed inflow and 140 loops, the queue at a sink grows at the single-file
     Rankine–Hugoniot rate $f\rho_j/(\rho_j-f)$ (within 8%) for every $f$ from 0.4 to 1, with no stalled particles off its column:
     side merging into neighbouring rows does not occur (the queue presses along the soft channel; escape needs the
     stiff transverse direction), so there is no threshold occupancy. The shortfall at $f=0.5$ in result 6 was supply
     running out in the unfed domain.
+15. **Meridian loop: a cone-shape-proof orientation filter.** A spherical-rectangle loop whose legs cross the
+    equator along meridians fixes the azimuth of the deciding jump, so $\theta_c=\rho$ exactly (0.25° resolution, 5 cone
+    shapes × 3 radii) once the leg half-length exceeds the jump's meridional reach ($B>t$). The circle–meridian gap
+    $\approx t^2/2\rho$ reads the cone-tip harmonic from transport alone.
+16. **Dipoles at a fed clog: capture or leak.** For a 6° loop, $\Lambda\le0.03$ leaves the single file; at
+    $\Lambda=0.06$ the clog captures neighbours and grows as a wedge ($N\propto t^{1.8}$), while the same strip without
+    the dislocation does not stall at all (bulk collapse only at 0.1). For a 30° loop, $0.1\le\Lambda\le0.2$ makes the
+    sink leak: particles hop sideways into vacancies at the core and no clog forms; at $f=1$ the clog returns.
+17. **Kibble–Zurek, literature.** Stripe and hexagon Swift–Hohenberg ramps support the mean-field
+    $\rho\propto\tau_Q^{-1/2}$; a hexagonal Bénard–Marangoni experiment deviated. No KZ study of the Rosensweig
+    instability was found; notes 5.14 gives the planned ramp-plus-transport calculation.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -93,7 +104,7 @@ The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
 ```
 src/frt/model.py       first-harmonic pattern, minima search, dislocation (Pattern), |h|^2 + 2nd harmonic energy
-src/frt/transport.py   field loops, adiabatic overdamped transport
+src/frt/transport.py   field loops (circle, cone, great circle, meridian rectangle), adiabatic overdamped transport
 src/frt/lens.py        closed-form lens latitude and half-width
 scripts/01_control_space_maps.py   fig1  (~45 s)
 scripts/02_rho_transition.py       fig2, data/transport_vs_rho.csv, great_circle_sectors.csv, lens_geometry.csv (~10 min)
@@ -109,8 +120,10 @@ scripts/10_harmonics_filter.py     fig9, data/lens_width_vs_eta.csv, loop_thresh
 scripts/11_channel_filter_edge.py  fig10, data/lens_width_closed_form.csv, filter_edges_vs_eta.csv (~2 min; needs script 10's output)
 scripts/12_third_shell.py          fig11, data/third_shell_width.csv, third_shell_filter_edges.csv, jump_rule.csv, filter_edge_thermal.csv (~5 min)
 scripts/13_clog_long.py            fig12, data/clog_long_summary.csv, clog_long_rates.csv (~8 min; C integrator src/c/clog.c, needs gcc)
+scripts/14_clog_dipolar.py         fig13, data/clog_dipolar_summary.csv, clog_dipolar_rates.csv (~1.5 h on two cores)
+scripts/15_meridian_loop.py        fig14, data/meridian_loop_edges.csv, meridian_loop_B_and_calibration.csv (~8 min; needs script 12)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
-src/c/clog.c           C version of the excluded-volume drive at a dislocation, with inflow/outflow
+src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids
 figures/   committed figures

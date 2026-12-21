@@ -105,10 +105,23 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     $g_2$ changes the amount, not the exponent.
 20. **Transport on real KZ patterns.** The 30° loop pumps every grain (perfect control 100 %); about 1.7 % of the
     colloids stop per grain-boundary crossing, independent of ramp rate, so $\Phi(L)\simeq e^{-0.017L/\xi_6}$ and the
-    ramp rate enters only through $\xi_6\propto\mu^{-0.17}$.
+    ramp rate enters only through $\xi_6\propto\mu^{-0.17}$. *Corrected in result 24: the per-crossing loss is 5–9 %, not 1.7 %.*
 21. **The leaky sink, mapped.** For the 30° loop at $\Lambda$ = 0.1–0.15 no clog forms up to $f\approx0.75$ (three
     seeds), partly at $f=0.9$, and the single file returns at $f=1$. The 30° loop already leaks partly at
     $\Lambda=0$ (growth below the single-file rate), unlike the 6° loop; dipoles complete the leak.
+22. **A slow threshold front makes a single crystal.** Growing the $\varepsilon=0$ front from one point at speed $v$
+    (same $g_2=1$, $\mu=10^{-3}$, 512²): $v\le0.2$ gives no 5/7 cone at all (3500 cones, one orientation); defects
+    appear between 0.2 and 0.5, at 1.3–3 times $\hat\xi/\hat t=0.16$ of the uniform ramp, and stay below the uniform
+    density (half of it at $v=2$).
+23. **Why the 30° loop leaks without dipoles.** Not sideways: its barriers into the neighbouring rows are higher than
+    the 6° loop's (1.50 vs 0.62), and both sinks collect exactly one non-interacting particle per loop. The held
+    particle sits 0.14a from the core and a forward push of 0.06 frees it into the row beyond (6° loop: 0.28), so
+    the queue's own pressure opens the sink forward. Dipoles add the sideways route into vacancies (result 16).
+24. **The operating point holds on real KZ patterns.** Interacting colloids (soft core, induced dipoles) at 75 %
+    trap filling, 30° loop, on the $\mu=3\times10^{-5}$ and $10^{-3}$ patterns: non-interacting colloids pile up at
+    grain boundaries without limit (30–40 % stalled after 30 loops; 5–9 % loss per crossing); exclusion alone caps it
+    (13–15 %, 3–7 % permanent); at $\Lambda$ = 0.1–0.15 nobody stays stuck (0–0.4 % over the last 10 loops) and the net
+    displacement stays at 0.88–0.91 of ideal: grain boundaries become delay lines, not sinks. Perfect hexagons: no stall.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -138,9 +151,13 @@ scripts/16_meridian_dipolar.py     data/meridian_dipolar_threshold.csv, meridian
 scripts/17_sh_kibble_zurek.py      fig15, data/sh_kz_defects.csv, sh_kz_orientation_length.csv, sh_kz_exponents.csv (~15 min)
 scripts/18_transport_on_kz.py      fig16, data/transport_on_kz.csv (~6 min; needs script 17's fields)
 scripts/19_leaky_sink.py           fig17, data/leaky_sink.csv (~1 h; reuses script 14's set-up)
+scripts/20_front_ramp.py           fig18, data/front_ramp.csv (~20 min on two cores; compares with script 17)
+scripts/21_leak_mechanism.py       fig19, data/leak_barriers.csv, leak_core_noninteracting.csv, leak_release_force.csv (~4 min)
+scripts/22_kz_operating_point.py   fig20, data/kz_operating_point.csv (~1.2 h on two cores; C integrator src/c/gridclog.c; needs script 17's fields)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
-src/frt/sh.py          Swift-Hohenberg ramps, cone peaks, Delaunay 5/7 defects, psi6 orientation length
+src/frt/sh.py          Swift-Hohenberg ramps (uniform, and a threshold front: ramp_front), cone peaks, Delaunay 5/7 defects, psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow
+src/c/gridclog.c       the same drive on a gridded pattern potential in a periodic box (real KZ patterns)
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids
 figures/   committed figures

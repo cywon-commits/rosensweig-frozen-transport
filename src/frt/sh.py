@@ -143,10 +143,46 @@ def orientation_length(u, dx, ng=128):
     gr = np.array([np.sum(num[(R >= r0) & (R < r1)]) / max(np.sum(den[(R >= r0) & (R < r1)]), 1e-9)
                    for r0, r1 in zip(rb[:-1], rb[1:])])
     gr = gr / gr[0]; rc = 0.5 * (rb[:-1] + rb[1:])
-    k = int(np.argmax(gr < np.exp(-1))) if np.any(gr < np.exp(-1)) else len(gr) - 1
+    if not np.any(gr < np.exp(-1)):          # no decay to 1/e inside half the box: report the largest radius
+        return float(rc[-1]), rc, gr
+    k = int(np.argmax(gr < np.exp(-1)))
     # linear interpolation between the bins around 1/e
-    if 0 < k < len(gr):
+    if k > 0:
         r = rc[k - 1] + (np.exp(-1) - gr[k - 1]) * (rc[k] - rc[k - 1]) / (gr[k] - gr[k - 1])
     else:
         r = rc[k]
     return float(r), rc, gr
+
+
+def ramp_front(N=512, dx=np.pi / 4, g2=1.0, mu=1e-3, v=0.05, eps_floor=-0.2, eps_max=0.3, hold=400.0,
+               dt=0.5, F=1e-10, seed=0, center=None):
+    """Inhomogeneous ramp: eps(x, t) = clip(eps_floor + mu t - (mu / v) r(x), eps_floor, eps_max), r = periodic
+    distance from `center`.  The threshold eps = 0 moves outward at speed v; ahead of it the flat state is
+    linearly stable.  Runs until the front has crossed the whole box and eps_max is reached everywhere, then
+    `hold` time units more.  Returns u."""
+    rng = np.random.default_rng(seed)
+    KX, KY = wavenumbers(N, dx)
+    K2 = (KX ** 2 + KY ** 2).astype(np.float32)
+    Lk = -(1 - K2) ** 2
+    E = np.exp(Lk * dt).astype(np.float32)
+    Phi = np.where(np.abs(Lk) > 1e-8, (np.exp(Lk * dt) - 1) / np.where(np.abs(Lk) > 1e-8, Lk, 1), dt).astype(np.float32)
+    Lb = N * dx
+    x = np.arange(N) * dx
+    c = (Lb / 2, Lb / 2) if center is None else center
+    ddx = np.abs(x - c[0]); ddx = np.minimum(ddx, Lb - ddx)
+    ddy = np.abs(x - c[1]); ddy = np.minimum(ddy, Lb - ddy)
+    R = np.hypot(ddx[:, None], ddy[None, :]).astype(np.float32)
+    u = (1e-6 * rng.standard_normal((N, N))).astype(np.float32)
+    uk = sfft.rfft2(u)
+    namp = np.float32(np.sqrt(2 * F * dt) / dx)
+    t_end = (eps_max - eps_floor) / mu + R.max() / v + hold
+    for n in range(int(t_end / dt)):
+        t = n * dt
+        eps = np.clip(eps_floor + mu * t - (mu / v) * R, eps_floor, eps_max).astype(np.float32)
+        Nl = eps * u + g2 * u * u - u * u * u
+        uk = E * uk + Phi * sfft.rfft2(Nl)
+        u = sfft.irfft2(uk, s=(N, N)).astype(np.float32)
+        if namp > 0:
+            u = u + namp * rng.standard_normal((N, N)).astype(np.float32)
+            uk = sfft.rfft2(u)
+    return u

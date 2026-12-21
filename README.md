@@ -122,6 +122,17 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     grain boundaries without limit (30–40 % stalled after 30 loops; 5–9 % loss per crossing); exclusion alone caps it
     (13–15 %, 3–7 % permanent); at $\Lambda$ = 0.1–0.15 nobody stays stuck (0–0.4 % over the last 10 loops) and the net
     displacement stays at 0.88–0.91 of ideal: grain boundaries become delay lines, not sinks. Perfect hexagons: no stall.
+25. **The front criterion is a gradient, not a speed.** Repeating result 22 at $\mu=10^{-4}$ and $3\times10^{-4}$:
+    the onset speed scales as $\mu^{0.7-1.0}$, not as $\hat\xi/\hat t\propto\mu^{1/4}$ (the 5.19 prediction fails).
+    The three ramps collapse on the spatial slope of $\varepsilon$ behind the front: single crystals whenever the
+    slope is steep enough, $\mu/v\gtrsim0.004$ per unit length (about 0.025 per wavelength), whatever $\mu$.
+26. **Loop radius opens the sink.** Without interactions, arrivals stack at the core for loop radii up to 30° but
+    merge into a neighbouring row for 35° and 40° (the integer $(\mathbf b\times\mathbf D)/A_c$ stays one per loop).
+    With exclusion, the fed clog at $\Lambda=0$, $f=0.75$ grows 1.47–1.51/loop for 6–20°, 0.97 at 30°, 0.74 at 35°,
+    and 0.02 at 40°.
+27. **The operating point is reproducible.** Three KZ seeds and $f$ = 0.5–0.9 at $\Lambda=0.1$: permanent stalls
+    ≤ 0.12 %, net displacement 0.86–0.94. Stalls last 1.3–1.4 loops on average (90 % ≤ 2) and start about once per
+    10–13 loops; rate × duration equals the throughput loss (0.111 vs 0.111).
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -154,6 +165,9 @@ scripts/19_leaky_sink.py           fig17, data/leaky_sink.csv (~1 h; reuses scri
 scripts/20_front_ramp.py           fig18, data/front_ramp.csv (~20 min on two cores; compares with script 17)
 scripts/21_leak_mechanism.py       fig19, data/leak_barriers.csv, leak_core_noninteracting.csv, leak_release_force.csv (~4 min)
 scripts/22_kz_operating_point.py   fig20, data/kz_operating_point.csv (~1.2 h on two cores; C integrator src/c/gridclog.c; needs script 17's fields)
+scripts/23_front_vs_mu.py          fig21, data/front_vs_mu.csv, front_vs_mu_summary.csv (~45 min on two cores; reuses script 20's cache)
+scripts/24_sink_vs_radius.py       fig22, data/sink_release_vs_radius.csv, clog_vs_radius.csv (~20 min; --plot redraws)
+scripts/25_operating_point_robust.py fig23, data/operating_point_robust.csv (~50 min on two cores; needs script 22's runs)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform, and a threshold front: ramp_front), cone peaks, Delaunay 5/7 defects, psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

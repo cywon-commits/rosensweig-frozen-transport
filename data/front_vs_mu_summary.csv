@@ -1,0 +1,4 @@
+mu,eps_hat_uniform,xi6_uniform,t_hat,v_hat_xi_over_t,fastest_clean_v,slowest_defective_v,v_c_geometric_mean,uniform_defect_density,critical_eps_gradient_low_mu_over_vhi,critical_eps_gradient_high_mu_over_vlo
+0.0001,0.0414,31.5,414.0,0.076,0.03,0.04,0.035,0.0027416417286032966,0.0025,0.00333
+0.0003,0.0743,27.6,248.0,0.111,0.05,0.08,0.063,0.003281724535290563,0.00375,0.006
+0.001,0.1445,23.5,145.0,0.163,0.2,0.3,0.245,0.003986718122645696,0.00333,0.005

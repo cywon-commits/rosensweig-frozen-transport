@@ -1,0 +1,7 @@
+loop_radius_deg,held_dist_from_core_over_a,F_release_plusD (0 = nothing held),F_release_minusD,arrivals_noninteracting,coincident_pairs_after_loops_1_to_5
+6,0.88,0.28,0.12,stacked at core,"[1, 3, 6, 10, 15]"
+12,0.88,0.2,0.26,stacked at core,"[1, 3, 6, 10, 15]"
+20,0.21,0.23,0.11,stacked at core,"[1, 3, 6, 10, 15]"
+30,0.14,0.06,0.25,stacked at core,"[1, 3, 6, 10, 15]"
+35,,0.0,0.0,merged into a neighbouring row,"[1, 2, 3, 4, 5]"
+40,,0.0,0.0,merged into a neighbouring row,"[1, 2, 3, 4, 5]"

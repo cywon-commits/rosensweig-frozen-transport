@@ -1,0 +1,5 @@
+radius_deg,Lambda,fraction_moving_exactly_one_step_B20
+20,0.2,1.0
+20,0.3,0.037
+30,0.3,1.0
+30,0.35,0.034

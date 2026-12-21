@@ -97,6 +97,18 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 17. **Kibble–Zurek, literature.** Stripe and hexagon Swift–Hohenberg ramps support the mean-field
     $\rho\propto\tau_Q^{-1/2}$; a hexagonal Bénard–Marangoni experiment deviated. No KZ study of the Rosensweig
     instability was found; notes 5.14 gives the planned ramp-plus-transport calculation.
+18. **Meridian loop keeps the dipolar tolerance.** With $B\ge\rho$ its linear threshold equals the circle's
+    (0.281 at 20°, 0.304 at 30°) and lock-step breaks in the same $\Lambda$ window.
+19. **Hexagonal KZ defects are grain boundaries.** Ramped hexagonal Swift–Hohenberg ($g_2$ = 0.6–1.5, 512²):
+    $\hat\varepsilon\propto\mu^{0.54}$ (KZ ½ with its log), but the 5/7 density goes as $\mu^{0.16-0.18}$ with
+    $\rho\,\xi_6\approx0.09$ constant: defects sit on grain-boundary lines, $\rho\propto1/\xi_6$, not $\xi^{-2}$.
+    $g_2$ changes the amount, not the exponent.
+20. **Transport on real KZ patterns.** The 30° loop pumps every grain (perfect control 100 %); about 1.7 % of the
+    colloids stop per grain-boundary crossing, independent of ramp rate, so $\Phi(L)\simeq e^{-0.017L/\xi_6}$ and the
+    ramp rate enters only through $\xi_6\propto\mu^{-0.17}$.
+21. **The leaky sink, mapped.** For the 30° loop at $\Lambda$ = 0.1–0.15 no clog forms up to $f\approx0.75$ (three
+    seeds), partly at $f=0.9$, and the single file returns at $f=1$. The 30° loop already leaks partly at
+    $\Lambda=0$ (growth below the single-file rate), unlike the 6° loop; dipoles complete the leak.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -122,7 +134,12 @@ scripts/12_third_shell.py          fig11, data/third_shell_width.csv, third_shel
 scripts/13_clog_long.py            fig12, data/clog_long_summary.csv, clog_long_rates.csv (~8 min; C integrator src/c/clog.c, needs gcc)
 scripts/14_clog_dipolar.py         fig13, data/clog_dipolar_summary.csv, clog_dipolar_rates.csv (~1.5 h on two cores)
 scripts/15_meridian_loop.py        fig14, data/meridian_loop_edges.csv, meridian_loop_B_and_calibration.csv (~8 min; needs script 12)
+scripts/16_meridian_dipolar.py     data/meridian_dipolar_threshold.csv, meridian_dipolar_lockstep.csv (~2 min)
+scripts/17_sh_kibble_zurek.py      fig15, data/sh_kz_defects.csv, sh_kz_orientation_length.csv, sh_kz_exponents.csv (~15 min)
+scripts/18_transport_on_kz.py      fig16, data/transport_on_kz.csv (~6 min; needs script 17's fields)
+scripts/19_leaky_sink.py           fig17, data/leaky_sink.csv (~1 h; reuses script 14's set-up)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
+src/frt/sh.py          Swift-Hohenberg ramps, cone peaks, Delaunay 5/7 defects, psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern
 src/frt/dipolar.py     induced dipolar interaction between colloids

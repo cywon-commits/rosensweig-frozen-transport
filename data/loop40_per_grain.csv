@@ -1,0 +1,9 @@
+loop_radius_deg,abs_grain_theta_deg,n_moving,median_first_step_over_a,median_abs_angle_step_minus_theta_deg,median_abs_angle_step_from_reference_deg
+30,0-10,814,0.997,2.3,6.3
+30,10-20,978,1.003,2.3,14.8
+30,20-25,459,1.007,2.1,21.6
+30,25-30,273,1.006,4.5,25.0
+40,0-10,806,1.004,2.2,6.4
+40,10-20,984,1.017,2.8,13.4
+40,20-25,476,1.703,28.2,8.2
+40,25-30,304,1.707,29.9,4.8

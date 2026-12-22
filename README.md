@@ -133,6 +133,22 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 27. **The operating point is reproducible.** Three KZ seeds and $f$ = 0.5–0.9 at $\Lambda=0.1$: permanent stalls
     ≤ 0.12 %, net displacement 0.86–0.94. Stalls last 1.3–1.4 loops on average (90 % ≤ 2) and start about once per
     10–13 loops; rate × duration equals the throughput loss (0.111 vs 0.111).
+28. **What opens the sink is the core position, not a zero of one wave.** The loop's zeros of the three wave
+    amplitudes (their winding changes at 30°) do not predict the arrival mode: off-centre loops with the same zeros
+    behave as centred ones. Sliding the dislocation core along $\mathbf b$ does: for $\mathbf b=\mathbf a_1$ the
+    merged fraction of eight core positions is 0, 1/8, 3/8, 5/8, 5/8, 7/8, 1 at 6, 12, 20, 25, 30, 35, 40°. The mirror
+    $x\to-x$ maps $\mathbf b=\mathbf a_1$ at position $x$ to $\mathbf a_1-\mathbf a_2$ at $1/2-x$ (8/8 checked), so the
+    earlier "two Burgers vectors differ" is a core-position effect (fed clog at 30°: 0.97 vs 0.83/loop).
+29. **Front defects come from the start, not from a lagging edge.** In a quasi-1D strip the hexagon edge runs ahead
+    of the $\varepsilon=0$ line for every $v\le0.3$ and lags only at $v=1$; nothing nucleates ahead of it. A planar
+    front grown from a single-crystal seed stays defect-free up to $v=0.3$ (both noise seeds), while fronts grown
+    from noise pick up defects already at $v$ = 0.1–0.2. Circular fronts started from noise hold 15–20 defects within
+    $r<40$ for $v\ge0.5$; with a seeded centre, 0–2. Practical reading: seed the point where curing starts.
+30. **A 40° loop on a polycrystal.** Per grain, the first-loop step is $a$ along the grain for $|\theta|<20°$ and
+    $1.70a$ rotated by about 30° for $|\theta|>20°$ (symmetry prediction: $\sqrt3a$, 30°). Over a KZ pattern
+    ($\mu=10^{-3}$, $f=0.75$) permanent stalls drop from 32 % (30° loop) to 5.7 % without interactions, 0.5 % with a
+    soft core and 0 with $\Lambda=0.1$; throughput rises from 0.84–0.89 to 1.10–1.19 a/loop (uniform-θ prediction
+    1.23). The price is the orientation filter.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
 
@@ -168,8 +184,14 @@ scripts/22_kz_operating_point.py   fig20, data/kz_operating_point.csv (~1.2 h on
 scripts/23_front_vs_mu.py          fig21, data/front_vs_mu.csv, front_vs_mu_summary.csv (~45 min on two cores; reuses script 20's cache)
 scripts/24_sink_vs_radius.py       fig22, data/sink_release_vs_radius.csv, clog_vs_radius.csv (~20 min; --plot redraws)
 scripts/25_operating_point_robust.py fig23, data/operating_point_robust.csv (~50 min on two cores; needs script 22's runs)
+scripts/26_sink_zero_geometry.py   fig24, data/sink_zero_winding.csv, sink_zero_arrivals.csv, sink_core_position.csv (--rerun recomputes cached arrivals)
+scripts/26b_merging_core_clog.py   data/merging_core_clog.csv (fed clog for b = a1-a2; C integrator src/c/clog.c)
+scripts/27_front_strip.py          fig25, data/front_strip.csv (quasi-1D strip fronts)
+scripts/27b_planar_front.py        data/planar_front.csv (planar fronts: seeded, from noise)
+scripts/27c_seeded_circular_front.py fig25b, data/seeded_circular_front.csv (needs 27b's table and script 20's cache)
+scripts/28_loop40_polycrystal.py   fig26, data/loop40_per_grain.csv, loop40_polycrystal.csv (needs scripts 17, 22, 25)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
-src/frt/sh.py          Swift-Hohenberg ramps (uniform, and a threshold front: ramp_front), cone peaks, Delaunay 5/7 defects, psi6 orientation length
+src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow
 src/c/gridclog.c       the same drive on a gridded pattern potential in a periodic box (real KZ patterns)
 src/frt/interact.py    excluded volume, dislocation arrays, two-grain pattern

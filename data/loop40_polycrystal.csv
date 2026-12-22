@@ -1,0 +1,7 @@
+loop_radius_deg,interactions,f,stalled_last5,stalled_all_last10,mean_drift_vector_over_a_per_loop,mean_net_displacement_over_a_per_loop
+40,none,0.75,0.0745,0.0567,1.126,1.127
+40,core,0.5,0.0115,0.0046,1.13,1.131
+40,core,0.75,0.0214,0.0054,1.096,1.097
+40,L0.1,0.5,0.006,0.0,1.165,1.166
+40,L0.1,0.75,0.0091,0.0,1.185,1.187
+30,none,0.75,0.4012,0.3214,0.771,0.775

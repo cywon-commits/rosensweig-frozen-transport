@@ -1,0 +1,9 @@
+loop_radius_deg,growth_b_a1_per_loop,stalled_b_a1_end,growth_b_a1-a2_per_loop,stalled_b_a1-a2_end
+6,1.472,110,1.363,109
+30,0.974,78,0.828,65
+
+burgers,loop_radius_deg,arrival_mode_noninteracting,pairs_loop1,pairs_loop2,pairs_loop3,pairs_loop4,pairs_loop5
+a1,6,stacked,1,3,6,10,15
+a1,12,stacked,1,3,6,10,15
+a1-a2,6,stacked,1,3,6,10,15
+a1-a2,12,stacked,1,3,6,10,15

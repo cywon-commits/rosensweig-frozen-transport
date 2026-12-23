@@ -174,6 +174,11 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     are therefore compensated together by $\delta e=\delta\psi/4$, wave 3 is not. With two waves the cusp obeys an exact
     one-variable reduction (checked to $10^{-15}$) and moves at 0.253 rad/rad; the third wave lowers this monotonically
     to 0.168 at full weight (0.13-0.19 along the track). The correction from the third wave is numerical only.
+37. **Grain boundaries in control space.** Relaxed symmetric tilt bicrystals (6-28 deg, 28 boundaries): closer
+    dislocations do not close a boundary. With transport along the boundary every boundary is sink-free from a
+    35 deg loop; with transport across it 23 of 28 are open from 30 deg, but 5 hold one accumulating sink per
+    period at every radius up to 45 deg, which no isolated core does. The same tilt (21.8 deg) is closed in one
+    structure and open in another; the variable that separates them was not found.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -226,6 +231,8 @@ scripts/33_core_cusp.py            fig31, data/core_cusp_branch.csv, hstar_vs_ps
 scripts/33b_hstar_vs_psi.py        data/hstar_vs_psi.csv (~25 min; src/c/core_arrivals.c)
 scripts/33c_weak_core_cusp.py      prints the check of the weak-core cusp formula
 scripts/34_cusp_two_wave.py        fig32, data/cusp_rate_vs_wave3.csv (needs sympy; ~3 min after 33)
+scripts/35_boundary_control_space.py  relax | run | (none: data/boundary_sinks.csv, fig33)  SH tilt bicrystals; ~22 min
+scripts/35b_core_classes.py        data/core_classes.csv (isolated core under loops around each lens; ~12 min)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

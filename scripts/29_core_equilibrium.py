@@ -29,7 +29,7 @@ DXB = 4 * np.pi * P_ / NB
 
 
 # ------------------------------------------------------------------ reading the core phases
-def core_phases(u, dx, r0, theta=0.0, s=3.0, ring=1.0, search=0.9, iters=1):
+def core_phases(u, dx, r0, theta=0.0, s=3.0, ring=1.0, search=0.9, iters=1, full=False):
     """(x, psi, rc, sign) of the dislocation nearest r0 in a periodic field; theta = lattice rotation (rad).
     Envelopes give starting values; a least-squares fit of the model core gives the values returned:
     x, psi, position, core width xi, rms residual / std.   Returns None unless the ring winding numbers are a permutation of (1, 0, -1)."""
@@ -90,6 +90,7 @@ def core_phases(u, dx, r0, theta=0.0, s=3.0, ring=1.0, search=0.9, iters=1):
     # b-frame: phi measured from G_pos; class B (surviving = pos - 120 deg) -> C2 (conjugate, R -> -R)
     pos, neg, sv = int(np.argmax(n)), int(np.argmin(n)), int(np.nonzero(n == 0)[0][0])
     flipped = sv != (pos + 1) % 3
+    n_raw = n.copy()                                              # winding numbers of the three waves as measured
     if flipped:
         D = n * -1 * np.pi - D                                    # D'_j = n'_j pi - D_j with n' = -n
         n = -n
@@ -105,7 +106,7 @@ def core_phases(u, dx, r0, theta=0.0, s=3.0, ring=1.0, search=0.9, iters=1):
     if fit is None:
         return None
     x, psi, rc, xi, rms = fit
-    return x, psi, i0 * dx + rc, xi, rms
+    return (x, psi, i0 * dx + rc, xi, rms) + ((n_raw, flipped) if full else ())
 
 
 def fit_core(W, X, Y, rc, axis, x, psi, R=1.6):

@@ -163,6 +163,12 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 34. **Unseeded fronts: a probability set by speed.** With 24 noise seeds per point, the chance of a single-crystal nucleus
     collapses on the front speed $v$ (one half at $v\approx0.15$–0.19 for $\mu=10^{-4}$–$10^{-3}$), not on $\mu/v$. Boundaries
     formed in the nucleus are copied outward unchanged by slow fronts (0 of 15 healed), so seed or slow the start only.
+35. **What $H^*$ is.** A corner of the region where the core-held trap exists, of two kinds: a cusp (solved directly:
+    28.0° from the lens against a measured 28.5 ± 0.5°) or the crossing of two fold lines. Followed in the climb phase
+    $\psi$, the cusp comes out of the lens itself and moves outward by 6–7° per radian; along it the opening radius
+    agrees with the cusp equations within 0.8° above 17°. On the fold segments $\arg\kappa(H^*)-\psi=2.09\pm0.24$ with
+    the row coordinate $\kappa=c_2+\bar c_3\bar c_1/|c_1|$ (zero at the lens). For 11 of 24 phases there is no point,
+    only a smooth fold line. A closed form exists only for weak cores (trap at $a/\pi$, checked), not for the sinks.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -211,6 +217,9 @@ scripts/30b_mirror_line_map.py     data/core_modes_mirror_line.csv
 scripts/31_loop40_dipolar.py       fig29, data/loop40_dipolar.csv (run: ~70 min; src/c/gridclog_fast.c; needs 31b, 28, 25)
 scripts/31b_grain_threshold.py     data/loop_threshold_vs_grain.csv
 scripts/32_front_nucleus.py        fig30, data/front_nucleus*.csv (run, survey: ~1.5 h)
+scripts/33_core_cusp.py            fig31, data/core_cusp_branch.csv, hstar_vs_psi_fit.csv (needs sympy; ~2 min after 33b)
+scripts/33b_hstar_vs_psi.py        data/hstar_vs_psi.csv (~25 min; src/c/core_arrivals.c)
+scripts/33c_weak_core_cusp.py      prints the check of the weak-core cusp formula
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

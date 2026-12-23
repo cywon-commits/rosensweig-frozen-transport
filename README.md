@@ -122,7 +122,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     grain boundaries without limit (30–40 % stalled after 30 loops; 5–9 % loss per crossing); exclusion alone caps it
     (13–15 %, 3–7 % permanent); at $\Lambda$ = 0.1–0.15 nobody stays stuck (0–0.4 % over the last 10 loops) and the net
     displacement stays at 0.88–0.91 of ideal: grain boundaries become delay lines, not sinks. Perfect hexagons: no stall.
-25. **The front criterion is a gradient, not a speed.** Repeating result 22 at $\mu=10^{-4}$ and $3\times10^{-4}$:
+25. *(Withdrawn, see 34: an accident of two noise seeds.)* **The front criterion is a gradient, not a speed.** Repeating result 22 at $\mu=10^{-4}$ and $3\times10^{-4}$:
     the onset speed scales as $\mu^{0.7-1.0}$, not as $\hat\xi/\hat t\propto\mu^{1/4}$ (the 5.19 prediction fails).
     The three ramps collapse on the spatial slope of $\varepsilon$ behind the front: single crystals whenever the
     slope is steep enough, $\mu/v\gtrsim0.004$ per unit length (about 0.025 per wavelength), whatever $\mu$.
@@ -149,8 +149,22 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     ($\mu=10^{-3}$, $f=0.75$) permanent stalls drop from 32 % (30° loop) to 5.7 % without interactions, 0.5 % with a
     soft core and 0 with $\Lambda=0.1$; throughput rises from 0.84–0.89 to 1.10–1.19 a/loop (uniform-θ prediction
     1.23). The price is the orientation filter.
+31. **Where a core sits.** A core has a glide coordinate $x$ and a climb phase $\psi$. Symmetry gives
+    $E(x,\psi)=E(1/3-x,\psi)$, so cores sit on the line $x=1/6$ (≡ 2/3): 132/132 relaxed Swift–Hohenberg cores within
+    0.05 and 1388 isolated dislocations of ramped patterns centred on it (mean offset 0.001 ± 0.002). $\psi$ is not
+    fixed by symmetry and moves with $\varepsilon$ (2.7 → 5.5 rad between 0.1 and 0.3). On the relaxed patterns every
+    isolated sink is already open for the 30° loop; permanent stalls come from grain boundaries (5 of 827 at isolated pairs).
+32. **The core has its own puncture.** Two fold lines of the core-held trap meet at a point $H^*$ of control space; the
+    sink opens when the loop encloses $H^*$. Ten opening radii of centred and ±8°-shifted loops equal the distance to
+    $H^*$ within 0.55°. This replaces the wave-zero hypothesis of 28: right form, wrong point.
+33. **Dipolar tolerance of the 40° loop on a polycrystal.** No collapse of the weakest grains (predicted at
+    $|\theta|\approx20°$, not seen): the stall rate is independent of grain angle and the drift falls smoothly from
+    1.22 a ($\Lambda=0.15$) to 0.86 a (0.3), always above the 30° loop (0.52 a at 0.3). Reproduced on three KZ seeds.
+34. **Unseeded fronts: a probability set by speed.** With 24 noise seeds per point, the chance of a single-crystal nucleus
+    collapses on the front speed $v$ (one half at $v\approx0.15$–0.19 for $\mu=10^{-4}$–$10^{-3}$), not on $\mu/v$. Boundaries
+    formed in the nucleus are copied outward unchanged by slow fronts (0 of 15 healed), so seed or slow the start only.
 
-The derivations are in [`notes/theory.md`](notes/theory.md) (Korean).
+The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
 ## Layout
 
@@ -190,6 +204,13 @@ scripts/27_front_strip.py          fig25, data/front_strip.csv (quasi-1D strip f
 scripts/27b_planar_front.py        data/planar_front.csv (planar fronts: seeded, from noise)
 scripts/27c_seeded_circular_front.py fig25b, data/seeded_circular_front.csv (needs 27b's table and script 20's cache)
 scripts/28_loop40_polycrystal.py   fig26, data/loop40_per_grain.csv, loop40_polycrystal.csv (needs scripts 17, 22, 25)
+scripts/29_core_equilibrium.py     fig27, data/core_phase_*.csv, core_modes_sh.csv (relax | kz | modes | all; ~30 min)
+scripts/29b_stall_sites.py         prints where permanent stalls sit (needs script 28)
+scripts/30_core_fence.py           fig28, data/core_fence_jumps.csv, core_opening_*.csv (--rerun ~20 min; src/c/core_arrivals.c)
+scripts/30b_mirror_line_map.py     data/core_modes_mirror_line.csv
+scripts/31_loop40_dipolar.py       fig29, data/loop40_dipolar.csv (run: ~70 min; src/c/gridclog_fast.c; needs 31b, 28, 25)
+scripts/31b_grain_threshold.py     data/loop_threshold_vs_grain.csv
+scripts/32_front_nucleus.py        fig30, data/front_nucleus*.csv (run, survey: ~1.5 h)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

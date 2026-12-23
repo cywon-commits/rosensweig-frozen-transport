@@ -184,6 +184,10 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     closed then (21.8 deg) no radius opens the boundary, where it has opened (27.8 deg) a window 32-36 deg is left.
     A third (15.2 deg) has one site whose singular point lies at 47 deg. Neither the boundary's symmetry
     (mirror, glide, none) nor its energy separates closed from open; a 16 times slower drive changes nothing.
+39. **Loop radius on KZ polycrystals.** No optimum below 40 deg: stalls fall and drift rises monotonically up to
+    56 deg (drift 1.19 a per loop at 40 deg, 1.59 a at 56 deg, soft core and Lambda = 0.1). Above 30 deg a growing share
+    of grains has two lenses inside the loop and steps by sqrt(3) a. The earlier operating point of 40 deg came from
+    comparing 30 and 40 deg only.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -239,6 +243,7 @@ scripts/34_cusp_two_wave.py        fig32, data/cusp_rate_vs_wave3.csv (needs sym
 scripts/35_boundary_control_space.py  relax | run | (none: data/boundary_sinks.csv, fig33)  SH tilt bicrystals; ~22 min
 scripts/35b_core_classes.py        data/core_classes.csv (isolated core under loops around each lens; ~12 min)
 scripts/36_boundary_structures.py  table | track | windows | (none: fig34)  energy, symmetry and trap following at the boundaries; ~12 min
+scripts/37_kz_radius_scan.py       run | extra | (none: data/kz_radius_scan.csv, fig35)  loop radius 28-56 deg on KZ patterns; ~75 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -169,6 +169,11 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     agrees with the cusp equations within 0.8° above 17°. On the fold segments $\arg\kappa(H^*)-\psi=2.09\pm0.24$ with
     the row coordinate $\kappa=c_2+\bar c_3\bar c_1/|c_1|$ (zero at the lens). For 11 of 24 phases there is no point,
     only a smooth fold line. A closed form exists only for weak cores (trap at $a/\pi$, checked), not for the sinks.
+36. **How fast the cusp leaves the lens.** Climbing the core by $\psi$ shifts the three wave phases at the core by
+    $(-\tfrac12,1,-\tfrac12)\psi$; a field elevation step shifts them by $(-2,4,4)\,\delta e$ near the lens. Waves 1 and 2
+    are therefore compensated together by $\delta e=\delta\psi/4$, wave 3 is not. With two waves the cusp obeys an exact
+    one-variable reduction (checked to $10^{-15}$) and moves at 0.253 rad/rad; the third wave lowers this monotonically
+    to 0.168 at full weight (0.13-0.19 along the track). The correction from the third wave is numerical only.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -220,6 +225,7 @@ scripts/32_front_nucleus.py        fig30, data/front_nucleus*.csv (run, survey: 
 scripts/33_core_cusp.py            fig31, data/core_cusp_branch.csv, hstar_vs_psi_fit.csv (needs sympy; ~2 min after 33b)
 scripts/33b_hstar_vs_psi.py        data/hstar_vs_psi.csv (~25 min; src/c/core_arrivals.c)
 scripts/33c_weak_core_cusp.py      prints the check of the weak-core cusp formula
+scripts/34_cusp_two_wave.py        fig32, data/cusp_rate_vs_wave3.csv (needs sympy; ~3 min after 33)
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

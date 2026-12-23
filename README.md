@@ -179,6 +179,11 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     35 deg loop; with transport across it 23 of 28 are open from 30 deg, but 5 hold one accumulating sink per
     period at every radius up to 45 deg, which no isolated core does. The same tilt (21.8 deg) is closed in one
     structure and open in another; the variable that separates them was not found.
+38. **What a closed boundary is.** A boundary has several sites per period, each a sink over its own range of
+    loop radius. In two structures a second site turns into a sink near 38 deg; where the first site is still
+    closed then (21.8 deg) no radius opens the boundary, where it has opened (27.8 deg) a window 32-36 deg is left.
+    A third (15.2 deg) has one site whose singular point lies at 47 deg. Neither the boundary's symmetry
+    (mirror, glide, none) nor its energy separates closed from open; a 16 times slower drive changes nothing.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -233,6 +238,7 @@ scripts/33c_weak_core_cusp.py      prints the check of the weak-core cusp formul
 scripts/34_cusp_two_wave.py        fig32, data/cusp_rate_vs_wave3.csv (needs sympy; ~3 min after 33)
 scripts/35_boundary_control_space.py  relax | run | (none: data/boundary_sinks.csv, fig33)  SH tilt bicrystals; ~22 min
 scripts/35b_core_classes.py        data/core_classes.csv (isolated core under loops around each lens; ~12 min)
+scripts/36_boundary_structures.py  table | track | windows | (none: fig34)  energy, symmetry and trap following at the boundaries; ~12 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -78,8 +78,8 @@ def dislocations(u, dx):
 
 def run_job(job):
     """returns per-loop displacement of every colloid; saved to cache"""
-    m, seed, g0, sense, rho = job
-    f = CACHE / f'bic_m{m}_s{seed}_g{g0}_{sense}_r{rho}.npz'
+    m, seed, g0, sense, rho = job[:5]; inner = job[5] if len(job) > 5 else 25     # inner: relaxation steps per field step (drive speed ~ 1 / inner)
+    f = CACHE / (f'bic_m{m}_s{seed}_g{g0}_{sense}_r{rho}' + ('' if inner == 25 else f'_i{inner}') + '.npz')
     if f.exists():
         return job
     s18 = _mod('s18', '18_transport_on_kz.py')
@@ -100,7 +100,7 @@ def run_job(job):
     P = P[keep]
     fin = CACHE / (f.stem + '.in'); fout = fin.with_suffix('.bin')
     with open(fin, 'wb') as fh:
-        fh.write(struct.pack('<5i', N, len(Lp), 25, NLOOP, len(P)))
+        fh.write(struct.pack('<5i', N, len(Lp), inner, NLOOP, len(P)))
         fh.write(struct.pack('<9d', dx, 0.3, 0.0, 0.0, 0.05 * a, 0.0, 1.0, 3 * a, a))
         for gx, gy in Gr:
             fh.write((gx / amp).astype('<f4').tobytes()); fh.write((gy / amp).astype('<f4').tobytes())
@@ -206,5 +206,10 @@ if __name__ == '__main__':
             for k, j in enumerate(ex.map(run_job, jobs)):
                 if k % 40 == 0:
                     print(k, len(jobs), j, flush=True)
+    if what == 'slow':                                             # the boundaries that hold sinks at 45 deg, driven 4 and 16 times more slowly
+        jobs = [(m, s, 60, sense, rho, inner) for inner in (100, 400) for (m, s) in ((4, 0), (6, 1), (3, 1)) for sense in (-1, 1) for rho in ((35, 40, 45) if inner == 100 else (40, 45))]
+        with ProcessPoolExecutor(2) as ex:
+            for j in ex.map(run_job, jobs):
+                print(j, flush=True)
     if what == '':
         figure()

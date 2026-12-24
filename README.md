@@ -192,6 +192,12 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     drift is 1.6 times that of the 40 deg loop. Per unit length of the field path (drift / sin rho) the gain is flat
     within 4 % from 32 to 68 deg at Lambda = 0.1: large loops buy reliability and dipolar tolerance, not speed.
     At weak dipoles the density becomes less uniform beyond 44 deg; at Lambda = 0.3 it stays uniform.
+41. **Hexagon front speed and the threshold speed of the ramp.** With equal amplitudes the hexagon amplitude
+    equations give a direction-independent pushed front, $v_f=(-g_2+3\sqrt{g_2^2+15\varepsilon})/\sqrt{15}$; planar
+    Swift-Hohenberg fronts agree within 3-16 % at $\varepsilon=0$ for $g_2=0.5$-$1.5$. The threshold speed of the
+    unseeded ramp (0.14 at $g_2=1$) is not this speed: it is four times smaller and not monotonic in $g_2$. It is
+    independent of the ramp rate over a decade, which excludes every mechanism based on linear noise amplification
+    (those must scale as $\mu^{1/4}$). Its origin is still open.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -249,6 +255,8 @@ scripts/35b_core_classes.py        data/core_classes.csv (isolated core under lo
 scripts/36_boundary_structures.py  table | track | windows | (none: fig34)  energy, symmetry and trap following at the boundaries; ~12 min
 scripts/37_kz_radius_scan.py       run | extra | (none: data/kz_radius_scan.csv, fig35)  loop radius 28-56 deg on KZ patterns; ~75 min
 scripts/38_big_loops.py            run | (none: data/big_loops.csv, fig36)  loops up to 68 deg, Lambda up to 0.3; ~45 min after 37
+scripts/39_hexagon_front_speed.py  run  data/hexagon_front_speed.csv (planar hexagon fronts; ~2 min)
+scripts/40_nucleus_threshold.py    run | (none: data/nucleus_threshold*.csv, fig37)  unseeded ramp nuclei, 576 runs; ~22 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -198,6 +198,12 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     unseeded ramp (0.14 at $g_2=1$) is not this speed: it is four times smaller and not monotonic in $g_2$. It is
     independent of the ramp rate over a decade, which excludes every mechanism based on linear noise amplification
     (those must scale as $\mu^{1/4}$). Its origin is still open.
+    (Result 42 withdraws the last two sentences.)
+42. **What decides the nucleus.** With the same noise seeds the verdict is the same for $g_2=0.7$-$1$ (90-93 of 96
+    runs): it is fixed by the noise field before the pattern is nonlinear. Stronger noise gives more single
+    crystals. Both follow from the ratio of the supercritical disc at nucleation to the linear coherence length,
+    $R_u/\xi=v\varepsilon_j^{3/2}/2\mu$ (half of the runs are single at 4-9). The dependence on the ramp rate is
+    not determined: results vary between seed sets, and the earlier claim of independence is withdrawn.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -257,6 +263,7 @@ scripts/37_kz_radius_scan.py       run | extra | (none: data/kz_radius_scan.csv,
 scripts/38_big_loops.py            run | (none: data/big_loops.csv, fig36)  loops up to 68 deg, Lambda up to 0.3; ~45 min after 37
 scripts/39_hexagon_front_speed.py  run  data/hexagon_front_speed.csv (planar hexagon fronts; ~2 min)
 scripts/40_nucleus_threshold.py    run | (none: data/nucleus_threshold*.csv, fig37)  unseeded ramp nuclei, 576 runs; ~22 min
+scripts/41_nucleus_mechanism.py    run | big | big512 | (none: data/nucleus_mechanism.csv, fig38)  g2 and noise scans, larger boxes; ~15 min + ~1.5 h
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

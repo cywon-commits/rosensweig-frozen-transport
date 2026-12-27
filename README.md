@@ -231,6 +231,12 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 48. **Why the ramp constant is smaller.** At $\mu=10^{-3}$, one spot and noise give the same constant (1.72 and 1.61
     in a static disc, 1.19 and 1.24 in a growing one), and noise after nucleation changes none of 144 verdicts.
     The growth of the disc lowers it; freezing the disc at nucleation restores part (1.40; paired 11 to 0).
+49. **Form of the threshold law.** The three-wave amplitude equations contain no $k$ and allow only
+    $R\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$; the data exclude this. With a $g_2$-dependent ceiling the power of
+    $k$ is 0.97 (0.81-1.22), so $R_{1/2}=k\xi^2h(\varepsilon_0/g_2^2)$, a paraxial diffraction length, with
+    $h$ weak ($\sim e^{0.19}$) and not derived. The disc radius acts only after nucleation (4a to 8a: 1 of 24
+    single, 8a to 4a: 18), and erasing the field beyond 2.5 a at nucleation changes little: the seed of the
+    polycrystal is inside the nucleus, not in the outer waves (corrects results 43-45).
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -297,6 +303,7 @@ scripts/44_spot_map.py             run | big | (none: data/spot_map.csv, fig41) 
 scripts/45_ramp_fresnel_test.py    run | (none: data/ramp_fresnel_test.csv, fig42)  unseeded ramp at three ramp rates, 512 box; ~75 min
 scripts/46_source_radius.py        run | (none: data/source_radius.csv)  source radius of the linear field for ten preparations; ~1 min
 scripts/47_disc_to_ramp.py         run | (none: data/disc_to_ramp.csv, fig43; needs 44, 45, 46)  static disc to ramp, one change at a time; ~25 min
+scripts/48_threshold_law.py        const | uni | cut | swap | (none: data/threshold_law.csv, fig44; needs 44, 47)  scaling test and what decides the verdict; ~45 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

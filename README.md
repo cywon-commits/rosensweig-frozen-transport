@@ -225,6 +225,12 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     $\mu=10^{-3}$, $3\times10^{-4}$, $10^{-4}$ (intervals of about $\pm$35%): independent of the ramp rate, restoring
     the claim withdrawn in result 42. The static-disc constant does not carry over: half of the runs are single
     at $v\varepsilon_j^2/4\mu=0.8$-$1.2$, not 1.8, and the remaining drift is not explained.
+47. **Not a Fresnel distance.** At fixed $\varepsilon_0=0.2$ the source radius (rms angular harmonic of the linear
+    field) changes 2.8-fold between preparations and the half radius stays at 4.3-5.9 a: the exponent is 0.1-0.2,
+    not 2. $R_{1/2}\varepsilon_0/4=1.5$-$2.1$ holds for all ten preparations, without a derivation.
+48. **Why the ramp constant is smaller.** At $\mu=10^{-3}$, one spot and noise give the same constant (1.72 and 1.61
+    in a static disc, 1.19 and 1.24 in a growing one), and noise after nucleation changes none of 144 verdicts.
+    The growth of the disc lowers it; freezing the disc at nucleation restores part (1.40; paired 11 to 0).
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -289,6 +295,8 @@ scripts/42_linear_spreading.py     run | (none: data/linear_spreading.csv, fig39
 scripts/43_spot_in_disc.py         run | weak | (none: data/spot_in_disc.csv, fig40)  one spot in a static disc, no noise; ~20 min each
 scripts/44_spot_map.py             run | big | (none: data/spot_map.csv, fig41)  (eps0, g2) map with the order in time; ~30 min + ~20 min
 scripts/45_ramp_fresnel_test.py    run | (none: data/ramp_fresnel_test.csv, fig42)  unseeded ramp at three ramp rates, 512 box; ~75 min
+scripts/46_source_radius.py        run | (none: data/source_radius.csv)  source radius of the linear field for ten preparations; ~1 min
+scripts/47_disc_to_ramp.py         run | (none: data/disc_to_ramp.csv, fig43; needs 44, 45, 46)  static disc to ramp, one change at a time; ~25 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -1,0 +1,36 @@
+arm,R_over_a (static) or v (growing),median_R_over_kxi2,n_runs,n_single_crystal,median_order
+"static, spot",2.5,0.907,16,15,0.994
+"static, spot",3.0,1.088,16,14,0.995
+"static, spot",4.0,1.451,16,12,0.995
+"static, spot",5.0,1.814,16,9,0.991
+"static, spot",6.5,2.358,16,2,0.698
+"static, spot",8.0,2.902,16,0,0.363
+"static, field",2.5,0.907,24,19,0.998
+"static, field",3.5,1.27,24,16,0.998
+"static, field",5.0,1.814,24,11,0.889
+"static, field",6.5,2.358,24,7,0.88
+"static, field",8.0,2.902,24,3,0.805
+"growing, spot",0.05,0.842,24,18,0.996
+"growing, spot",0.08,1.053,24,16,0.998
+"growing, spot",0.12,1.317,24,15,0.995
+"growing, spot",0.18,1.791,24,3,0.784
+"growing, spot",0.27,2.424,24,0,0.736
+"growing, spot",0.4,2.873,24,0,0.653
+"noise, then frozen",0.05,0.842,24,22,0.993
+"noise, then frozen",0.08,1.053,24,18,0.999
+"noise, then frozen",0.12,1.194,24,12,0.917
+"noise, then frozen",0.18,1.616,24,10,0.93
+"noise, then frozen",0.27,2.175,24,7,0.88
+"noise, then frozen",0.4,2.873,24,1,0.826
+"noise, then quiet",0.05,0.842,24,20,0.985
+"noise, then quiet",0.08,1.053,24,18,0.997
+"noise, then quiet",0.12,1.194,24,12,0.886
+"noise, then quiet",0.18,1.616,24,6,0.812
+"noise, then quiet",0.27,2.175,24,3,0.84
+"noise, then quiet",0.4,2.873,24,0,0.824
+noise throughout,0.05,0.842,24,20,0.985
+noise throughout,0.08,1.053,24,18,0.997
+noise throughout,0.12,1.194,24,12,0.886
+noise throughout,0.18,1.616,24,6,0.812
+noise throughout,0.27,2.175,24,3,0.84
+noise throughout,0.4,2.873,24,0,0.824

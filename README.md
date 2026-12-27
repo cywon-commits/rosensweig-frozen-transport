@@ -216,6 +216,11 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     runs are single at $R=7.7\xi$ and $7.0\xi$, as in the ramp. The constant is not universal: it moves with
     $g_2$ (4.9-9.5 $\xi$ for 1.3-0.7) and the preparation, and at $\varepsilon_0=0.1$ nearly all runs are single
     up to $11.5\xi$. A hexagon spot with up to 0.3 of isotropic admixture always gives a single crystal.
+45. **The variable is $R\varepsilon_0$.** Over $\varepsilon_0=0.1$-$0.3$ (512 box for 0.1) the verdict follows
+    $R\varepsilon_0^{p}$ with $p=1.0$ (0.9-1.1): half of the runs are single at $R=C\,k\xi^2=4C/\varepsilon_0$,
+    $C=1.76$-$1.93$ for $g_2=1$ (1.2-1.4 for 1.3, 1.8-2.5 for 0.7). This corrects results 43-44 ($R/\xi$).
+    $g_2$ does not enter the inner formation (order at $0.6R$) but the outer part and the healing. For the ramp
+    it gives $v_c\approx4C\mu/\varepsilon_j^2$, independent of $\mu$ up to a logarithm (0.16-0.27; not yet tested).
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -278,6 +283,7 @@ scripts/40_nucleus_threshold.py    run | (none: data/nucleus_threshold*.csv, fig
 scripts/41_nucleus_mechanism.py    run | big | big512 | (none: data/nucleus_mechanism.csv, fig38)  g2 and noise scans, larger boxes; ~15 min + ~1.5 h
 scripts/42_linear_spreading.py     run | (none: data/linear_spreading.csv, fig39)  linear mode of the cone, radial wavevector, foreign grains; ~2 min
 scripts/43_spot_in_disc.py         run | weak | (none: data/spot_in_disc.csv, fig40)  one spot in a static disc, no noise; ~20 min each
+scripts/44_spot_map.py             run | big | (none: data/spot_map.csv, fig41)  (eps0, g2) map with the order in time; ~30 min + ~20 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -211,6 +211,11 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     the radius ($\langle\cos2\alpha\rangle>0.9$ beyond 2.5 a), which one lattice cannot follow: foreign grains have
     radial wavevectors and sit between the lattice directions of the nucleus. The threshold constant (4-9) is
     not derived.
+44. **The constant, with a controlled source.** One isotropic spot in a noise-free static disc
+    $\varepsilon_0(1-r/R)$ is enough to give polycrystals. For $\varepsilon_0=0.2$ and 0.3 ($g_2=1$) half of the
+    runs are single at $R=7.7\xi$ and $7.0\xi$, as in the ramp. The constant is not universal: it moves with
+    $g_2$ (4.9-9.5 $\xi$ for 1.3-0.7) and the preparation, and at $\varepsilon_0=0.1$ nearly all runs are single
+    up to $11.5\xi$. A hexagon spot with up to 0.3 of isotropic admixture always gives a single crystal.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -272,6 +277,7 @@ scripts/39_hexagon_front_speed.py  run  data/hexagon_front_speed.csv (planar hex
 scripts/40_nucleus_threshold.py    run | (none: data/nucleus_threshold*.csv, fig37)  unseeded ramp nuclei, 576 runs; ~22 min
 scripts/41_nucleus_mechanism.py    run | big | big512 | (none: data/nucleus_mechanism.csv, fig38)  g2 and noise scans, larger boxes; ~15 min + ~1.5 h
 scripts/42_linear_spreading.py     run | (none: data/linear_spreading.csv, fig39)  linear mode of the cone, radial wavevector, foreign grains; ~2 min
+scripts/43_spot_in_disc.py         run | weak | (none: data/spot_in_disc.csv, fig40)  one spot in a static disc, no noise; ~20 min each
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

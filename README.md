@@ -204,6 +204,13 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     crystals. Both follow from the ratio of the supercritical disc at nucleation to the linear coherence length,
     $R_u/\xi=v\varepsilon_j^{3/2}/2\mu$ (half of the runs are single at 4-9). The dependence on the ramp rate is
     not determined: results vary between seed sets, and the earlier claim of independence is withdrawn.
+43. **The linear problem.** In the cone $\varepsilon=\mu(t-r/v)$ the noise-grown field is not local noise but a
+    wave fed from the first spot, with envelope $\exp[-\tfrac23(r/\ell)^{3/2}]$, $\ell=(4v/\mu)^{1/3}$ (measured
+    slope 0.72-0.91 of $\tfrac12\sqrt{\mu r/v}$). At the edge of the supercritical disc the exponent is
+    $\tfrac23R_u/\xi$: the variable of result 42 is the decay exponent of this mode. Its wavevector points along
+    the radius ($\langle\cos2\alpha\rangle>0.9$ beyond 2.5 a), which one lattice cannot follow: foreign grains have
+    radial wavevectors and sit between the lattice directions of the nucleus. The threshold constant (4-9) is
+    not derived.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -264,6 +271,7 @@ scripts/38_big_loops.py            run | (none: data/big_loops.csv, fig36)  loop
 scripts/39_hexagon_front_speed.py  run  data/hexagon_front_speed.csv (planar hexagon fronts; ~2 min)
 scripts/40_nucleus_threshold.py    run | (none: data/nucleus_threshold*.csv, fig37)  unseeded ramp nuclei, 576 runs; ~22 min
 scripts/41_nucleus_mechanism.py    run | big | big512 | (none: data/nucleus_mechanism.csv, fig38)  g2 and noise scans, larger boxes; ~15 min + ~1.5 h
+scripts/42_linear_spreading.py     run | (none: data/linear_spreading.csv, fig39)  linear mode of the cone, radial wavevector, foreign grains; ~2 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -233,10 +233,18 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     The growth of the disc lowers it; freezing the disc at nucleation restores part (1.40; paired 11 to 0).
 49. **Form of the threshold law.** The three-wave amplitude equations contain no $k$ and allow only
     $R\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$; the data exclude this. With a $g_2$-dependent ceiling the power of
-    $k$ is 0.97 (0.81-1.22), so $R_{1/2}=k\xi^2h(\varepsilon_0/g_2^2)$, a paraxial diffraction length, with
-    $h$ weak ($\sim e^{0.19}$) and not derived. The disc radius acts only after nucleation (4a to 8a: 1 of 24
+    $k$ is 0.97 (0.81-1.22), so $R_{1/2}=k\xi^2h(\varepsilon_0/g_2^2)$ with
+    $h$ weak ($\sim e^{0.19}$) (an effective form; results 50-51 replace the reading as a diffraction length). The disc radius acts only after nucleation (4a to 8a: 1 of 24
     single, 8a to 4a: 18), and erasing the field beyond 2.5 a at nucleation changes little: the seed of the
     polycrystal is inside the nucleus, not in the outer waves (corrects results 43-45).
+50. **Planted nuclei.** Halving two of the three waves or turning one by 20 degrees changes nothing; a perfect but
+    narrow hexagon still gives a polycrystal in a large disc. At fixed width the half radius goes as
+    $1/\varepsilon_0$ and grows about linearly with the width: it is not a diffraction length $kw^2$. The wavenumber
+    selected by the front is excluded too (cubic dispersion changed from -1 to 2 times, no effect).
+51. **$k$ enters through the non-resonant harmonics.** With the waves at $|k|=0,\sqrt3,2$ damped, the verdicts for
+    $g_2=0.7$-$1.4$ fall on one curve, $R_{1/2}\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$ with $F=3.95, 3.47, 3.15\,a$ at
+    0.1, 0.2, 0.4, and the low ceiling at $g_2>1$ disappears. The harmonics shorten the radius by
+    $1-0.2g_2^2/k^4$. The $1/\varepsilon_0$ of result 45 is an effective exponent; without harmonics it is $-0.66$.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -304,6 +312,9 @@ scripts/45_ramp_fresnel_test.py    run | (none: data/ramp_fresnel_test.csv, fig4
 scripts/46_source_radius.py        run | (none: data/source_radius.csv)  source radius of the linear field for ten preparations; ~1 min
 scripts/47_disc_to_ramp.py         run | (none: data/disc_to_ramp.csv, fig43; needs 44, 45, 46)  static disc to ramp, one change at a time; ~25 min
 scripts/48_threshold_law.py        const | uni | cut | swap | (none: data/threshold_law.csv, fig44; needs 44, 47)  scaling test and what decides the verdict; ~45 min
+scripts/49_seeded_asymmetry.py     run | width  planted nuclei with a controlled asymmetry and width; ~50 min
+scripts/50_wavenumber_selection.py run  cubic dispersion changed near the ring; ~10 min
+scripts/51_harmonics_off.py        run | eps | (none: tables and fig45 for 49-51; data/harmonics_off.csv, planted_nuclei.csv, wavenumber_selection.csv; needs 48)  ~40 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

@@ -185,7 +185,7 @@ def quad_field(offs, xi=3.0, amp=0.35, N=NB, dx=DXB):
 def relax(u, eps=0.3, g2=1.0, tmax=4000, dt=0.5, dx=DXB, every=None, sites=None):
     N = u.shape[0]
     KX, KY = sh.wavenumbers(N, dx)
-    K2 = (KX ** 2 + KY ** 2).astype(np.float32); Lk = -(1 - K2) ** 2
+    K2 = (KX ** 2 + KY ** 2); Lk = -(1 - K2) ** 2
     E = np.exp(Lk * dt).astype(np.float32)
     Phi = np.where(np.abs(Lk) > 1e-8, (np.exp(Lk * dt) - 1) / np.where(np.abs(Lk) > 1e-8, Lk, 1), dt).astype(np.float32)
     uk = sfft.rfft2(u); tr = []

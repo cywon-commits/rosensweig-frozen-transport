@@ -27,7 +27,7 @@ def ramp(N=512, dx=np.pi / 4, g2=0.6, mu=1e-3, eps0=-0.2, eps1=None, stop_factor
     freeze-out, i.e. after a time ~ eps_hat / mu that scales like the KZ time), capped at eps_max (then held)."""
     rng = np.random.default_rng(seed)
     KX, KY = wavenumbers(N, dx)
-    K2 = (KX ** 2 + KY ** 2).astype(np.float32)
+    K2 = (KX ** 2 + KY ** 2)
     Lk = -(1 - K2) ** 2
     E = np.exp(Lk * dt).astype(np.float32)
     Phi = np.where(np.abs(Lk) > 1e-8, (np.exp(Lk * dt) - 1) / np.where(np.abs(Lk) > 1e-8, Lk, 1), dt).astype(np.float32)
@@ -162,7 +162,7 @@ def ramp_front(N=512, dx=np.pi / 4, g2=1.0, mu=1e-3, v=0.05, eps_floor=-0.2, eps
     `hold` time units more.  seed_radius > 0 starts from a single-crystal disk at the centre.  Returns u."""
     rng = np.random.default_rng(seed)
     KX, KY = wavenumbers(N, dx)
-    K2 = (KX ** 2 + KY ** 2).astype(np.float32)
+    K2 = (KX ** 2 + KY ** 2)
     Lk = -(1 - K2) ** 2
     E = np.exp(Lk * dt).astype(np.float32)
     Phi = np.where(np.abs(Lk) > 1e-8, (np.exp(Lk * dt) - 1) / np.where(np.abs(Lk) > 1e-8, Lk, 1), dt).astype(np.float32)
@@ -207,7 +207,7 @@ def ramp_strip(Nx=2048, Ny=16, dx=np.pi / 4, g2=1.0, s=0.002, v=0.1, x0=100.0, t
     kx = 2 * np.pi * sfft.fftfreq(Nx, d=dx)
     ky = 2 * np.pi * sfft.rfftfreq(Ny, d=dx)
     KX, KY = np.meshgrid(kx, ky, indexing='ij')
-    K2 = (KX ** 2 + KY ** 2).astype(np.float32)
+    K2 = (KX ** 2 + KY ** 2)
     Lk = -(1 - K2) ** 2
     E = np.exp(Lk * dt).astype(np.float32)
     Phi = np.where(np.abs(Lk) > 1e-8, (np.exp(Lk * dt) - 1) / np.where(np.abs(Lk) > 1e-8, Lk, 1), dt).astype(np.float32)
@@ -255,7 +255,7 @@ def ramp_planar(Nx=512, Ny=128, dx=np.pi / 4, g2=1.0, mu=1e-3, v=0.3, seed_orien
     kx = 2 * np.pi * sfft.fftfreq(Nx, d=dx)
     ky = 2 * np.pi * sfft.rfftfreq(Ny, d=dx)
     KX, KY = np.meshgrid(kx, ky, indexing='ij')
-    K2 = (KX ** 2 + KY ** 2).astype(np.float32)
+    K2 = (KX ** 2 + KY ** 2)
     Lk = -(1 - K2) ** 2
     E = np.exp(Lk * dt).astype(np.float32)
     Phi = np.where(np.abs(Lk) > 1e-8, (np.exp(Lk * dt) - 1) / np.where(np.abs(Lk) > 1e-8, Lk, 1), dt).astype(np.float32)

@@ -7,11 +7,12 @@ magnetic pattern. Paramagnetic colloids above it can be moved by slow loops of a
 field. This repository holds a first-harmonic model of that system, the symmetry analysis, and the
 scripts that reproduce every figure and table.
 
-**Paper plan and the current status of each numbered result (which are withdrawn or superseded):**
+**Plan of paper III and the current status of each numbered result:**
 [`paper/plan.md`](paper/plan.md) (Korean).
 
 Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon-commits/rosensweig-lattice-dynamics) (paper I, phonons of the liquid spike lattice) and
-[`rosensweig-wave-crystal`](https://github.com/cywon-commits/rosensweig-wave-crystal) (paper II, wave crystal and Θ topology).
+[`rosensweig-wave-crystal`](https://github.com/cywon-commits/rosensweig-wave-crystal) (paper II, wave crystal and Θ topology), and
+[`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold) (paper IV, when a hexagonal pattern grown from one point is a single crystal; split off from this repository on 2026-12-28).
 
 ## Main results
 
@@ -102,20 +103,14 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     instability was found; notes 5.14 gives the planned ramp-plus-transport calculation.
 18. **Meridian loop keeps the dipolar tolerance.** With $B\ge\rho$ its linear threshold equals the circle's
     (0.281 at 20°, 0.304 at 30°) and lock-step breaks in the same $\Lambda$ window.
-19. **Hexagonal KZ defects are grain boundaries.** Ramped hexagonal Swift–Hohenberg ($g_2$ = 0.6–1.5, 512²):
-    $\hat\varepsilon\propto\mu^{0.54}$ (KZ ½ with its log), but the 5/7 density goes as $\mu^{0.16-0.18}$ with
-    $\rho\,\xi_6\approx0.09$ constant: defects sit on grain-boundary lines, $\rho\propto1/\xi_6$, not $\xi^{-2}$.
-    $g_2$ changes the amount, not the exponent.
+19. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Hexagonal KZ defects are grain boundaries.
 20. **Transport on real KZ patterns.** The 30° loop pumps every grain (perfect control 100 %); about 1.7 % of the
     colloids stop per grain-boundary crossing, independent of ramp rate, so $\Phi(L)\simeq e^{-0.017L/\xi_6}$ and the
     ramp rate enters only through $\xi_6\propto\mu^{-0.17}$. *Corrected in result 24: the per-crossing loss is 5–9 %, not 1.7 %.*
 21. **The leaky sink, mapped.** For the 30° loop at $\Lambda$ = 0.1–0.15 no clog forms up to $f\approx0.75$ (three
     seeds), partly at $f=0.9$, and the single file returns at $f=1$. The 30° loop already leaks partly at
     $\Lambda=0$ (growth below the single-file rate), unlike the 6° loop; dipoles complete the leak.
-22. **A slow threshold front makes a single crystal.** Growing the $\varepsilon=0$ front from one point at speed $v$
-    (same $g_2=1$, $\mu=10^{-3}$, 512²): $v\le0.2$ gives no 5/7 cone at all (3500 cones, one orientation); defects
-    appear between 0.2 and 0.5, at 1.3–3 times $\hat\xi/\hat t=0.16$ of the uniform ramp, and stay below the uniform
-    density (half of it at $v=2$).
+22. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* A slow threshold front makes a single crystal.
 23. **Why the 30° loop leaks without dipoles.** Not sideways: its barriers into the neighbouring rows are higher than
     the 6° loop's (1.50 vs 0.62), and both sinks collect exactly one non-interacting particle per loop. The held
     particle sits 0.14a from the core and a forward push of 0.06 frees it into the row beyond (6° loop: 0.28), so
@@ -125,10 +120,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     grain boundaries without limit (30–40 % stalled after 30 loops; 5–9 % loss per crossing); exclusion alone caps it
     (13–15 %, 3–7 % permanent); at $\Lambda$ = 0.1–0.15 nobody stays stuck (0–0.4 % over the last 10 loops) and the net
     displacement stays at 0.88–0.91 of ideal: grain boundaries become delay lines, not sinks. Perfect hexagons: no stall.
-25. *(Withdrawn, see 34: an accident of two noise seeds.)* **The front criterion is a gradient, not a speed.** Repeating result 22 at $\mu=10^{-4}$ and $3\times10^{-4}$:
-    the onset speed scales as $\mu^{0.7-1.0}$, not as $\hat\xi/\hat t\propto\mu^{1/4}$ (the 5.19 prediction fails).
-    The three ramps collapse on the spatial slope of $\varepsilon$ behind the front: single crystals whenever the
-    slope is steep enough, $\mu/v\gtrsim0.004$ per unit length (about 0.025 per wavelength), whatever $\mu$.
+25. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* The front criterion is a gradient, not a speed.
 26. **Loop radius opens the sink.** Without interactions, arrivals stack at the core for loop radii up to 30° but
     merge into a neighbouring row for 35° and 40° (the integer $(\mathbf b\times\mathbf D)/A_c$ stays one per loop).
     With exclusion, the fed clog at $\Lambda=0$, $f=0.75$ grows 1.47–1.51/loop for 6–20°, 0.97 at 30°, 0.74 at 35°,
@@ -142,11 +134,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     merged fraction of eight core positions is 0, 1/8, 3/8, 5/8, 5/8, 7/8, 1 at 6, 12, 20, 25, 30, 35, 40°. The mirror
     $x\to-x$ maps $\mathbf b=\mathbf a_1$ at position $x$ to $\mathbf a_1-\mathbf a_2$ at $1/2-x$ (8/8 checked), so the
     earlier "two Burgers vectors differ" is a core-position effect (fed clog at 30°: 0.97 vs 0.83/loop).
-29. **Front defects come from the start, not from a lagging edge.** In a quasi-1D strip the hexagon edge runs ahead
-    of the $\varepsilon=0$ line for every $v\le0.3$ and lags only at $v=1$; nothing nucleates ahead of it. A planar
-    front grown from a single-crystal seed stays defect-free up to $v=0.3$ (both noise seeds), while fronts grown
-    from noise pick up defects already at $v$ = 0.1–0.2. Circular fronts started from noise hold 15–20 defects within
-    $r<40$ for $v\ge0.5$; with a seeded centre, 0–2. Practical reading: seed the point where curing starts.
+29. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Front defects come from the start, not from a lagging edge.
 30. **A 40° loop on a polycrystal.** Per grain, the first-loop step is $a$ along the grain for $|\theta|<20°$ and
     $1.70a$ rotated by about 30° for $|\theta|>20°$ (symmetry prediction: $\sqrt3a$, 30°). Over a KZ pattern
     ($\mu=10^{-3}$, $f=0.75$) permanent stalls drop from 32 % (30° loop) to 5.7 % without interactions, 0.5 % with a
@@ -163,9 +151,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 33. **Dipolar tolerance of the 40° loop on a polycrystal.** No collapse of the weakest grains (predicted at
     $|\theta|\approx20°$, not seen): the stall rate is independent of grain angle and the drift falls smoothly from
     1.22 a ($\Lambda=0.15$) to 0.86 a (0.3), always above the 30° loop (0.52 a at 0.3). Reproduced on three KZ seeds.
-34. **Unseeded fronts: a probability set by speed.** With 24 noise seeds per point, the chance of a single-crystal nucleus
-    collapses on the front speed $v$ (one half at $v\approx0.15$–0.19 for $\mu=10^{-4}$–$10^{-3}$), not on $\mu/v$. Boundaries
-    formed in the nucleus are copied outward unchanged by slow fronts (0 of 15 healed), so seed or slow the start only.
+34. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Unseeded fronts: a probability set by speed.
 35. **What $H^*$ is.** A corner of the region where the core-held trap exists, of two kinds: a cusp (solved directly:
     28.0° from the lens against a measured 28.5 ± 0.5°) or the crossing of two fold lines. Followed in the climb phase
     $\psi$, the cusp comes out of the lens itself and moves outward by 6–7° per radian; along it the opening radius
@@ -195,64 +181,18 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     drift is 1.6 times that of the 40 deg loop. Per unit length of the field path (drift / sin rho) the gain is flat
     within 4 % from 32 to 68 deg at Lambda = 0.1: large loops buy reliability and dipolar tolerance, not speed.
     At weak dipoles the density becomes less uniform beyond 44 deg; at Lambda = 0.3 it stays uniform.
-41. **Hexagon front speed and the threshold speed of the ramp.** With equal amplitudes the hexagon amplitude
-    equations give a direction-independent pushed front, $v_f=(-g_2+3\sqrt{g_2^2+15\varepsilon})/\sqrt{15}$; planar
-    Swift-Hohenberg fronts agree within 3-16 % at $\varepsilon=0$ for $g_2=0.5$-$1.5$. The threshold speed of the
-    unseeded ramp (0.14 at $g_2=1$) is not this speed: it is four times smaller and not monotonic in $g_2$. It is
-    independent of the ramp rate over a decade, which excludes every mechanism based on linear noise amplification
-    (those must scale as $\mu^{1/4}$). Its origin is still open.
-    (Result 42 withdraws the last two sentences.)
-42. **What decides the nucleus.** With the same noise seeds the verdict is the same for $g_2=0.7$-$1$ (90-93 of 96
-    runs): it is fixed by the noise field before the pattern is nonlinear. Stronger noise gives more single
-    crystals. Both follow from the ratio of the supercritical disc at nucleation to the linear coherence length,
-    $R_u/\xi=v\varepsilon_j^{3/2}/2\mu$ (half of the runs are single at 4-9). The dependence on the ramp rate is
-    not determined: results vary between seed sets, and the earlier claim of independence is withdrawn.
-43. **The linear problem.** In the cone $\varepsilon=\mu(t-r/v)$ the noise-grown field is not local noise but a
-    wave fed from the first spot, with envelope $\exp[-\tfrac23(r/\ell)^{3/2}]$, $\ell=(4v/\mu)^{1/3}$ (measured
-    slope 0.72-0.91 of $\tfrac12\sqrt{\mu r/v}$). At the edge of the supercritical disc the exponent is
-    $\tfrac23R_u/\xi$: the variable of result 42 is the decay exponent of this mode. Its wavevector points along
-    the radius ($\langle\cos2\alpha\rangle>0.9$ beyond 2.5 a), which one lattice cannot follow: foreign grains have
-    radial wavevectors and sit between the lattice directions of the nucleus. The threshold constant (4-9) is
-    not derived.
-44. **The constant, with a controlled source.** One isotropic spot in a noise-free static disc
-    $\varepsilon_0(1-r/R)$ is enough to give polycrystals. For $\varepsilon_0=0.2$ and 0.3 ($g_2=1$) half of the
-    runs are single at $R=7.7\xi$ and $7.0\xi$, as in the ramp. The constant is not universal: it moves with
-    $g_2$ (4.9-9.5 $\xi$ for 1.3-0.7) and the preparation, and at $\varepsilon_0=0.1$ nearly all runs are single
-    up to $11.5\xi$. A hexagon spot with up to 0.3 of isotropic admixture always gives a single crystal.
-45. **The variable is $R\varepsilon_0$.** Over $\varepsilon_0=0.1$-$0.3$ (512 box for 0.1) the verdict follows
-    $R\varepsilon_0^{p}$ with $p=1.0$ (0.9-1.1): half of the runs are single at $R=C\,k\xi^2=4C/\varepsilon_0$,
-    $C=1.76$-$1.93$ for $g_2=1$ (1.2-1.4 for 1.3, 1.8-2.5 for 0.7). This corrects results 43-44 ($R/\xi$).
-    $g_2$ does not enter the inner formation (order at $0.6R$) but the outer part and the healing. For the ramp
-    it gives $v_c\approx4C\mu/\varepsilon_j^2$, independent of $\mu$ up to a logarithm (0.16-0.27; not yet tested).
-46. **Ramp test.** With independent seeds in a 512 box the threshold speed is 0.110, 0.126, 0.112 for
-    $\mu=10^{-3}$, $3\times10^{-4}$, $10^{-4}$ (intervals of about $\pm$35%): independent of the ramp rate, restoring
-    the claim withdrawn in result 42. The static-disc constant does not carry over: half of the runs are single
-    at $v\varepsilon_j^2/4\mu=0.8$-$1.2$, not 1.8, and the remaining drift is not explained.
-47. **Not a Fresnel distance.** At fixed $\varepsilon_0=0.2$ the source radius (rms angular harmonic of the linear
-    field) changes 2.8-fold between preparations and the half radius stays at 4.3-5.9 a: the exponent is 0.1-0.2,
-    not 2. $R_{1/2}\varepsilon_0/4=1.5$-$2.1$ holds for all ten preparations, without a derivation.
-48. **Why the ramp constant is smaller.** At $\mu=10^{-3}$, one spot and noise give the same constant (1.72 and 1.61
-    in a static disc, 1.19 and 1.24 in a growing one), and noise after nucleation changes none of 144 verdicts.
-    The growth of the disc lowers it; freezing the disc at nucleation restores part (1.40; paired 11 to 0).
-49. **Form of the threshold law.** The three-wave amplitude equations contain no $k$ and allow only
-    $R\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$; the data exclude this. With a $g_2$-dependent ceiling the power of
-    $k$ is 0.97 (0.81-1.22), so $R_{1/2}=k\xi^2h(\varepsilon_0/g_2^2)$ with
-    $h$ weak ($\sim e^{0.19}$) (an effective form; results 50-51 replace the reading as a diffraction length). The disc radius acts only after nucleation (4a to 8a: 1 of 24
-    single, 8a to 4a: 18), and erasing the field beyond 2.5 a at nucleation changes little: the seed of the
-    polycrystal is inside the nucleus, not in the outer waves (corrects results 43-45).
-50. **Planted nuclei.** Halving two of the three waves or turning one by 20 degrees changes nothing; a perfect but
-    narrow hexagon still gives a polycrystal in a large disc. At fixed width the half radius goes as
-    $1/\varepsilon_0$ and grows about linearly with the width: it is not a diffraction length $kw^2$. The wavenumber
-    selected by the front is excluded too (cubic dispersion changed from -1 to 2 times, no effect).
-51. **$k$ enters through the non-resonant harmonics.** With the waves at $|k|=0,\sqrt3,2$ damped, the verdicts for
-    $g_2=0.7$-$1.4$ fall on one curve, $R_{1/2}\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$ with $F=3.95, 3.47, 3.15\,a$ at
-    0.1, 0.2, 0.4, and the low ceiling at $g_2>1$ disappears. The harmonics shorten the radius by
-    $1-0.2g_2^2/k^4$. The $1/\varepsilon_0$ of result 45 is an effective exponent; without harmonics it is $-0.66$.
-52. **Why about 12 $\xi$ (attempt, not a derivation).** If a foreign grain forms once the local growth during the wait
-    for the lattice front, $\Lambda=\max\varepsilon(r)\int(1/v_f-1/4\sqrt\varepsilon)dr$, reaches a fixed value, the smooth
-    discs $1-x$, $1-x^2$, $1-x^4$ at $\varepsilon_0=0.1$-$0.4$ all give $\Lambda=0.52$-$0.68$. Discs with sharp edges do not
-    (0.9-1.0), the front positions measured directly do not support the picture, and $\Lambda$ is not derived.
-    A weak outer shelf ($0.25\varepsilon_0$) of any width tested is harmless.
+41. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Hexagon front speed and the threshold speed of the ramp.
+42. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* What decides the nucleus.
+43. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* The linear problem.
+44. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* The constant, with a controlled source.
+45. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* The variable is $R\varepsilon_0$.
+46. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Ramp test.
+47. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Not a Fresnel distance.
+48. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Why the ramp constant is smaller.
+49. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Form of the threshold law.
+50. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Planted nuclei.
+51. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* $k$ enters through the non-resonant harmonics.
+52. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Why about 12 $\xi$ (attempt, not a derivation).
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -282,17 +222,12 @@ scripts/16_meridian_dipolar.py     data/meridian_dipolar_threshold.csv, meridian
 scripts/17_sh_kibble_zurek.py      fig15, data/sh_kz_defects.csv, sh_kz_orientation_length.csv, sh_kz_exponents.csv (~15 min)
 scripts/18_transport_on_kz.py      fig16, data/transport_on_kz.csv (~6 min; needs script 17's fields)
 scripts/19_leaky_sink.py           fig17, data/leaky_sink.csv (~1 h; reuses script 14's set-up)
-scripts/20_front_ramp.py           fig18, data/front_ramp.csv (~20 min on two cores; compares with script 17)
 scripts/21_leak_mechanism.py       fig19, data/leak_barriers.csv, leak_core_noninteracting.csv, leak_release_force.csv (~4 min)
 scripts/22_kz_operating_point.py   fig20, data/kz_operating_point.csv (~1.2 h on two cores; C integrator src/c/gridclog.c; needs script 17's fields)
-scripts/23_front_vs_mu.py          fig21, data/front_vs_mu.csv, front_vs_mu_summary.csv (~45 min on two cores; reuses script 20's cache)
 scripts/24_sink_vs_radius.py       fig22, data/sink_release_vs_radius.csv, clog_vs_radius.csv (~20 min; --plot redraws)
 scripts/25_operating_point_robust.py fig23, data/operating_point_robust.csv (~50 min on two cores; needs script 22's runs)
 scripts/26_sink_zero_geometry.py   fig24, data/sink_zero_winding.csv, sink_zero_arrivals.csv, sink_core_position.csv (--rerun recomputes cached arrivals)
 scripts/26b_merging_core_clog.py   data/merging_core_clog.csv (fed clog for b = a1-a2; C integrator src/c/clog.c)
-scripts/27_front_strip.py          fig25, data/front_strip.csv (quasi-1D strip fronts)
-scripts/27b_planar_front.py        data/planar_front.csv (planar fronts: seeded, from noise)
-scripts/27c_seeded_circular_front.py fig25b, data/seeded_circular_front.csv (needs 27b's table and script 20's cache)
 scripts/28_loop40_polycrystal.py   fig26, data/loop40_per_grain.csv, loop40_polycrystal.csv (needs scripts 17, 22, 25)
 scripts/29_core_equilibrium.py     fig27, data/core_phase_*.csv, core_modes_sh.csv (relax | kz | modes | all; ~30 min)
 scripts/29b_stall_sites.py         prints where permanent stalls sit (needs script 28)
@@ -300,7 +235,6 @@ scripts/30_core_fence.py           fig28, data/core_fence_jumps.csv, core_openin
 scripts/30b_mirror_line_map.py     data/core_modes_mirror_line.csv
 scripts/31_loop40_dipolar.py       fig29, data/loop40_dipolar.csv (run: ~70 min; src/c/gridclog_fast.c; needs 31b, 28, 25)
 scripts/31b_grain_threshold.py     data/loop_threshold_vs_grain.csv
-scripts/32_front_nucleus.py        fig30, data/front_nucleus*.csv (run, survey: ~1.5 h)
 scripts/33_core_cusp.py            fig31, data/core_cusp_branch.csv, hstar_vs_psi_fit.csv (needs sympy; ~2 min after 33b)
 scripts/33b_hstar_vs_psi.py        data/hstar_vs_psi.csv (~25 min; src/c/core_arrivals.c)
 scripts/33c_weak_core_cusp.py      prints the check of the weak-core cusp formula
@@ -310,20 +244,6 @@ scripts/35b_core_classes.py        data/core_classes.csv (isolated core under lo
 scripts/36_boundary_structures.py  table | track | windows | (none: fig34)  energy, symmetry and trap following at the boundaries; ~12 min
 scripts/37_kz_radius_scan.py       run | extra | (none: data/kz_radius_scan.csv, fig35)  loop radius 28-56 deg on KZ patterns; ~75 min
 scripts/38_big_loops.py            run | (none: data/big_loops.csv, fig36)  loops up to 68 deg, Lambda up to 0.3; ~45 min after 37
-scripts/39_hexagon_front_speed.py  run  data/hexagon_front_speed.csv (planar hexagon fronts; ~2 min)
-scripts/40_nucleus_threshold.py    run | (none: data/nucleus_threshold*.csv, fig37)  unseeded ramp nuclei, 576 runs; ~22 min
-scripts/41_nucleus_mechanism.py    run | big | big512 | (none: data/nucleus_mechanism.csv, fig38)  g2 and noise scans, larger boxes; ~15 min + ~1.5 h
-scripts/42_linear_spreading.py     run | (none: data/linear_spreading.csv, fig39)  linear mode of the cone, radial wavevector, foreign grains; ~2 min
-scripts/43_spot_in_disc.py         run | weak | (none: data/spot_in_disc.csv, fig40)  one spot in a static disc, no noise; ~20 min each
-scripts/44_spot_map.py             run | big | (none: data/spot_map.csv, fig41)  (eps0, g2) map with the order in time; ~30 min + ~20 min
-scripts/45_ramp_fresnel_test.py    run | (none: data/ramp_fresnel_test.csv, fig42)  unseeded ramp at three ramp rates, 512 box; ~75 min
-scripts/46_source_radius.py        run | (none: data/source_radius.csv)  source radius of the linear field for ten preparations; ~1 min
-scripts/47_disc_to_ramp.py         run | (none: data/disc_to_ramp.csv, fig43; needs 44, 45, 46)  static disc to ramp, one change at a time; ~25 min
-scripts/48_threshold_law.py        const | uni | cut | swap | (none: data/threshold_law.csv, fig44; needs 44, 47)  scaling test and what decides the verdict; ~45 min
-scripts/49_seeded_asymmetry.py     run | width  planted nuclei with a controlled asymmetry and width; ~50 min
-scripts/50_wavenumber_selection.py run  cubic dispersion changed near the ring; ~10 min
-scripts/51_harmonics_off.py        run | eps | (none: tables and fig45 for 49-51; data/harmonics_off.csv, planted_nuclei.csv, wavenumber_selection.csv; needs 48)  ~40 min
-scripts/52_front_lag.py            run | shelf | (none: data/disc_shapes.csv, fig46)  disc shapes and the front-lag rule, harmonics damped; ~25 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow
@@ -341,6 +261,11 @@ cache/     regenerable intermediates (git-ignored)
 pip install -r requirements.txt
 python scripts/01_control_space_maps.py   # each script is independent and deterministic
 ```
+
+**Correction of 2026-12-28.** The time-step coefficient of `src/frt/sh.py` and script 29 was computed in single precision; in 512² boxes a few modes on the
+critical ring did not grow. It is fixed. Checked with the corrected code: the relaxed bicrystals and dislocation cores keep their cones (median shift
+about 1 % of the lattice constant or less), and the uniform ramps at $g_2=1$ keep their defect fractions within the scatter between seeds. The transport runs on ramped
+patterns were not repeated.
 
 ## Conventions
 

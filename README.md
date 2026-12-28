@@ -245,6 +245,11 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
     $g_2=0.7$-$1.4$ fall on one curve, $R_{1/2}\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$ with $F=3.95, 3.47, 3.15\,a$ at
     0.1, 0.2, 0.4, and the low ceiling at $g_2>1$ disappears. The harmonics shorten the radius by
     $1-0.2g_2^2/k^4$. The $1/\varepsilon_0$ of result 45 is an effective exponent; without harmonics it is $-0.66$.
+52. **Why about 12 $\xi$ (attempt, not a derivation).** If a foreign grain forms once the local growth during the wait
+    for the lattice front, $\Lambda=\max\varepsilon(r)\int(1/v_f-1/4\sqrt\varepsilon)dr$, reaches a fixed value, the smooth
+    discs $1-x$, $1-x^2$, $1-x^4$ at $\varepsilon_0=0.1$-$0.4$ all give $\Lambda=0.52$-$0.68$. Discs with sharp edges do not
+    (0.9-1.0), the front positions measured directly do not support the picture, and $\Lambda$ is not derived.
+    A weak outer shelf ($0.25\varepsilon_0$) of any width tested is harmless.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -315,6 +320,7 @@ scripts/48_threshold_law.py        const | uni | cut | swap | (none: data/thresh
 scripts/49_seeded_asymmetry.py     run | width  planted nuclei with a controlled asymmetry and width; ~50 min
 scripts/50_wavenumber_selection.py run  cubic dispersion changed near the ring; ~10 min
 scripts/51_harmonics_off.py        run | eps | (none: tables and fig45 for 49-51; data/harmonics_off.csv, planted_nuclei.csv, wavenumber_selection.csv; needs 48)  ~40 min
+scripts/52_front_lag.py            run | shelf | (none: data/disc_shapes.csv, fig46)  disc shapes and the front-lag rule, harmonics damped; ~25 min
 src/frt/harmonics.py   second and third height harmonics, lens-width estimators
 src/frt/sh.py          Swift-Hohenberg ramps (uniform; threshold fronts: ramp_front with optional seed, ramp_planar, ramp_strip), cone peaks, Delaunay 5/7 defects (defects_rect for strips), psi6 orientation length
 src/c/clog.c           C version of the excluded-volume (+ induced-dipole) drive at a dislocation, with inflow/outflow

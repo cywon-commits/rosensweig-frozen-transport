@@ -7,6 +7,9 @@ magnetic pattern. Paramagnetic colloids above it can be moved by slow loops of a
 field. This repository holds a first-harmonic model of that system, the symmetry analysis, and the
 scripts that reproduce every figure and table.
 
+**Paper plan and the current status of each numbered result (which are withdrawn or superseded):**
+[`paper/plan.md`](paper/plan.md) (Korean).
+
 Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon-commits/rosensweig-lattice-dynamics) (paper I, phonons of the liquid spike lattice) and
 [`rosensweig-wave-crystal`](https://github.com/cywon-commits/rosensweig-wave-crystal) (paper II, wave crystal and Θ topology).
 

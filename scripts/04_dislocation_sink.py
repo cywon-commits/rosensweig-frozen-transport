@@ -25,6 +25,9 @@ for g0 in (0, 60, 120):
             P = drive(disl, L, P)
             snaps.append(P.copy())
         np.save(CACHE / f'disl_g{g0}_s{sense:+d}.npy', np.array(snaps))
+        if g0 == 0:          # stroboscopic positions near the core, for Fig. 3 of the paper
+            S_ = np.array(snaps); keep = np.any((np.abs(S_[..., 0]) < 4.2 * a) & (np.abs(S_[..., 1]) < 4.2 * a), axis=0)
+            np.save(DATA / f'dislocation_paths_s{sense:+d}.npy', (S_[:, keep] / a).astype(np.float32))
         counts = [int(np.sum(np.hypot(S[:, 0], S[:, 1]) < a)) for S in snaps]
         pred = round(cross2(b, sense * Dvec[g0]) / ACELL)
         rows.append([g0, sense, len(snaps[0]), pred] + counts)

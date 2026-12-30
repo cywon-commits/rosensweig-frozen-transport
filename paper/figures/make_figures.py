@@ -99,8 +99,39 @@ def fig2():
     return fig
 
 
+def fig3():
+    """a dislocation as a quantized sink"""
+    W, H = TEXTW, 2.45; fig = plt.figure(figsize=(W, H)); y0, ph, win = 0.42, 1.78, 3.3
+    for k, (sense, ttl) in enumerate(((-1, r'(a) $\mathbf{D}=+\mathbf{a}_2$: sink'), (+1, r'(b) $\mathbf{D}=-\mathbf{a}_2$: source'))):
+        a = fig.add_axes([(0.46 + k * 1.96) / W, y0 / H, ph / W, ph / H]); S = np.load(DATA / f'dislocation_paths_s{sense:+d}.npy')
+        for p_ in range(S.shape[1]):
+            a.plot(S[:, p_, 0], S[:, p_, 1], color=FILL, lw=0.7, zorder=1)
+        fin = S[-1]; core = np.hypot(fin[:, 0], fin[:, 1]) < 1; a.plot(fin[~core, 0], fin[~core, 1], 'o', ms=2.0, color=IND, mew=0, zorder=2)
+        key, cnt = np.unique(np.round(fin[core] / 0.05).astype(int), axis=0, return_counts=True)      # colloids stacked on one point: area of the marker grows with their number
+        a.scatter(key[:, 0] * 0.05, key[:, 1] * 0.05, s=5.0 * cnt, color=REM, lw=0, zorder=4); a.plot(0, 0, marker='+', color=INK, ms=8, mew=1.2, zorder=3)
+        dy = 0.9 if sense < 0 else -0.9; a.annotate('', xy=(2.75, 0.1 + dy / 2), xytext=(2.75, 0.1 - dy / 2), arrowprops=dict(arrowstyle='-|>', color=INK, lw=0.9, mutation_scale=7)); a.text(2.62, 0.1, r'$\mathbf{D}$', ha='right', va='center', fontsize=8)
+        a.set_xlim(-win, win); a.set_ylim(-win, win); a.set_aspect('equal'); a.set_xticks([-2, 0, 2]); a.set_yticks([-2, 0, 2]); a.set_xlabel(r'$x/a$', labelpad=1); a.set_title(ttl, pad=3, loc='left')
+        a.tick_params(top=True, right=True)
+        if k == 0:
+            a.set_ylabel(r'$y/a$', labelpad=1)
+        else:
+            a.set_yticklabels([])
+    a = fig.add_axes([4.62 / W, y0 / H, 2.20 / W, ph / H]); R = rd('dislocation_core_counts.csv'); n = np.arange(13)
+    lab = {(0, -1): r'$+\mathbf{a}_2$', (60, -1): r'$\mathbf{a}_2-\mathbf{a}_1$', (0, 1): r'$-\mathbf{a}_2$', (60, 1): r'$\mathbf{a}_1-\mathbf{a}_2$', (120, 1): r'$+\mathbf{a}_1$', (120, -1): r'$-\mathbf{a}_1$'}
+    mk = {0: 'o', 60: 's', 120: '^'}
+    for r in R:
+        g, s_, pr = int(r['lens_azimuth_deg']), int(r['sense']), int(r['predicted_rate']); c = np.array([int(r[f'after_{k}']) for k in n]); col = {1: IND, -1: REM, 0: GREY}[pr]
+        if pr > 0:
+            a.plot(n, c[0] + n, color=col, lw=0.7, zorder=1)
+        a.plot(n, c, mk[g], ms=3.6, mfc=col if s_ < 0 else 'white', mec=col, mew=0.8, zorder=2 + pr, label=r'$\mathbf{D}=$' + lab[(g, s_)])
+    a.set_xlim(-0.5, 12.5); a.set_ylim(0, 17.5); a.set_xticks([0, 4, 8, 12]); a.set_yticks([0, 5, 10, 15]); a.set_xlabel('field loops', labelpad=1); a.set_ylabel(r'colloids within $a$ of the core', labelpad=1)
+    h, l = a.get_legend_handles_labels(); order = [1, 3, 0, 2, 4, 5]; a.legend([h[i] for i in order], [l[i] for i in order], loc='upper left', fontsize=7, ncol=1, borderaxespad=0.2, labelspacing=0.2, handletextpad=0.2)
+    a.set_title('(c)', pad=3, loc='left')
+    return fig
+
+
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['1', '2']
-    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step')}.items():
+    which = sys.argv[1:] or ['1', '2', '3']
+    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation')}.items():
         if k in which:
             save(f(), name)

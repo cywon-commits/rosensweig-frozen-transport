@@ -8,7 +8,7 @@
 \newcommand{\Gh}{\hat{\bm G}}
 \newcommand{\RP}{\mathbb{RP}^2}
 
-% DRAFT v1 (2026-12-30): title, abstract, Secs. I-IV written; Secs. V-X are outlines (see plan.md).
+% DRAFT v2 (2026-12-31): title, abstract, Secs. I-V written; Secs. VI-X are outlines (see plan.md).
 
 \begin{document}
 
@@ -438,9 +438,100 @@ Lens loops transport nothing, and the rotation transports by jumps.
 The smooth pump is specific to paramagnetic colloids above an induced pattern.
 
 \section{Dislocations as quantized sinks}\label{sec:disl}
-% Fig. 3. R5, R8. Phase form theta_i = G_i.r + n_i phi, n_i = G_i.b/2pi; conserved phase of the wave K perpendicular to D;
-% dN/d(loop) = (b x D).z / A_c; transparent for D parallel to b; Burgers-vector readout with the three lens loops.
-[To be written.]
+
+\subsection{A dislocation in the three-wave pattern}
+
+A frozen pattern keeps the defects that the liquid pattern had when it was arrested.
+We describe a dislocation with Burgers vector $\bm b$ and core position $\bm r_c$ in the standard form for hexagonal patterns, by adding a winding to the phases of the three waves,
+\begin{equation}
+\theta_i(\bm r)=\bm G_i\cdot\bm r+n_i\,\varphi(\bm r-\bm r_c),\qquad n_i=\frac{\bm G_i\cdot\bm b}{2\pi},
+\label{eq:disl}
+\end{equation}
+where $\varphi$ is the polar angle around the core.
+The $n_i$ are integers and sum to zero.
+For a primitive Burgers vector two of them are $+1$ and $-1$ and the third vanishes: two waves have a dislocation each and the third has none, which is the penta-hepta defect of a hexagonal pattern.
+% TODO(author): reference for penta-hepta defects of hexagonal patterns.
+The amplitudes of the two wound waves vanish at the core over a length $\xi$, and the colloid energy is
+\begin{equation}
+U(\bm r)=-U_0\sum_iA_i(\bm r)\,\mathrm{Re}\!\left[c_i\,e^{-i\theta_i(\bm r)}\right],
+\label{eq:Udisl}
+\end{equation}
+with $A_i=\tanh(|\bm r-\bm r_c|/\xi)$ for $n_i\ne0$ and $A_i=1$ otherwise.
+The coefficients $c_i$ are those of the perfect lattice, Eq.~\eqref{eq:c}, because the field is uniform.
+
+\subsection{Rows and the sink rate}\label{sec:rows}
+
+Away from the core the pattern is locally a perfect lattice, and a loop with transport vector $\bm D$ moves a colloid by the local image of $\bm D$.
+This changes the phase $\theta_j$ at the colloid by $\bm G_j\cdot\bm D$.
+Let $\bm K$ be the reciprocal lattice vector normal to a primitive $\bm D$,
+\begin{equation}
+\bm K=\frac{2\pi}{A_c}\,\bm D\times\hat{\bm z},
+\end{equation}
+which is one of the $\pm\bm G_i$ when $\bm D$ is a nearest-neighbor vector.
+The corresponding phase,
+\begin{equation}
+\theta_{\bm K}(\bm r)=\bm K\cdot\bm r+\frac{\bm K\cdot\bm b}{2\pi}\,\varphi(\bm r-\bm r_c),
+\end{equation}
+is not changed by the loop, since $\bm K\cdot\bm D=0$.
+A colloid therefore remains on one level line of $\theta_{\bm K}$, loop after loop.
+We call these lines rows.
+They are the lines $\theta_{\bm K}\equiv\theta_0\pmod{2\pi}$, they are spaced by $A_c/|\bm D|$, and at full occupancy each of them carries one colloid per loop past any of its points.
+
+On a circuit around the core $\theta_{\bm K}$ increases by $\bm K\cdot\bm b$.
+The number of rows that enter the circuit therefore differs from the number that leave it by $\bm K\cdot\bm b/2\pi$: this many rows end at the core.
+If the colloids on them move toward the core, the core collects
+\begin{equation}
+\frac{dN}{d(\text{loop})}=f\,\frac{(\bm b\times\bm D)\cdot\hat{\bm z}}{A_c}
+\label{eq:sink}
+\end{equation}
+colloids per loop, where $f$ is the fraction of occupied minima.
+At $f=1$ the rate is an integer, and it is $\pm1$ or $0$ for primitive $\bm b$ and $\bm D$.
+A negative value means that the rows begin at the core: it is a source, and since nothing is supplied there, it leaves behind rows that are empty.
+For $\bm D\parallel\bm b$ the rate is zero and the dislocation is transparent.
+
+The argument uses the geometry of the pattern and the existence of a transport vector, and nothing else.
+It applies to the remanent and to the induced pattern, and to any loop.
+What it does not say is what happens to the colloids once they have arrived at the core, which is the subject of Sec.~\ref{sec:core}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig3_dislocation.pdf}
+\caption{\label{fig:disl}
+A dislocation with $\bm b=\bm a_1$ (cross) under lens loops of the induced pattern; noninteracting colloids, one per minimum at the start.
+(a) Loop with $\bm D=+\bm a_2$: positions after twelve loops (dots) and stroboscopic paths (lines).
+The colloids move along rows, and the row that ends at the core delivers its colloids to one point, where 13 of them sit after twelve loops (large dot; colloids within $a$ of the core are drawn in orange).
+(b) The reversed loop, $\bm D=-\bm a_2$: the row begins at the core and is emptied, which leaves a line without dots.
+(c) Number of colloids within $a$ of the core after each loop, for the three lens loops in both senses.
+The lines have the slopes of Eq.~\eqref{eq:sink}, which are $+1$, $-1$, and $0$; a source stops at the first loop because nothing is supplied to it.}
+\end{figure*}
+
+\subsection{Numerical test}
+
+We place a dislocation with $\bm b=\bm a_1$ and $\xi=1.5/G$ at the origin, put one colloid into every minimum within $15a$, about 815 colloids without interactions, and apply twelve lens loops of radius $6^\circ$ above the induced pattern.
+The three lenses and the two senses give six transport vectors.
+For $\bm D=+\bm a_2$ the number of colloids within $a$ of the core grows from 4 to 16, and for $\bm D=\bm a_2-\bm a_1$ from 3 to 15, exactly one per loop [Fig.~\ref{fig:disl}].
+The arriving colloids stop on a single point, about $0.9a$ from the center of the core, where the terminating row ends.
+For the two reversed loops it drops by one in the first loop and then stays constant.
+For $\bm D=\pm\bm a_1$ it stays at 3.
+The six cases agree with Eq.~\eqref{eq:sink} in sign and in magnitude.
+
+\subsection{Reading the Burgers vector}
+
+Equation~\eqref{eq:sink} turns the three lens loops into a probe of the defects.
+For the transport vectors $\bm a_1$, $\bm a_2$, and $\bm a_2-\bm a_1$, each of the six primitive Burgers vectors gives a different triple of rates: the loop with $\bm D\parallel\bm b$ is transparent, and the signs of the other two distinguish $\bm b$ from $-\bm b$.
+Observing under which loop colloids accumulate at a given defect, under which they are depleted, and under which nothing happens therefore identifies its Burgers vector, for every dislocation of a frozen polycrystal at once.
+
+\subsection{Relation to a designed defect}
+
+A defect that attracts or repels colloids has been built into a lithographic pattern by Stuhlm\"uller \emph{et al.}~\cite{stuhlmuller2023}.
+It is a different object.
+In their pattern the symmetry phase of the hexagonal lattice winds by $2\pi/3$ around a point, together with a shift of the lattice.
+In the notation of Eq.~\eqref{eq:disl}, their Eqs.~(4), (9), and (10) give $n=(0,0,-1)$: one wave alone is wound, the $n_i$ do not sum to zero, and the total phase $\sum_i\theta_i$ winds by $2\pi$.
+The defect collects the colloids of the whole pattern, under a loop made of two subloops that is designed so that the direction of transport depends on the local symmetry phase.
+
+The dislocation of Eq.~\eqref{eq:disl} has $\sum_in_i=0$.
+The total phase is not wound, as must be the case in a pattern formed by an instability, in which the total phase is locked by the resonance of the three waves.
+It acts under every loop, including the simplest ones, without any design.
+And it does not attract the colloids of its surroundings: it takes the colloids of $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ rows, an integer fixed by two lattice vectors, and lets all others pass.
 
 \section{The singular point of a core}\label{sec:core}
 % Fig. 4. R31, R32, R35, R36. Opening radius = angular distance from the loop centre to H*; cusp detached from the lens;

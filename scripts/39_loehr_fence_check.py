@@ -24,15 +24,16 @@ def eqs(x, gam):
     return [g[0], g[1], np.linalg.det(Hm)]
 
 
-def fold_beta(gam_deg, ntry=200):
+def fold_beta(gam_deg, ntry=600):
     """outermost fold of a minimum on the azimuth gam (deg): polar angle beta (deg)"""
     gam = np.radians(gam_deg)
     out = []
     for _ in range(ntry):
         x0 = np.r_[rng.uniform(-8, 8, 2), np.radians(rng.uniform(95, 175))]
         x, info, ier, _ = fsolve(eqs, x0, args=(gam,), full_output=True, xtol=1e-12)
-        b = np.degrees(x[2])
-        if ier == 1 and np.max(np.abs(info['fvec'])) < 1e-9 and 90 < b < 180:
+        b = np.degrees(x[2]) % 360
+        b = 360 - b if b > 180 else b       # (r, beta) and (r + pi-shift, -beta) describe the same field up to azimuth pi
+        if np.max(np.abs(eqs(x, gam))) < 1e-9 and 90 < b < 180 and abs(np.degrees(x[2]) - b) < 1e-6:
             out.append(b)
     return min(out)
 
@@ -56,7 +57,7 @@ def project(x1, x2):
     H2 = c[2] * (s[1] - s[0]) + c[0] * (s[1] + s[2])
     H0 = c[0] * c[1] + c[1] * c[2] + c[2] * c[0]
     par = np.sqrt(H1 * H1 + H1 * H2 + H2 * H2)
-    if np.hypot(par, H0) < 0.05:          # projected field vanishes: direction undefined (0/0)
+    if np.hypot(par, H0) < 1e-6:          # projected field vanishes: direction undefined (0/0)
         return np.nan, np.nan
     th = np.degrees(np.arctan2(par, H0 * np.sin(np.pi / 3)))
     ph = np.degrees(np.arctan2(H2 * np.sin(np.pi / 3), H1 + H2 / 2))

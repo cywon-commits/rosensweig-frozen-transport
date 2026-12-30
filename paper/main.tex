@@ -8,7 +8,7 @@
 \newcommand{\Gh}{\hat{\bm G}}
 \newcommand{\RP}{\mathbb{RP}^2}
 
-% DRAFT v3 (2026-12-31): title, abstract, Secs. I-VI written; Secs. VII-X are outlines (see plan.md).
+% DRAFT v4 (2026-12-31): title, abstract, Secs. I-VII written; Secs. VIII-X are outlines (see plan.md).
 
 \begin{document}
 
@@ -644,9 +644,111 @@ It only shifts the colloids of the terminating rows into the neighboring rows, w
 What happens to such a pair when they do interact is the subject of the next section, and the defects that remain closed at large radius are grain boundaries (Sec.~\ref{sec:poly}).
 
 \section{Interacting colloids}\label{sec:int}
-% Fig. 5. R7, R9, R10, R14, R16. Excluded volume: sink -> clog, Rankine-Hugoniot rate; induced dipoles: sigma_v T symmetry,
-% tolerance set by the distance to the next lens; what fails on polycrystals (R33).
-[To be written.]
+
+Real colloids exclude one another and carry the dipoles that the driving field induces in them.
+Both interactions act at a sink, where the colloids are brought together, before they act anywhere else.
+
+\subsection{Excluded volume: a sink becomes a clog}
+
+With a soft repulsion of range $\sigma$ the core can hold only a few colloids, four or five for $\sigma=0.35a$ to $0.6a$.
+Once it is full, the colloids of the terminating row can no longer enter, and a compressed single-file queue grows upstream along that row.
+The spacing in the queue is $\sigma$, so that its density per lattice site is $\rho_j=a/\sigma$.
+Upstream of the queue the row has the density $f$ and advances by one site per loop; in the queue the density is $\rho_j$ and the colloids are at rest.
+Conservation of colloids at the end of the queue, the Rankine--Hugoniot condition, gives the speed $f/(\rho_j-f)$ of that end in sites per loop, and the number of stalled colloids grows as
+\begin{equation}
+\frac{dN_{\rm stall}}{d(\text{loop})}=\frac{f\rho_j}{\rho_j-f} .
+\label{eq:RH}
+\end{equation}
+
+We tested Eq.~\eqref{eq:RH} on a strip of $16a\times76a$ that is fed at its upstream end with the occupancy $f$, with $\sigma=0.6a$ and lens loops of $6^\circ$, over 140 loops.
+For $f$ from $0.4$ to $1$ the growth rate is $0.54$ to $2.46$ colloids per loop, within $7\%$ of Eq.~\eqref{eq:RH} [Fig.~\ref{fig:int}(a)].
+No colloid stalls outside the terminating row at any $f$.
+The queue presses along the row, which is the soft direction of the traps, and an escape into the neighboring rows would have to cross their stiff direction.
+There is consequently no threshold occupancy below which a closed sink is harmless: every closed sink jams its row, and the jam reaches a defect at a distance $\ell$ upstream after about $\ell(\rho_j-f)/(af)$ loops.
+The integer of Eq.~\eqref{eq:sink} survives the interaction in a different observable, as the number of rows that are jammed.
+
+\subsection{Opening the sink removes the clog}
+
+The clog is tied to the sink being closed.
+For a core with the opening radius $\varrho_c=32.8^\circ$, at $f=0.75$ and without dipoles, the growth rate of the queue is $1.47$, $1.51$, and $1.50$ for loops of $6^\circ$, $12^\circ$, and $20^\circ$, at or slightly above the value $1.36$ of Eq.~\eqref{eq:RH}.
+It falls to $0.97$ at $30^\circ$ and $0.74$ at $35^\circ$, and it is $0.02$ at $40^\circ$ [Fig.~\ref{fig:int}(b)].
+Beyond the opening radius the colloids of the terminating row enter the neighboring row; double occupation being excluded, they move on to the next vacancy downstream, and no queue forms.
+The reduction just below the opening radius has a different origin.
+There the trap at the core is shallow in the forward direction, and the pressure of the queue pushes colloids through it: a force of $0.06$ in units of $U_0G$ releases the captured colloid at $30^\circ$, against $0.28$ at $6^\circ$.
+
+\subsection{Induced dipoles}
+
+The driving field induces a moment $\bm m=\chi_bV\bm H_0$ in every colloid, and two colloids in the plane interact through
+\begin{equation}
+U_{dd}=\Lambda\,U_0\left(\frac ar\right)^{3}\left[1-3\,(\Hh\cdot\hat{\bm r})^2\right],\qquad \Lambda=\frac{U_{dd}(a)}{U_0} .
+\label{eq:dd}
+\end{equation}
+With $U_0$ from Eq.~\eqref{eq:U}, the dimensionless strength for the induced pattern is of the order of $\chi_bV/(4\pi a^3\epsilon_p)$, where $\epsilon_p$ is the ratio of the pattern field to the driving field at the elevation of the colloids.
+It does not depend on the strength of the driving field, and it grows with the elevation as $e^{Gz}$.
+For the remanent pattern $\Lambda\propto H_0$.
+Values between $0.01$ and $0.3$ are natural; for colloids of diameter $0.6a$ with $\chi_b=1$ and $\epsilon_p=0.1$, $\Lambda\approx0.09$.
+
+\emph{A full lattice is immune to first order.}
+The occupied minima form a Bravais lattice with inversion symmetry, so that the dipolar forces on every colloid cancel, and a uniform translation does not change the dipolar energy.
+Collective transport can then fail only through an instability of the pinned lattice.
+The linear threshold is the value of $\Lambda$ at which the softest eigenvalue of the sum of the pinning stiffness and the dipolar dynamical matrix vanishes.
+Along a lens loop of $6^\circ$ it varies between $0.080$ and $0.132$, and the softest mode lies near the zone boundary.
+In the transport, every colloid of a full lattice moves by exactly one step per loop for $\Lambda\le0.1$, and transport stops at $\Lambda=0.125$.
+The collapsed state consists of pairs in head-to-tail contact along the in-plane field.
+
+\emph{The tolerance is set by the distance to the nearest lens.}
+A lens is where a minimum bifurcates, and the softest curvature of the traps vanishes there.
+Along a loop we find that it grows linearly with the angular distance $\delta$ to the nearest lens,
+\begin{equation}
+k_{\min}\simeq U_0G^2\,\delta ,
+\label{eq:kmin}
+\end{equation}
+with a fitted slope of $1.02$ per radian.
+A circle of radius $\varrho$ around one lens comes within $60^\circ-\varrho$ of the next, so that the smallest threshold along the loop is nearly symmetric about $\varrho=30^\circ$, where it has its maximum, $0.303$ [Fig.~\ref{fig:int}(c)].
+The transport follows this curve: lockstep is lost between $\Lambda=0.10$ and $0.125$ at $\varrho=6^\circ$ and between $0.30$ and $0.35$ at $30^\circ$.
+Where the unstable part of the loop is short, at the smallest and the largest radii, the lattice survives beyond the linear threshold.
+
+One might expect the best loop to be the one at the magic angle, $\varrho=54.7^\circ$, for which the dipolar interaction averaged over the loop vanishes in every direction.
+It is not.
+That loop passes within $3^\circ$ of the neighboring lens, where the traps are soft, and its tolerance is lower than at $30^\circ$.
+In adiabatic transport the lattice responds to the instantaneous interaction, and the average is not what matters.
+The design rule is to keep the loop as far as possible from all lenses, which raises the tolerance by a factor of three over a small loop.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig5_interactions.pdf}
+\caption{\label{fig:int}
+Interacting colloids.
+(a) Growth of the queue at a closed sink against the occupancy, for excluded volume of range $0.6a$ and lens loops of $6^\circ$; the line is Eq.~\eqref{eq:RH}.
+(b) The same rate against the loop radius at $f=0.75$; the horizontal line is Eq.~\eqref{eq:RH} and the dashed line the opening radius of this core.
+(c) Dipolar tolerance of a full perfect lattice against the loop radius: the smallest linear threshold along the loop (line), and the interval of $\Lambda$ in which lockstep transport is lost (bars).
+(d) Growth of the number of stalled colloids at a sink with dipoles, $f=0.75$, for a small and a large loop; the horizontal line is Eq.~\eqref{eq:RH}.
+For the small loop at $\Lambda\ge0.06$ the stalled region spreads over many rows.}
+\end{figure*}
+
+\subsection{Dipoles at a sink: capture or leak}
+
+At a sink the two interactions combine, and the outcome depends on the loop [Fig.~\ref{fig:int}(d)].
+We use the fed strip with $f=0.75$.
+
+For the small loop, $\varrho=6^\circ$, nothing changes up to $\Lambda=0.03$.
+At $\Lambda=0.06$ the queue captures the neighboring rows: the stalled region spreads sideways from the core as a wedge, and the number of stalled colloids grows by 21 per loop in place of $1.5$.
+The same strip without the dislocation does not stall at this $\Lambda$ at all; it does so only at $0.1$.
+The queue is a compressed state off the lattice sites, in which the cancellation of the dipolar forces fails, and it nucleates locally the instability that the perfect lattice resists.
+A closed sink thus lowers the dipolar tolerance of its surroundings by about a factor of two.
+
+For the large loop, $\varrho=30^\circ$, the dipoles have the opposite effect.
+At $\Lambda=0.1$ and $0.2$ the growth rate is $0.05$ and $0.02$: no queue forms.
+The colloids of the terminating row stay near the core for one to three loops and then hop sideways, by $0.5a$ to $0.9a$, into a vacancy of a neighboring row, and leave with it.
+The hop needs a vacancy.
+At $f=1$ the queue returns, at $1.23$ per loop, and at $f=0.9$ the sink leaks only in part.
+At $\Lambda=0.3$ the loop reaches its own bulk tolerance and about 200 colloids remain stalled.
+The window of a leaking sink is therefore $0.1\lesssim\Lambda\lesssim0.2$ with $f\lesssim0.75$.
+
+That the dipolar repulsion keeps further colloids out of an occupied defect has been observed for the designed defect of Ref.~\cite{stuhlmuller2023}.
+Here it does more: on a large loop, in which the moments rotate out of the direction normal to the row, the repulsion in the queue acquires a component across the row and empties the queue into the vacancies.
+
+These results are for one dislocation and one or a few realizations of the occupancy.
+Their consequence for a pattern with many defects is examined in the next section.
 
 \section{Grain boundaries and polycrystals}\label{sec:poly}
 % Figs. 6, 7. R8, R30, R37-R40. Low-angle boundary = line sink; sites and windows of closed boundaries;

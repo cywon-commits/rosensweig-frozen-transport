@@ -179,8 +179,42 @@ def fig4():
     return fig
 
 
+def fig5():
+    """interacting colloids: clogs and the dipolar tolerance"""
+    W, H = TEXTW, 2.30; fig = plt.figure(figsize=(W, H)); y0, ph, pw = 0.42, 1.56, 1.22; x0 = [0.50, 2.24, 3.98, 5.72]; OR = '#E69F00'
+    ax = [fig.add_axes([x / W, y0 / H, pw / W, ph / H]) for x in x0]
+    # (a) growth of the queue against the occupancy
+    a = ax[0]; Rr = rd('clog_long_rates.csv'); f = np.array([float(r['f']) for r in Rr]); g = np.array([float(r['growth_per_loop']) for r in Rr]); ff = np.linspace(0.3, 1.0, 100); rj = 1 / 0.6
+    a.plot(ff, ff * rj / (rj - ff), color=INK, lw=0.9, label='single file'); a.plot(f, g, 'o', ms=3.8, color=IND, mew=0, label='transport')
+    a.set_xlim(0.3, 1.05); a.set_ylim(0, 2.8); a.set_xticks([0.4, 0.6, 0.8, 1.0]); a.set_yticks([0, 1, 2]); a.set_xlabel(r'occupancy $f$', labelpad=1); a.set_ylabel('stalled colloids per loop', labelpad=1)
+    a.legend(loc='upper left', fontsize=7, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.2); a.set_title('(a)', pad=3, loc='left')
+    # (b) the queue against the loop radius, no dipoles
+    a = ax[1]; Rr = rd('clog_vs_radius.csv'); r_ = np.array([float(x['loop_radius_deg']) for x in Rr]); g = np.array([float(x['growth_per_loop_after_30_Lambda0_f0.75']) for x in Rr])
+    a.axhline(float(Rr[0]['single_file_RH']), color=INK, lw=0.9); a.axvline(32.8, color=GREY, lw=0.6, ls=(0, (4, 3))); a.plot(r_, g, 'o', ms=3.8, color=IND, mew=0)
+    a.set_xlim(0, 45); a.set_ylim(-0.12, 2.8); a.set_xticks([0, 15, 30, 45]); a.set_yticks([0, 1, 2]); a.set_xlabel(r'loop radius $\varrho$ (deg)', labelpad=1); a.set_ylabel('stalled colloids per loop', labelpad=1)
+    a.text(31.6, 2.65, r'$\varrho_c$', ha='right', va='top', fontsize=8, color=GREY); a.set_title('(b)', pad=3, loc='left')
+    # (c) dipolar tolerance against the loop radius
+    a = ax[2]; Lt = np.array([[float(x['radius_deg']), float(x['Lambda_c_min_along_loop'])] for x in rd('loop_design_linear_threshold.csv')]); a.plot(Lt[:, 0], Lt[:, 1], color=INK, lw=0.9, label='linear threshold')
+    Ls = {}
+    for x in rd('loop_design_lockstep.csv'):
+        Ls.setdefault(float(x['radius_deg']), []).append((float(x['Lambda']), float(x['fraction_moving_exactly_one_step'])))
+    for k, (rad, v) in enumerate(sorted(Ls.items())):
+        ok = max(l for l, fr in v if fr == 1.0); bad = min(l for l, fr in v if fr < 1.0)
+        a.plot([rad, rad], [ok, bad], color=IND, lw=2.2, solid_capstyle='butt', label='lockstep lost' if k == 0 else None)
+    a.set_xlim(0, 60); a.set_ylim(0, 0.45); a.set_xticks([0, 20, 40, 60]); a.set_yticks([0, 0.2, 0.4]); a.set_xlabel(r'loop radius $\varrho$ (deg)', labelpad=1); a.set_ylabel(r'dipolar strength $\Lambda$', labelpad=1)
+    a.legend(loc='lower center', fontsize=7, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.2, handlelength=1.4); a.set_title('(c)', pad=3, loc='left')
+    # (d) a sink with dipoles
+    a = ax[3]; Rr = [x for x in rd('clog_dipolar_rates.csv') if x['lattice'] == 'dislocation' and float(x['f']) == 0.75]
+    for rad, col, mk, lab in ((6, OR, '^', r'$\varrho=6^\circ$'), (30, IND, 'o', r'$\varrho=30^\circ$')):
+        q = np.array([(float(x['Lambda']), float(x['growth_per_loop'])) for x in Rr if int(x['loop_radius_deg']) == rad and float(x['growth_per_loop']) > 0 and float(x['Lambda']) <= (0.08 if rad == 6 else 0.2)])
+        a.plot(q[:, 0], q[:, 1], mk + '-', ms=3.8, color=col, mew=0, lw=0.7, label=lab)
+    a.axhline(1.364, color=INK, lw=0.9); a.set_yscale('log'); a.set_xlim(-0.015, 0.225); a.set_ylim(0.008, 90); a.set_yticks([0.01, 0.1, 1, 10]); a.set_yticklabels(['0.01', '0.1', '1', '10']); a.set_xticks([0, 0.1, 0.2])
+    a.set_xlabel(r'dipolar strength $\Lambda$', labelpad=1); a.set_ylabel('stalled colloids per loop', labelpad=1); a.legend(loc='upper right', fontsize=7, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.2); a.set_title('(d)', pad=3, loc='left')
+    return fig
+
+
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['1', '2', '3', '4']
-    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation'), '4': (fig4, 'fig4_core')}.items():
+    which = sys.argv[1:] or ['1', '2', '3', '4', '5']
+    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation'), '4': (fig4, 'fig4_core'), '5': (fig5, 'fig5_interactions')}.items():
         if k in which:
             save(f(), name)

@@ -8,7 +8,7 @@
 \newcommand{\Gh}{\hat{\bm G}}
 \newcommand{\RP}{\mathbb{RP}^2}
 
-% DRAFT v0 (2026-12-30): title, abstract, Secs. I-III written; Secs. IV-X are outlines (see plan.md).
+% DRAFT v1 (2026-12-30): title, abstract, Secs. I-IV written; Secs. V-X are outlines (see plan.md).
 
 \begin{document}
 
@@ -185,13 +185,15 @@ Inside the border there are two minima per unit cell [Fig.~\ref{fig:control}(a)]
 The remanent pattern thus reproduces the known phenomenology, with paramagnetic colloids transported by loops that cross this border; we do not repeat it and use it as the reference against which the induced pattern is compared.
 
 \begin{figure*}[t]
-\includegraphics[width=0.95\textwidth]{figures/fig1_draft.png}
+\includegraphics[width=\textwidth]{figures/fig1_control_space.pdf}
 \caption{\label{fig:control}
-[Draft figure, to be redrawn.]
-Field directions with two coexisting minima of the colloid energy (shaded), for a paramagnetic colloid in the first-harmonic model, as a function of the polar angle $\beta$ and the azimuth $\gamma$ of the driving field.
-(a) Remanent pattern, $\rho=0$: a cap around the pole at which the field opposes the remanent moment, bounded by twelve segments.
-(b) Partly remanent pattern, $\rho\kappa=1.2$: lenses on the latitude of Eq.~\eqref{eq:betastar} (dashed).
-(c) Induced pattern, $\rho\to\infty$: lenses on the equator, drawn enlarged; opposite lenses are the same object on the projective plane.}
+Control space of a paramagnetic colloid in the first-harmonic model: field directions with two minima of the energy per unit cell (shaded or filled), as a function of the azimuth $\gamma$ and the polar angle $\beta$ of the driving field.
+(a) Remanent pattern: a cap around the pole at which the field opposes the remanent moment, bounded by twelve segments.
+(b) Partly remanent pattern beyond the step of Eq.~\eqref{eq:rhokappa}, with $\kappa=1$: six lenses on the latitude $\beta^*$ of Eq.~\eqref{eq:betastar} (dashed).
+(c) Induced pattern: six lenses on the equator.
+Opposite lenses carry the same number because they are the same object on the projective plane.
+The insets enlarge one lens.
+All borders are fold lines obtained from $\nabla U=0$ and $\det\nabla\nabla U=0$.}
 \end{figure*}
 
 \section{Symmetry and the control space}\label{sec:sym}
@@ -275,14 +277,165 @@ Section~\ref{sec:perfect} shows that the transport per rotation changes from one
 % ---------------------------------------------------------------------------------------------
 
 \section{Perfect lattice: lenses, the smooth pump, and the integer step}\label{sec:perfect}
-% Fig. 2. R2, R3, R4, R6, R11-R13.
-% - lens condition 1/q_l > 1/q_j + 1/q_k on the latitude (15); half-width tan(gamma_c) = s/sqrt3, (1-s^2)^2 = 16 s -> 2.051 deg;
-%   growth of gamma_c at finite rho; merging into a ring at cos^2(beta*) > 3/7.
-% - small loop around one lens: D = nearest-neighbour vector, reversible, no bistable region crossed; D perpendicular to the lens azimuth.
-% - vertical-plane rotation: 1 lattice vector (remanent), 2 (induced); step at rho*kappa = 1 (kappa = 1 and 0.6).
-% - relation between the half rotation and the three lens loops.
-% - robustness: |H_p|^2 term, second and third height harmonics, diamagnetic colloids.
-[To be written.]
+
+\subsection{Lenses on the symmetric latitude}\label{sec:lens}
+
+On the latitude of Eq.~\eqref{eq:betastar}, which is the equator for the induced pattern, the coefficients are $c_i=-\rho\,q_i/(1+\rho)$ with
+\begin{equation}
+q_i=\cos^2\beta^*+\sin^2\beta^*\cos^2(\gamma-\gamma_i)>0 ,
+\label{eq:q}
+\end{equation}
+and the energy is $U\propto\sum_iq_i\cos(\bm G_i\cdot\bm r)$.
+Its stationary points on inversion centers have two of the three phases equal to $\pi$ and the third equal to zero.
+The lowest of them has the phase zero on the wave with the smallest weight, $q_l$.
+The Hessian there is $\sum_ih_i\bm G_i\bm G_i$ with $h_j=q_j$, $h_k=q_k$, and $h_l=-q_l$, and its determinant is $\tfrac34G^4(h_jh_k+h_kh_l+h_lh_j)$.
+The inversion center is therefore a minimum when
+\begin{equation}
+\frac1{q_l}>\frac1{q_j}+\frac1{q_k} .
+\label{eq:lenscond}
+\end{equation}
+The condition fails where the two smallest weights are close to each other, that is, within $|\gamma-k\pi/3|<\gamma_c$ of the six azimuths at which the in-plane component of the field is parallel to one of the $\pm\bm G_i$.
+There the minimum splits into two, exchanged by the inversion, in a supercritical pitchfork.
+Away from the latitude the inversion symmetry is lost, one member of the pair becomes metastable, and it disappears at a fold.
+The region with two minima is a lens bounded by fold lines, with cusps at $\gamma=k\pi/3\pm\gamma_c$ on the latitude and corners on the mirror meridian $\gamma=k\pi/3$ [insets of Fig.~\ref{fig:control}].
+
+For the induced pattern $\beta^*=\pi/2$, and Eq.~\eqref{eq:lenscond} gives the half-width in closed form,
+\begin{equation}
+\tan\gamma_c=\frac{s}{\sqrt3},\qquad (1-s^2)^2=16s ,
+\label{eq:gammac}
+\end{equation}
+so that $\gamma_c=2.051^\circ$, close to $1/(16\sqrt3)$~rad.
+At its center the lens extends $2.43^\circ$ from the equator on either side, so that it is about as long as it is wide [inset of Fig.~\ref{fig:control}(c)].
+The six lenses cover 7\% of the equator, and on the projective plane they are three objects.
+
+For a partly remanent pattern the lenses sit on the latitude $\beta^*$ and are larger [Fig.~\ref{fig:pump}(d)].
+For $\kappa=1$ the half-width is $2.48^\circ$ at $\rho=3$ and $5.80^\circ$ at $\rho=1.2$, where the lens reaches $7.6^\circ$ and $9.0^\circ$ from the latitude on the side of the equator and of the pole [Fig.~\ref{fig:control}(b)].
+When $\cos^2\beta^*>3/7$, that is, for $(1+\kappa)\rho<\sqrt{7/3}$, Eq.~\eqref{eq:lenscond} fails at every azimuth of the latitude.
+
+The lenses are the whole singular set only for $\rho\kappa>1$.
+At the pole $\beta=\pi$ all three coefficients are equal, $c_i=-(1-\rho\kappa)/(1+\rho)$.
+For $\rho\kappa<1$ they are negative, the pole has the honeycomb landscape with two degenerate minima, and a cap of two minima surrounds it, as for the remanent pattern.
+For $\rho\kappa>1$ they are positive and the minimum at the pole is unique.
+A count of the minima on a $1^\circ$ grid of the sphere finds two minima only inside the lenses at $\rho=1.2$ and for the induced pattern, and inside the cap at $\rho=0$.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig2_pump_step.pdf}
+\caption{\label{fig:pump}
+Transport on a perfect lattice.
+(a) Paths of a colloid during one loop of radius $6^\circ$ around each of the three lenses of the induced pattern, numbered as in Fig.~\ref{fig:control}(c); triangles are the peaks of the lattice.
+(b) Distance moved in each of the 1500 steps of a loop: the loop around lens 1, and a rotation of the field in the vertical plane of azimuth $10^\circ$ above the induced and above the remanent pattern.
+Only the last contains a jump.
+(c) Lattice vectors transported per rotation as a function of $\rho\kappa$, for $\kappa=1$ and $\kappa=0.6$; the dashed line is Eq.~\eqref{eq:rhokappa}.
+(d) Distance of the symmetric latitude from the equator, Eq.~\eqref{eq:betastar}, and half-width of the lenses, from Eq.~\eqref{eq:lenscond}, for $\kappa=1$.
+Left of the dashed line, Eq.~\eqref{eq:lenscond} fails at every azimuth; the dotted line is the induced limit, Eq.~\eqref{eq:gammac}.}
+\end{figure*}
+
+\subsection{The smooth pump}\label{sec:pump}
+
+Consider the induced pattern and a loop that encircles one lens, for example a circle of angular radius $\varrho$ around the direction $\Hh=\Gh_1$.
+Near this direction the first wave dominates, $|c_1|\simeq1$ and $|c_{2,3}|\simeq\tfrac14$, and the colloid stays in a trough of the first wave, $\bm G_1\cdot\bm r=\arg c_1$.
+Along the trough the two other phases are $t$ and $-\arg c_1-t$, and the energy is exactly
+\begin{equation}
+U_{\rm row}(t)=-|c_1|-\mathrm{Re}\!\left[K\,e^{-it}\right],\qquad K=c_2+\frac{\bar c_3\,\bar c_1}{|c_1|} .
+\label{eq:row}
+\end{equation}
+The colloid sits at $t=\arg K$.
+The complex number $K$ vanishes when $|c_2|=|c_3|$ and $\Phi\equiv\pi$, which is the lens, and near it
+\begin{equation}
+K\simeq\sqrt3\,\delta\gamma+\tfrac32\,i\,\delta\beta .
+\label{eq:Kexp}
+\end{equation}
+The phase of $K$ thus winds once around the lens.
+One loop advances $t$ by $2\pi$ and moves the colloid by one period along the trough, a nearest-neighbor vector perpendicular to $\bm G_1$.
+The reduction to a row fails only in the immediate neighborhood of $K=0$, where the displacement across the trough opens the point into the lens of Sec.~\ref{sec:lens}.
+
+The direction of the transport also follows from symmetry.
+The azimuth of a lens lies in a vertical mirror plane of the lattice.
+For the induced pattern the mirror combined with the reversal of the drive is a symmetry, and it maps a loop around the lens to the same loop traversed in the opposite sense.
+Hence $\bm D=-\sigma_v\bm D$: the transport vector is perpendicular to the lens azimuth.
+
+The numerical transport agrees.
+Circles of radius $\varrho$ from $4^\circ$ to $54.7^\circ$ around the lens at $\gamma=0$ all transport by $-\bm a_2$, where $\bm a_1$ and $\bm a_2$ are the primitive vectors with $\bm G_1\cdot\bm a_2=0$; those around the lenses at $60^\circ$ and $120^\circ$ transport by $\bm a_1-\bm a_2$ and $\bm a_1$ [Fig.~\ref{fig:pump}(a)].
+Reversing the sense of the loop reverses the vector, and a loop of the same size centered midway between two lenses transports nothing.
+All circles with $\varrho<60^\circ-\gamma_c$ enclose one lens and belong to the same class.
+The motion is continuous: with 1500 steps per loop the largest displacement in one step is $0.0009a$ for $\varrho=6^\circ$.
+A rotation of the field above the remanent pattern, by contrast, contains a jump of $0.37a$ where the minimum that carries the colloid is annihilated [Fig.~\ref{fig:pump}(b)].
+Because no fold is crossed, the pump is reversible, and the path of the colloid does not depend on the direction in which the loop is traversed.
+
+Above the remanent pattern, loops of this size transport nothing anywhere on the sphere.
+Transport there requires a loop that crosses the cap, and it proceeds by jumps~\cite{loehr2016}.
+
+\subsection{Rotation in a vertical plane}\label{sec:rotation}
+
+The simplest loop is a rotation of the field in a vertical plane of azimuth $g$, $\Hh=(\sin t\cos g,\sin t\sin g,\cos t)$.
+Along it $a_i=e_i\sin t$ with $e_i=\cos(g-\gamma_i)$, and Eq.~\eqref{eq:c} factorizes into
+\begin{equation}
+c_i\propto(\cos t+ie_i\sin t)\,\big[1+\rho\kappa\cos t+i\rho\,e_i\sin t\big].
+\label{eq:cfactor}
+\end{equation}
+The first factor is the drive, and it winds once around the origin, in the sense given by the sign of $e_i$.
+The second factor is the pattern.
+It describes an ellipse centered at 1 with the semi-axes $\rho\kappa$ and $\rho|e_i|$, which encloses the origin exactly when $\rho\kappa>1$.
+The winding number of each $c_i$ along the rotation is therefore
+\begin{equation}
+n_i=\mathrm{sgn}(e_i)\times
+\begin{cases}1,&\rho\kappa<1,\\ 2,&\rho\kappa>1,\end{cases}
+\label{eq:winding}
+\end{equation}
+for any $\kappa$ and any azimuth.
+
+A minimum at which all three waves are satisfied has $\bm G_i\cdot\bm r=\arg c_i$, which requires $\Phi\equiv0$.
+The three winding numbers of Eq.~\eqref{eq:winding} do not sum to zero, so the colloid cannot follow all three phases around the loop.
+It follows the two waves that are driven most strongly, those with the larger $|e_i|$, and the transport vector is the lattice vector with
+\begin{equation}
+\bm G_i\cdot\bm D=2\pi n_i
+\label{eq:Drule}
+\end{equation}
+for these two.
+We state Eq.~\eqref{eq:Drule} as a rule and not as a theorem: it agrees with the numerical transport at all 66 azimuths tested, in steps of $5^\circ$ for the remanent and for the induced pattern, excluding the azimuths $g=k\pi/3$ at which two of the $|e_i|$ coincide and the direction changes.
+
+The consequences are those announced in Sec.~\ref{sec:sym}.
+A rotation transports by one nearest-neighbor vector above the remanent pattern and by two above the induced pattern, one for each half rotation.
+Above the induced pattern the rotation crosses the equator at the azimuths $g$ and $g+\pi$, and it is as smooth as a lens loop unless these lie inside a lens, $|g-k\pi/3|<\gamma_c$ [Fig.~\ref{fig:pump}(b)].
+For the partly remanent pattern the number changes at $\rho\kappa=1$, Eq.~\eqref{eq:rhokappa}.
+In the numerical transport the step lies between $\rho\kappa=1.00$ and $1.01$ for $\kappa=1$ and for $\kappa=0.6$ [Fig.~\ref{fig:pump}(c)].
+At the step the second factor of Eq.~\eqref{eq:cfactor} passes through zero at the pole for all three waves at once: the landscape is flat there, and this is the only way in which a loop through the pole can change its class.
+Since $\rho$ is proportional to the driving field, the strength of the field selects the class,
+\begin{equation}
+H_0^{\rm step}=\frac{M_r}{\chi_\perp} .
+\end{equation}
+
+The rotation and the lens loops are related.
+On the projective plane a full rotation is contractible, and the hemisphere that it bounds contains each of the three lenses once.
+Its transport is the sum of the transports of the three lens loops, each taken in the sense in which the rotation encircles it; for $g=30^\circ$, $2\bm a_1=\bm a_2+(\bm a_1-\bm a_2)+\bm a_1$.
+
+\subsection{Robustness}\label{sec:robust}
+
+Three approximations were made in Sec.~\ref{sec:model}, and the results of this section survive their removal within stated limits.
+
+\emph{Quadratic term.}
+With the term $|\bm H_p|^2$ restored, for a ratio of pattern field to driving field of 0.05, 0.3, and 0.6, the transport vectors of the half rotation and of the three lens loops are unchanged.
+This is expected from Eq.~\eqref{eq:even}, which holds with the quadratic term.
+
+\emph{Harmonics of the height.}
+Let $\eta$ be the weight of the second shell of reciprocal vectors, of length $\sqrt3G$, relative to the first at the elevation of the colloid.
+At the direction of a lens the trap on the inversion center is exactly flat along the transport direction for any $\eta$, and the half-width of the lens is fixed by the coupling between this direction and the transverse one,
+\begin{equation}
+\gamma_c(\eta)\simeq\frac{(27\eta-\sqrt3)^2}{48\,(\sqrt3-3\eta)}\ \ \text{rad}.
+\label{eq:weta}
+\end{equation}
+The half-width vanishes at $\eta^*=\sqrt3/27\simeq0.064$, where the lens is a point, and grows again beyond.
+Equation~\eqref{eq:weta} agrees with the numerical half-width within $0.1^\circ$ for $\eta\le0.14$.
+For $\eta\gtrsim0.15$ a second kind of bistability appears, in which the minimum on the inversion center coexists with another, and near $\eta\simeq0.25$ the lenses have merged into a band along the equator.
+The smooth pump thus requires $\eta\lesssim0.15$.
+Sharp peaks have large harmonics at the surface, but each shell decays with its own length, and the second shell is reduced relative to the first by $e^{-(\sqrt3-1)Gz}$ at the elevation $z$.
+The position of the step, Eq.~\eqref{eq:rhokappa}, does not depend on the harmonics at all, because the magnetization of the layer vanishes at the pole whatever its shape; with $\eta=0.3$ and a field ratio of 0.3 the transport per rotation is one lattice vector at $\rho\kappa=0.9$ and two at $1.1$.
+
+\emph{Sign of the susceptibility.}
+For a diamagnetic colloid $c_i\to-c_i$ and $\Phi\to\Phi+\pi$, which exchanges the sets $\Phi\equiv0$ and $\Phi\equiv\pi$.
+Above the induced pattern the lenses then disappear from the equator and the singular set is a cap around the pole.
+Lens loops transport nothing, and the rotation transports by jumps.
+The smooth pump is specific to paramagnetic colloids above an induced pattern.
 
 \section{Dislocations as quantized sinks}\label{sec:disl}
 % Fig. 3. R5, R8. Phase form theta_i = G_i.r + n_i phi, n_i = G_i.b/2pi; conserved phase of the wave K perpendicular to D;

@@ -1,0 +1,106 @@
+"""Figures of the paper from data/.  Usage: python make_figures.py [1 2 ...]
+Data: scripts/40_paper_fig12_data.py (borders, trajectories), scripts/02_rho_transition.py (step, lens geometry)."""
+from style import *
+import csv
+from matplotlib.patches import ConnectionPatch
+rd = lambda n: list(csv.DictReader(open(DATA / n)))
+
+
+def _cap():
+    """border of the cap of the remanent pattern, beta_b(gamma) on 0..360 deg (mirror at 30 deg, period 60 deg)"""
+    r = [(float(x['azimuth_from_centre_deg']), float(x['beta_low_deg'])) for x in rd('paper_borders.csv') if x['object'] == 'cap']
+    g, b = np.array(r).T
+    g60 = np.r_[g, 60 - g[-2::-1]]; b60 = np.r_[b, b[-2::-1]]
+    G_ = np.concatenate([g60[:-1] + 60 * k for k in range(6)] + [[360.0]]); B_ = np.concatenate([b60[:-1]] * 6 + [[b60[0]]])
+    return G_, B_
+
+
+def _lens(rho):
+    r = [(float(x['azimuth_from_centre_deg']), float(x['beta_low_deg']), float(x['beta_high_deg'])) for x in rd('paper_borders.csv') if x['object'] == 'lens' and float(x['rho']) == rho]
+    return np.array(r).T
+
+
+def _inset(fig, a, dg, lo, hi, b0, col, xl, ylab):
+    """enlarged view of the lens at azimuth 180 deg, in the empty upper part of the panel"""
+    ins = a.inset_axes([0.47, 0.67, 0.44, 0.27]); ins.fill_between(dg, lo - b0, hi - b0, color=FILL, lw=0); ins.plot(dg, lo - b0, color=col, lw=0.8); ins.plot(dg, hi - b0, color=col, lw=0.8)
+    m = 1.25 * max(np.abs(lo - b0).max(), np.abs(hi - b0).max()); ins.set_xlim(-xl, xl); ins.set_ylim(m, -m); ins.tick_params(labelsize=7, length=2, pad=1.5); ins.locator_params(axis='both', nbins=3)
+    ins.set_xlabel(r'$\gamma-180^\circ$', fontsize=7, labelpad=0.5); ins.set_ylabel(ylab, fontsize=7, labelpad=0.5)
+    for cx in (0, 1):
+        fig.add_artist(ConnectionPatch(xyA=(180, lo.min()), coordsA=a.transData, xyB=(cx, 0), coordsB=ins.transAxes, color=GREY, lw=0.4))
+
+
+def fig1():
+    """control space: where the colloid energy has two minima"""
+    W, H = TEXTW, 2.55; fig = plt.figure(figsize=(W, H)); x0, pw, gap, y0, ph = 0.50, 2.02, 0.16, 0.42, 1.80
+    ax = [fig.add_axes([(x0 + i * (pw + gap)) / W, y0 / H, pw / W, ph / H]) for i in range(3)]
+    for i, a in enumerate(ax):
+        a.set_xlim(-10, 370); a.set_ylim(180, 0); a.set_xticks(range(0, 361, 60)); a.set_yticks(range(0, 181, 30)); a.set_xlabel(r'azimuth $\gamma$ (deg)', labelpad=1)
+        a.tick_params(top=True, right=True)
+        if i:
+            a.set_yticklabels([])
+    ax[0].set_ylabel(r'polar angle $\beta$ of the field (deg)', labelpad=2)
+    # (a) remanent
+    a = ax[0]; g, b = _cap(); g = np.r_[g[:-1] - 360, g, g[1:] + 360]; b = np.r_[b[:-1], b, b[1:]]; a.fill_between(g, b, 180, color=FILL, lw=0); a.plot(g, b, color=REM, lw=0.9)
+    a.text(180, 152, 'two minima', ha='center', va='center', fontsize=8); a.text(180, 55, 'one minimum', ha='center', va='center', fontsize=8)
+    a.set_title(r'(a) remanent, $\rho=0$', pad=3, loc='left')
+    # (b) partly remanent
+    a = ax[1]; rho = 1.2; dg, lo, hi = _lens(rho); bs = np.degrees(np.arccos(-1 / (2 * rho)))
+    a.axhline(bs, color=GREY, lw=0.6, ls=(0, (4, 3)), zorder=1)
+    for k in range(7):
+        a.fill_between(60 * k + dg, lo, hi, color=MIX, lw=0.8, zorder=2)
+    a.text(30, bs + 4, r'$\beta^*$', ha='center', va='top', fontsize=8, color=INK)
+    a.set_title(r'(b) partly remanent, $\rho=1.2$', pad=3, loc='left'); _inset(fig, a, dg, lo, hi, bs, MIX, 8, r'$\beta-\beta^*$')
+    # (c) induced
+    a = ax[2]; dg, lo, hi = _lens(np.inf); a.axhline(90, color=GREY, lw=0.6, ls=(0, (4, 3)), zorder=1)
+    for k in range(7):
+        c = LENS_COL[(60 * k) % 180]; a.fill_between(60 * k + dg, lo, hi, color=c, lw=0.8, zorder=2); a.text(60 * k, 99, str((k % 3) + 1), ha='center', va='top', fontsize=8, color=c)
+    a.set_title(r'(c) induced, $\rho\to\infty$', pad=3, loc='left'); _inset(fig, a, dg, lo, hi, 90.0, LENS_COL[0], 3, r'$\beta-90^\circ$')
+    return fig
+
+
+def fig2():
+    """smooth pump and integer step"""
+    T = {}
+    for x in rd('paper_trajectories.csv'):
+        T.setdefault(x['case'], []).append([float(x[k]) for k in ('phase', 'x', 'y', 'n1', 'n2')])
+    T = {k: np.array(v) for k, v in T.items()}
+    W, H = TEXTW, 2.30; fig = plt.figure(figsize=(W, H)); y0, ph = 0.40, 1.62
+    # (a) trajectories in the plane
+    from frt.model import A1, A2
+    a = fig.add_axes([0.10 / W, y0 / H, 1.62 / W, ph / H])
+    P = np.array([i * A1 + j * A2 for i in range(-4, 5) for j in range(-4, 5)]); a.plot(P[:, 0], P[:, 1], '^', color='0.72', ms=3.2, mew=0, zorder=1)
+    c0 = T['lens0'][0, 1:3]
+    for g in (0, 60, 120):
+        t = T[f'lens{g}']; a.plot(t[:, 1] - t[0, 1] + c0[0], t[:, 2] - t[0, 2] + c0[1], color=LENS_COL[g], lw=1.3, zorder=3)
+        e = t[-1, 1:3] - t[0, 1:3] + c0; d = (t[-1, 1:3] - t[-40, 1:3]); a.annotate('', xy=e + 0.15 * d, xytext=e - d, arrowprops=dict(arrowstyle='-|>', color=LENS_COL[g], lw=0, mutation_scale=7), zorder=4)
+        a.text(*(e + 0.24 * (e - c0)), str(g // 60 + 1), color=LENS_COL[g], ha='center', va='center', fontsize=8)
+    a.plot(*c0, 'o', color=INK, ms=3, zorder=5); a.set_aspect('equal'); a.set_xlim(c0[0] - 1.45 * A_LAT, c0[0] + 1.45 * A_LAT); a.set_ylim(c0[1] - 1.45 * A_LAT, c0[1] + 1.45 * A_LAT); a.set_xticks([]); a.set_yticks([])
+    a.plot([c0[0] - 1.3 * A_LAT, c0[0] - 0.3 * A_LAT], [c0[1] - 1.3 * A_LAT] * 2, color=INK, lw=1.2); a.text(c0[0] - 0.8 * A_LAT, c0[1] - 1.24 * A_LAT, r'$a$', ha='center', va='bottom', fontsize=8)
+    a.text(0.03, 0.97, '(a)', transform=a.transAxes, va='top', fontsize=8)
+    # (b) length of the steps during one loop (1500 steps): continuous motion against a jump
+    a = fig.add_axes([2.22 / W, y0 / H, 1.32 / W, ph / H])
+    for name, col, ls, lab in (('rotation10_remanent', REM, '-', 'rotation, remanent'), ('rotation10_induced', INK, '-', 'rotation, induced'), ('lens0', LENS_COL[0], (0, (4, 1.5)), 'loop around lens 1')):
+        t = T[name]; a.plot(t[1:, 0], np.hypot(np.diff(t[:, 1]), np.diff(t[:, 2])) / A_LAT, color=col, ls=ls, lw=1.1, label=lab)
+    a.set_yscale('log'); a.set_xlim(0, 1); a.set_ylim(1e-4, 30); a.set_yticks([1e-4, 1e-3, 1e-2, 1e-1, 1]); a.set_xticks([0, 0.5, 1]); a.set_xticklabels(['0', '0.5', '1']); a.set_xlabel('fraction of the loop', labelpad=1); a.set_ylabel(r'displacement per step ($a$)', labelpad=1)
+    a.legend(loc='upper left', fontsize=7, handlelength=2.2, borderaxespad=0.2, labelspacing=0.25); label(a, 'b', dx=-0.30)
+    # (c) integer step
+    a = fig.add_axes([4.06 / W, y0 / H, 1.20 / W, ph / H]); S = np.array([[float(x['kappa']), float(x['rho_kappa']), float(x['lattice_vectors_per_turn'])] for x in rd('transport_vs_rho.csv')])
+    keep = np.isin(np.round(S[:, 1], 2), np.r_[np.round(np.arange(0.2, 0.91, 0.1), 2), 0.99, 1.01, np.round(np.arange(1.1, 3.01, 0.2), 2)]); S = S[keep]; k1 = S[S[:, 0] == 1.0]; k6 = S[S[:, 0] == 0.6]; a.axvline(1, color=GREY, lw=0.6, ls=(0, (4, 3)))
+    a.plot(k1[:, 1], k1[:, 2], 'o', ms=3.2, mfc=MIX, mec=MIX, mew=0.6, label=r'$\kappa=1$'); a.plot(k6[:, 1], k6[:, 2], 's', ms=4.4, mfc='none', mec=INK, mew=0.6, label=r'$\kappa=0.6$')
+    a.set_xlim(0, 3.1); a.set_ylim(0, 2.9); a.set_yticks([0, 1, 2]); a.set_xlabel(r'$\rho\kappa=\chi_\perp H_0/M_r$', labelpad=1); a.set_ylabel('lattice vectors per rotation', labelpad=1)
+    a.legend(loc='upper left', fontsize=7, borderaxespad=0.2, handletextpad=0.2); label(a, 'c', dx=-0.22)
+    # (d) lens latitude and half-width
+    a = fig.add_axes([5.72 / W, y0 / H, 1.20 / W, ph / H]); Lg = np.array([[float(x['rho']), float(x['beta_star_deg']), float(x['gamma_c_deg'])] for x in rd('lens_geometry.csv')])
+    a.plot(Lg[:, 0], Lg[:, 1] - 90, color=INK, lw=1.1); a.plot(Lg[:, 0], Lg[:, 2], color=MIX, lw=1.1)
+    num = [(1.2, np.ptp(_lens(1.2)[0]) / 2), ]; a.axvline(np.sqrt(7 / 3) / 2, color=GREY, lw=0.6, ls=(0, (4, 3))); a.axhline(2.0507, color=GREY, lw=0.5, ls=(0, (1, 2)))
+    a.set_xscale('log'); a.set_xlim(0.5, 100); a.set_ylim(0, 75); a.set_xticks([1, 10, 100]); a.set_xticklabels(['1', '10', '100']); a.set_xlabel(r'$\rho$ ($\kappa=1$)', labelpad=1); a.set_ylabel('angle (deg)', labelpad=1)
+    a.text(2.2, 40, r'$\beta^*-90^\circ$', fontsize=7, color=INK); a.text(9, 7.5, r'$\gamma_c$', fontsize=8, color=MIX); a.text(95, 3.6, r'$2.05^\circ$', fontsize=7, color=GREY, ha='right', va='bottom')
+    label(a, 'd', dx=-0.24)
+    return fig
+
+
+if __name__ == '__main__':
+    which = sys.argv[1:] or ['1', '2']
+    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step')}.items():
+        if k in which:
+            save(f(), name)

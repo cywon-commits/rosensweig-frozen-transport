@@ -56,6 +56,8 @@ def project(x1, x2):
     H2 = c[2] * (s[1] - s[0]) + c[0] * (s[1] + s[2])
     H0 = c[0] * c[1] + c[1] * c[2] + c[2] * c[0]
     par = np.sqrt(H1 * H1 + H1 * H2 + H2 * H2)
+    if np.hypot(par, H0) < 0.05:          # projected field vanishes: direction undefined (0/0)
+        return np.nan, np.nan
     th = np.degrees(np.arctan2(par, H0 * np.sin(np.pi / 3)))
     ph = np.degrees(np.arctan2(H2 * np.sin(np.pi / 3), H1 + H2 / 2))
     return min(th, 180 - th), ph % 60
@@ -68,6 +70,7 @@ for x1 in xs:
     for k in np.nonzero(v[:-1] * v[1:] < 0)[0]:
         L.append(project(x1, brentq(lambda t: fence(x1, t), xs[k], xs[k + 1])))
 L = np.array(L)
+L = L[np.isfinite(L[:, 0])]
 # outer border of their fence as a function of azimuth (their phi = 30 deg is our gamma = 0)
 ours = [(g, 180 - fold_beta(g)) for g in np.arange(0, 30.01, 2.5)]
 rows = []
@@ -84,4 +87,16 @@ with open(DATA / 'loehr_fence_check.csv', 'w', newline='') as f:
 for r in rows:
     print(f'gamma {r[0]:5.1f}  this model {r[1]:7.3f}  Loehr Eq. 8 {r[2]:7.3f}')
 print(f'Loehr Eq. 8 over the whole fence: theta from {L[:, 0].min():.3f} to {L[:, 0].max():.3f} deg')
+
+
+# pitchfork on the mirror meridian gamma = 0 (closed conditions U_x = 0 and U_yy = 0 on y = 0)
+def _pf(b):
+    t = np.arctan(-2 / np.tan(b)) + np.pi
+    return np.sin(2 * t - b) + np.cos(b) * np.sin(t) - 0.5 * np.sin(b) * np.cos(t)
+
+
+b0 = brentq(_pf, np.radians(100), np.radians(125))
+print(f'cusp vertex from the closed conditions: {180 - np.degrees(b0):.4f} deg = {1 - b0 / np.pi:.4f} pi '
+      f'(Loehr text: 0.381 pi, residual there {_pf(np.pi * (1 - 0.381)):.4f}); '
+      f'other vertex atan 2 = {np.arctan(2) / np.pi:.4f} pi (Loehr text: pi/3)')
 print(f'vertices of this model: {ours[0][1]:.3f} (gamma = 0, cusp) and {ours[-1][1]:.3f} (gamma = 30); atan 2 = {np.degrees(np.arctan(2)):.3f}')

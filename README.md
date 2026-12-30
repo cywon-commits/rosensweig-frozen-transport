@@ -281,6 +281,6 @@ point dipoles along the drive (no field from neighbouring colloids acting back o
 local plane-wave form near the dislocation core. The remanent limit reproduces the fence of
 Loehr et al., *Nat. Commun.* 7, 11745 (2016): 12 segments, vertices alternating every 30° at 69.03° (cusp) and
 63.43° (atan 2) from the pole, and their Eqs. (7)–(9) agree with our fold line within 0.02° on 13 azimuths
-(`scripts/39_loehr_fence_check.py`, `data/loehr_fence_check.csv`). Their text quotes the two vertices as
-π/3 and 0.381π, which is not what their Eq. (8) gives as we read it from the arXiv version; this and an inner
-branch of their fence (down to 49.1°) are still to be checked against the published PDF.
+(`scripts/39_loehr_fence_check.py`, `data/loehr_fence_check.csv`). Their text (published version, Methods)
+quotes the two vertices as π/3 and 0.381π; their own Eq. (8) and our closed conditions give atan 2 = 0.3524π and
+0.3835π. We compare with Eq. (8).

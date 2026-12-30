@@ -8,7 +8,7 @@
 \newcommand{\Gh}{\hat{\bm G}}
 \newcommand{\RP}{\mathbb{RP}^2}
 
-% DRAFT v2 (2026-12-31): title, abstract, Secs. I-V written; Secs. VI-X are outlines (see plan.md).
+% DRAFT v3 (2026-12-31): title, abstract, Secs. I-VI written; Secs. VII-X are outlines (see plan.md).
 
 \begin{document}
 
@@ -534,9 +534,114 @@ It acts under every loop, including the simplest ones, without any design.
 And it does not attract the colloids of its surroundings: it takes the colloids of $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ rows, an integer fixed by two lattice vectors, and lets all others pass.
 
 \section{The singular point of a core}\label{sec:core}
-% Fig. 4. R31, R32, R35, R36. Opening radius = angular distance from the loop centre to H*; cusp detached from the lens;
-% two-wave reduction and the rate 1/4; where H* is not a point.
-[To be written.]
+
+\subsection{Returning and leaving}
+
+Equation~\eqref{eq:sink} counts the colloids that arrive at a core.
+It does not say where they go.
+Following a single colloid at the end of a terminating row shows two possibilities.
+The colloid does not rest: during each loop it is carried forward in a trap that exists only near the core, until the trap is annihilated at a fold.
+For small loops the colloid then falls back to the point from which it started.
+Its orbit is closed, the next colloid of the row arrives at the same point, and the colloids accumulate, as in Fig.~\ref{fig:disl}(a).
+For larger loops the trap is annihilated at a different fold, and the colloid falls into a minimum of the neighboring row and is carried away with it.
+The row then feeds its colloids into its neighbor, and nothing accumulates.
+We say that the sink is closed in the first case and open in the second.
+The integer of Eq.~\eqref{eq:sink} is the same in both: what changes is the fate of the colloids that it counts.
+
+\subsection{Where the core sits}
+
+Which case occurs depends on the position of the core within the unit cell, which the continuum form of Eq.~\eqref{eq:disl} leaves free.
+We write the phases near the core as $\theta_i=\bm G_i\cdot\bm r+n_i\varphi+\Delta_i$ with $\sum_i\Delta_i=0$.
+For $\bm b=\bm a_1$, $n=(1,0,-1)$, the two free parameters are the glide coordinate $x=(\Delta_1-\Delta_3)/4\pi$, the position of the core along $\bm b$ in units of $|\bm b|$, and the climb phase $\psi=\Delta_2$, the phase of the unwound wave at the core, which measures the position normal to $\bm b$.
+A rotation by $60^\circ$ combined with a mirror leaves $\bm b$ unchanged and maps $x$ to $\tfrac13-x$ at fixed $\psi$.
+The energy of the core is therefore stationary on the line $x=\tfrac16$, while symmetry does not fix $\psi$.
+
+To see what a pattern formed by an instability selects, we relaxed dislocations in a Swift--Hohenberg model with a quadratic term, which we use as a stand-in for the surface before it is frozen (Appendix~\ref{app:numerics}).
+All 132 relaxed cores, at distances $\varepsilon=0.03$ to $0.3$ from threshold, have $|x-\tfrac16|\le0.05$.
+The climb phase depends on $\varepsilon$: its median is $2.7$ for $\varepsilon\le0.1$ and $5.5$ at $\varepsilon=0.3$.
+We use the two cores $(\psi,\xi G)=(2.70,2.2)$ and $(5.48,2.9)$, relaxed at $\varepsilon=0.1$ and $0.3$, as examples.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig4_core.pdf}
+\caption{\label{fig:core}
+The singular point that a dislocation core adds to the control space; induced pattern, $\bm b=\bm a_1$, loops around the lens at azimuth zero (diamond).
+(a), (b) Field directions at which a colloid held at the core loses its trap, for loops of growing radius and for two cores on the line $x=\tfrac16$.
+The colloid either returns to the core (circles) or leaves with the neighboring row (triangles); the two lines meet at $H^*$ (star).
+Thin circles have the radii $15^\circ$ and $30^\circ$.
+(c) Opening radius of loops whose centers are shifted by $8^\circ$ in azimuth or elevation, against the angular distance from the loop center to $H^*$.
+(d) Opening radius of the centered loop against the climb phase, for a core with $\xi G=2.5$.
+Filled symbols: one point $H^*$ accounts for five loops within $1.5^\circ$; open symbols: it does not.
+The line is the distance from the lens of the cusp obtained from Eq.~\eqref{eq:cuspeq}.}
+\end{figure*}
+
+\subsection{The point $H^*$}
+
+In the control space, the field directions at which the captured colloid returns and those at which it leaves lie on two lines, and the lines meet at a point $H^*$ [Fig.~\ref{fig:core}(a) and \ref{fig:core}(b)].
+The sink is open when the loop encloses $H^*$.
+The opening radius $\varrho_c$ of a circular loop is thus the angular distance from its center to $H^*$.
+
+We tested this statement with loops whose centers are displaced from the lens.
+For each of the two cores we measured the opening radius, by bisection to $\pm0.5^\circ$, for the centered loop and for four loops shifted by $8^\circ$ in azimuth or in elevation.
+The five radii range from $15.5^\circ$ to $31.5^\circ$ for the first core and from $20.5^\circ$ to $35.5^\circ$ for the second.
+A single point per core reproduces them with residuals of at most $0.18^\circ$ and $0.53^\circ$ [Fig.~\ref{fig:core}(c)]: $H^*$ lies $23.4^\circ$ from the lens for the first core and $28.2^\circ$ for the second, on opposite sides of the equator.
+Changing the speed of the drive by a factor of four leaves the opening radius unchanged on a grid of $3^\circ$, except at one point for the fastest drive.
+
+The picture has two levels.
+The lenses of the perfect lattice fix the transport vector everywhere, which is a global property.
+The point $H^*$ belongs to one core and decides the fate of the colloids that reach it, which is a local one.
+
+\subsection{What $H^*$ is}
+
+The point $H^*$ is a corner of the region of field directions in which a trap exists at the core.
+We located it in two ways: by counting the traps near the core on a grid of $0.13^\circ$ in control space, and by solving the cusp conditions
+\begin{equation}
+\nabla U=0,\qquad \det\nabla\nabla U=0,\qquad \bm v\cdot\nabla\det\nabla\nabla U=0,
+\label{eq:cuspeq}
+\end{equation}
+with $\bm v$ the null vector of the Hessian, for the energy of Eq.~\eqref{eq:Udisl}.
+Two kinds occur.
+For the second core $H^*$ is a cusp: Eq.~\eqref{eq:cuspeq} has a solution $28.0^\circ$ from the lens, where the opening radius found by transport is $28.5^\circ\pm0.5^\circ$.
+For the first core there is no cusp, and $H^*$ is the point at which two fold lines cross; on one of them the trap at the core disappears, and on the other the trap that could receive its colloid appears.
+
+The climb phase moves $H^*$ through the control space.
+For a core with $\xi G=2.5$ on the line $x=\tfrac16$ we varied $\psi$ over its period of $4\pi$ in 24 steps [Fig.~\ref{fig:core}(d)].
+The opening radius is a sawtooth between $5.8^\circ$ and $36.4^\circ$.
+On the falling parts $H^*$ is a cusp, and the distance of the cusp from the lens agrees with the opening radius within $0.07^\circ$ for radii between $27^\circ$ and $33^\circ$ and within $0.8^\circ$ above $17^\circ$.
+Below $11^\circ$ the difference grows to $3.5^\circ$: close to the lens, a description by one point fails.
+On the rising parts $H^*$ is a crossing of fold lines, and it follows the row reduction of Sec.~\ref{sec:pump}: with the colloid at a fixed place relative to the core, the phase of the pump is tied to the climb phase, and we find $\arg K(H^*)-\psi=2.09\pm0.24$ for the ten phases of this kind.
+A single point does not always suffice.
+In 12 of the 24 phases the five loops cannot be fitted by one point, with residuals of $2^\circ$ to $6^\circ$; the border of the region with a trap is then a smooth fold line near the loops, and the opening radius is the distance to that line.
+
+\subsection{A cusp detached from the lens}
+
+Followed in $\psi$, the cusp of the falling parts starts within a few degrees of the lens and moves away from it along the meridian of the lens, to more than $40^\circ$.
+The dislocation detaches one cusp of the lens and displaces it in proportion to the climb phase.
+The rate follows from the geometry of the lattice.
+A climb by $\psi$ shifts the lattice relative to the core along $\Gh_2$ and changes the phases of the three waves at the core by $\Gh_i\cdot\Gh_2\,\psi=(-\tfrac12,1,-\tfrac12)\,\psi$.
+Near the lens, an elevation $e$ of the field above the equator changes the phases of the $c_i=(\sin e+ia_i)^2$ by $-2e/a_i=(-2,4,4)\,e$, while the azimuth changes only $|c_2|/|c_3|$ to first order.
+The first two entries are proportional in the two lists.
+One displacement,
+\begin{equation}
+\delta e=\tfrac14\,\delta\psi ,
+\label{eq:quarter}
+\end{equation}
+therefore compensates the climb for the first and the second wave at once, and leaves the third wave out of step.
+
+If the third wave is switched off and the amplitude of the wound wave is taken linear in the distance from the core, the cusp conditions reduce to a one-parameter family in closed form, and Eq.~\eqref{eq:quarter} is exact as long as the ratio $\xi|c_2|/|c_1|$ stays constant.
+The numerical rate in this limit is $0.253$.
+With the third wave at its full weight the rate is lower, $0.17$ at an elevation of $10^\circ$ and between $0.13$ and $0.19$ along the path, and the cusp is deflected from the meridian by up to $7^\circ$.
+The sign of both corrections agrees with the phase count above, in which the third wave asks for a displacement of the opposite sign.
+We have no closed expression for the correction, since the third coefficient is not small at the cusp.
+
+\subsection{Consequence for isolated dislocations}
+
+Because the opening radius is between $6^\circ$ and $36^\circ$ for every climb phase, an isolated dislocation is a closed sink for small loops and an open one for large loops.
+For the relaxed cores the transition is sharp in the loop radius.
+Of twelve cores relaxed at $\varepsilon=0.1$, none is open for loops of $12^\circ$ and $16^\circ$ and all are open from $20^\circ$ on.
+At $\varepsilon=0.3$ the open fraction is $0$, $\tfrac14$, $\tfrac14$, $\tfrac23$, and $1$ at $12^\circ$, $16^\circ$, $20^\circ$, $25^\circ$, and $30^\circ$.
+For loops of $30^\circ$ and more, an isolated dislocation therefore removes no colloid from the flow.
+It only shifts the colloids of the terminating rows into the neighboring rows, where they double the occupation of a minimum if the colloids do not interact.
+What happens to such a pair when they do interact is the subject of the next section, and the defects that remain closed at large radius are grain boundaries (Sec.~\ref{sec:poly}).
 
 \section{Interacting colloids}\label{sec:int}
 % Fig. 5. R7, R9, R10, R14, R16. Excluded volume: sink -> clog, Rankine-Hugoniot rate; induced dipoles: sigma_v T symmetry,

@@ -130,8 +130,57 @@ def fig3():
     return fig
 
 
+def _hstar(psi):
+    """point H* fitted to the opening radii of five loops with shifted centres (least squares), for one core"""
+    from scipy.optimize import least_squares
+    o = [r for r in rd('core_opening_offcentre.csv') if abs(float(r['psi4']) - psi) < 0.01]
+    cen = np.array([[float(r['centre_gamma_deg']), float(r['centre_elevation_deg'])] for r in o]); rr = np.array([float(r['opening_radius_deg']) for r in o])
+    h = least_squares(lambda h: np.hypot(*(cen - h).T) - rr, [0, 20 if psi < 4 else -20]).x
+    return h, cen, rr
+
+
+def fig4():
+    """the singular point that a dislocation core adds to the control space"""
+    W, H = TEXTW, 2.42; fig = plt.figure(figsize=(W, H)); y0, ph = 0.42, 1.62; F = rd('core_fence_jumps.csv'); t = np.linspace(0, 2 * np.pi, 200)
+    OR = '#E69F00'
+    for k, (psi, ttl) in enumerate(((2.70, r'(a) core with $\psi=2.70$'), (5.48, r'(b) core with $\psi=5.48$'))):
+        a = fig.add_axes([(0.46 + k * 1.74) / W, y0 / H, ph / W, ph / H]); h, cen, rr = _hstar(psi)
+        for r_ in (15, 30):
+            a.plot(r_ * np.cos(t), r_ * np.sin(t), color='0.82', lw=0.5, zorder=1)
+        for closed, col, mk, lab in ((True, GREY, 'o', 'returns'), (False, MIX, '^', 'leaves')):
+            e = np.array([(float(f['gamma_deg']), float(f['elevation_deg'])) for f in F if abs(float(f['psi4']) - psi) < 1e-6 and (f['orbit_closed'] == 'True') == closed])
+            a.plot(e[:, 0], e[:, 1], mk, ms=2.6, color=col, mew=0, label=lab, zorder=3)
+        a.plot(0, 0, 'D', ms=3.6, color=LENS_COL[0], mew=0, zorder=4); a.plot(*h, '*', ms=8, color=REM, mec='white', mew=0.4, zorder=5)
+        a.set_xlim(-48, 48); a.set_ylim(-48, 48); a.set_aspect('equal'); a.set_xticks([-30, 0, 30]); a.set_yticks([-30, 0, 30]); a.set_xlabel('field azimuth (deg)', labelpad=1); a.set_title(ttl, pad=3, loc='left'); a.tick_params(top=True, right=True)
+        if k == 0:
+            a.set_ylabel('field elevation (deg)', labelpad=0); a.legend(loc='lower right', fontsize=7, handletextpad=0.0, borderaxespad=0.15, labelspacing=0.2)
+        else:
+            a.set_yticklabels([])
+    # (c) loops with shifted centres
+    a = fig.add_axes([4.04 / W, y0 / H, 1.16 / W, ph / H])
+    for psi, col, mk in ((2.70, IND, 'o'), (5.48, OR, '^')):
+        h, cen, rr = _hstar(psi); a.errorbar(np.hypot(*(cen - h).T), rr, yerr=0.5, fmt=mk, ms=3.6, color=col, lw=0.7, mew=0, label=rf'$\psi={psi:.2f}$')
+    a.plot([12, 40], [12, 40], color=INK, lw=0.7, zorder=1); a.set_xlim(12, 40); a.set_ylim(12, 40); a.set_xticks([20, 30, 40]); a.set_yticks([20, 30, 40])
+    a.set_xlabel(r'loop centre to $H^*$ (deg)', labelpad=1); a.set_ylabel('opening radius (deg)', labelpad=1); a.legend(loc='upper left', fontsize=7, handletextpad=0.1, borderaxespad=0.2); a.set_title('(c)', pad=3, loc='left')
+    # (d) opening radius against the climb phase
+    a = fig.add_axes([5.66 / W, y0 / H, 1.26 / W, ph / H]); wrap = lambda p_: (p_ + 2 * np.pi) % (4 * np.pi) - 2 * np.pi
+    B = np.array([[float(x[k_]) for k_ in ('branch', 'psi_unwrapped', 'distance_from_lens_deg')] for x in rd('core_cusp_branch.csv')])
+    for br in (1, 2):
+        b_ = B[B[:, 0] == br]; bw = wrap(b_[:, 1]); o = np.argsort(bw)
+        for seg in np.split(o, np.nonzero(np.diff(bw[o]) > 0.1)[0] + 1):
+            a.plot(bw[seg] / np.pi, b_[seg, 2], color=IND, lw=0.9, zorder=1)
+    Q = rd('hstar_vs_psi_fit.csv')
+    for seg, col, mk, lab in (('cusp', IND, 'o', 'falling'), ('fold', OR, '^', 'rising')):
+        for good in (True, False):
+            q = np.array([(float(r['psi4']), float(r['opening_radius_centred_deg'])) for r in Q if r['segment'] == seg and (float(r['point_model_max_residual_deg']) < 1.5) == good]).reshape(-1, 2)
+            a.plot(q[:, 0] / np.pi, q[:, 1], mk, ms=3.6 if good else 3.0, mfc=col if good else 'white', mec=col, mew=0.7, label=lab if good else None, zorder=3)
+    a.set_xlim(-2.1, 2.1); a.set_ylim(0, 60); a.set_xticks([-2, -1, 0, 1, 2]); a.set_yticks([0, 20, 40, 60]); a.set_xlabel(r'climb phase $\psi/\pi$', labelpad=1); a.set_ylabel('opening radius (deg)', labelpad=1)
+    a.legend(loc='upper left', fontsize=7, handletextpad=0.1, borderaxespad=0.2, labelspacing=0.2); a.set_title('(d)', pad=3, loc='left')
+    return fig
+
+
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['1', '2', '3']
-    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation')}.items():
+    which = sys.argv[1:] or ['1', '2', '3', '4']
+    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation'), '4': (fig4, 'fig4_core')}.items():
         if k in which:
             save(f(), name)

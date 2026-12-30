@@ -205,6 +205,7 @@ src/frt/lens.py        closed-form lens latitude and half-width
 scripts/01_control_space_maps.py   fig1  (~45 s)
 scripts/02_rho_transition.py       fig2, data/transport_vs_rho.csv, great_circle_sectors.csv, lens_geometry.csv (~10 min)
 scripts/03_induced_pump.py         fig3, data/lens_loops.csv (~20 s)
+scripts/39_loehr_fence_check.py    data/loehr_fence_check.csv: remanent limit vs Loehr 2016, Eqs. (7)-(9) (~10 s)
 scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)
 scripts/05_robustness.py           data/robustness.csv (~3 min)
 scripts/06_exclusion_clog.py       fig5, data/exclusion_clog*.csv (~6 min; needs script 04's cache)
@@ -277,6 +278,9 @@ Dislocation phases $\theta_i=\mathbf G_i\cdot\mathbf r+(\mathbf G_i\cdot\mathbf 
 
 First-harmonic, linear-response model; colloid interactions are a soft excluded volume and induced
 point dipoles along the drive (no field from neighbouring colloids acting back on the pattern); the stray field is evaluated in the
-local plane-wave form near the dislocation core. The exact correspondence of the remanent limit with the
-hexagonal-pattern results of Loehr et al., *Nat. Commun.* 7, 11745 (2016) has not yet been checked
-against the paper.
+local plane-wave form near the dislocation core. The remanent limit reproduces the fence of
+Loehr et al., *Nat. Commun.* 7, 11745 (2016): 12 segments, vertices alternating every 30° at 69.03° (cusp) and
+63.43° (atan 2) from the pole, and their Eqs. (7)–(9) agree with our fold line within 0.02° on 13 azimuths
+(`scripts/39_loehr_fence_check.py`, `data/loehr_fence_check.csv`). Their text quotes the two vertices as
+π/3 and 0.381π, which is not what their Eq. (8) gives as we read it from the arXiv version; this and an inner
+branch of their fence (down to 49.1°) are still to be checked against the published PDF.

@@ -4,7 +4,7 @@ On cos(beta*) = -1 / [(1 + kappa) rho] every c_i is real:
     c_i = -(eps^2 + s^2 cos^2(gamma - gamma_i)) = -q_i,   eps = |cos beta*|, s^2 = 1 - eps^2.
 The inversion-symmetric minimum is stable iff 1/q_l > 1/q_j + 1/q_k (q_l the smallest);
 it splits into an inversion pair (pitchfork) for |gamma - 60 k| < gamma_c.
-Soft limit (eps = 0): tan(gamma_c) = s / sqrt 3 with (1 - s^2)^2 = 16 s  ->  2.051 deg.
+Induced limit (eps = 0): tan(gamma_c) = s / sqrt 3 with (1 - s^2)^2 = 16 s  ->  2.051 deg.
 Lenses merge into a ring when eps^2 > 3/7.
 """
 import numpy as np

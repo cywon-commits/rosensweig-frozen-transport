@@ -1,5 +1,5 @@
 /* Long-time excluded-volume clog at a dislocation sink, with an inflow boundary.
- * Same dynamics as frt.interact.drive_excl (soft pattern, first harmonic, one dislocation,
+ * Same dynamics as frt.interact.drive_excl (induced pattern, first harmonic, one dislocation,
  * soft-core exclusion k/2 (sigma-d)^2, overdamped steps eta*grad/sc clipped to clip).
  * Usage: clog infile outfile
  * infile (binary, little endian doubles unless noted):

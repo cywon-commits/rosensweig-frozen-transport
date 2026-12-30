@@ -1,6 +1,6 @@
 """Fig. 5 - excluded volume turns the quantized dislocation sink into a clog.
 
-Soft pattern, dislocation b = a1, lens loop with perfect-lattice transport +a2 (ideal sink rate +1).
+Induced pattern, dislocation b = a1, lens loop with perfect-lattice transport +a2 (ideal sink rate +1).
 Particles fill minima with probability f; soft-core exclusion of range sigma.
 After the core fills (4-5 particles) a compressed single-file queue grows upstream; its growth per loop
 follows Rankine-Hugoniot  dN/dloop = f rho_j / (rho_j - f),  rho_j = a / sigma (particles per site).

@@ -1,7 +1,7 @@
 """Colloid transport on real Kibble-Zurek patterns (heights from script 17).
 
 The frozen height field h(r) = u(r) of a ramped Swift-Hohenberg run is turned into the colloid potential of
-the soft (induced) pattern with the same formula as frt.harmonics.HPat, but for every Fourier component:
+the induced pattern with the same formula as frt.harmonics.HPat, but for every Fourier component:
     U(r; H) = - Re sum_k (h_k |k| / 2) e^{-|k| z} (H_z - i H.khat)^2 e^{i k.r},   z = 2 (units 1/k_c).
 (H_z - i H.khat)^2 is quadratic in H, so U is a combination of six fixed fields; their gradients are built
 once by FFT.  The 30-deg loop around (90 deg, 0) encloses a lens of every grain, whatever its orientation

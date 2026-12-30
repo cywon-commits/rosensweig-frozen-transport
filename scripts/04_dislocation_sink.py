@@ -1,7 +1,7 @@
 """Fig. 4 - an edge dislocation (b = a1) as a quantized topological sink / source.
 
 Prediction: particles gathered at the core per loop = (b x D).z / A_cell  (full occupancy).
-Soft pattern, ~815 non-interacting particles, 12 lens loops in each of 6 cases.  ~4 min.
+Induced pattern, ~815 non-interacting particles, 12 lens loops in each of 6 cases.  ~4 min.
 """
 from _common import *
 import numpy as np

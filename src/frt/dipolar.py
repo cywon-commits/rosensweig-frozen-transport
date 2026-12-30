@@ -3,7 +3,7 @@
 Pair energy, colloids in one plane, moments m = chi_b V H0 along hhat (3D unit vector):
     U_dd = Lam * U0 * (a/r)^3 * [1 - 3 (hhat . rhat)^2]
 Lam = U_dd(a) / U0 compares the dipolar energy at one lattice constant with the pattern-well scale
-U0 = max|c_i|.  For a soft pattern both scale as H0^2, so Lam does not depend on the drive amplitude:
+U0 = max|c_i|.  For an induced pattern both scale as H0^2, so Lam does not depend on the drive amplitude:
     Lam ~ chi_b V / (4 pi a^3 eps),   eps = pattern field / drive field at the colloid height  (∝ e^{-Gz}).
 A soft core (range sigma, stiffness k) keeps head-to-tail pairs from collapsing; the dipolar force is
 evaluated at r >= sigma.

@@ -1,4 +1,4 @@
-"""Fig. 1 - bistability maps of the control sphere (hard / mixed rho=1.2 / soft).
+"""Fig. 1 - bistability maps of the control sphere (remanent / mixed rho=1.2 / induced).
 
 Blue = two coexisting minima; fences are its boundary.  ~45 s.
 """
@@ -13,7 +13,7 @@ Gm = np.linspace(0, 2 * np.pi, ng)
 BB, GG = np.meshgrid(B, Gm, indexing='ij')
 Hs = hvec(BB, GG).reshape(-1, 3)
 
-cases = [('hard', 0.0, None), ('rho12', lam_of_rho(1.2), 1.2), ('soft', 1.0, np.inf)]
+cases = [('remanent', 0.0, None), ('rho12', lam_of_rho(1.2), 1.2), ('induced', 1.0, np.inf)]
 maps = {}
 for tag, lam, _ in cases:
     maps[tag] = count_minima(coeffs(Hs, lam)).reshape(nb, ng)
@@ -21,9 +21,9 @@ for tag, lam, _ in cases:
 np.savez(CACHE / 'maps.npz', B=B, Gm=Gm, **maps)
 
 Bd, Gd = np.degrees(B), np.degrees(Gm)
-titles = {'hard': r'(a) hard: remanent only, $\rho=0$',
+titles = {'remanent': r'(a) remanent only, $\rho=0$',
           'rho12': r'(b) mixed, $\rho\kappa=1.2$',
-          'soft': r'(c) soft: induced only, $\rho\to\infty$'}
+          'induced': r'(c) induced only, $\rho\to\infty$'}
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.9), sharey=True)
 for a, (tag, lam, rho) in zip(ax, cases):
     m = (maps[tag] >= 2).astype(float)

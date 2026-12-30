@@ -16,21 +16,21 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 
 ## Main results
 
-1. **Hard vs soft pattern are different topological classes.** With the colloid energy
+1. **Remanent vs induced pattern are different topological classes.** With the colloid energy
    $U\propto-\sum_i\mathrm{Re}[w_i\mu_i e^{-i\mathbf G_i\cdot\mathbf r}]$ (drive $w_i$, pattern $\mu_i$),
-   a purely induced (superparamagnetic, soft) pattern makes $U$ exactly even in $\mathbf H_0$:
+   a purely induced (superparamagnetic) pattern makes $U$ exactly even in $\mathbf H_0$:
    the control space is $RP^2$ instead of $S^2$. Since $\pi_1(RP^2)=\mathbb Z_2$ cannot map onto the
    torsion-free displacement group, singular objects in control space are topologically forced.
-2. **Where the singular objects sit.** Hard (remanent) pattern: a wide bistable cap around the south pole
-   (B/C sublattice degeneracy lifted only at third order, $\propto\cos3\gamma$). Soft pattern: three
+2. **Where the singular objects sit.** Remanent pattern: a wide bistable cap around the south pole
+   (B/C sublattice degeneracy lifted only at third order, $\propto\cos3\gamma$). Induced pattern: three
    point-like lenses on the equator at $\gamma=60°k$, half-width $\gamma_c=2.05°$ from
    $(1-s^2)^2=16s,\ \tan\gamma_c=s/\sqrt3$. Mixed pattern: lenses on the latitude
    $\cos\beta^*=-1/[(1+\kappa)\rho]$ (exact).
 3. **Integer step at $\rho\kappa=\chi_\perp H_0/M_r=1$.** A vertical-plane field rotation moves the
-   colloid by one lattice vector (hard) or two (soft, one per half turn). The step happens where the
+   colloid by one lattice vector (remanent) or two (induced, one per half turn). The step happens where the
    pattern magnetization vanishes at the south pole — a "gap closing" of the landscape — so the drive
    amplitude alone switches the class of a partially remanent pattern.
-4. **Smooth pump (soft pattern, paramagnetic colloid).** A small field loop around one lens moves the
+4. **Smooth pump (induced pattern, paramagnetic colloid).** A small field loop around one lens moves the
    colloid by one nearest-neighbour vector without crossing any bistable region.
 5. **Dislocations are quantized sinks / sources.** With Burgers vector $\mathbf b$ and transport
    vector $\mathbf D$, particles collected at the core per loop $=(\mathbf b\times\mathbf D)\cdot\hat z/A_c$
@@ -38,7 +38,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
    out the Burgers vector of every dislocation in a frozen polycrystal.
 6. **Robustness.** Unchanged with the $|\mathbf h|^2$ term (pattern/drive field up to 0.6) and with a
    second height harmonic up to $\eta\approx0.15$ (see result 11 for larger $\eta$). Diamagnetic colloids swap the
-   degenerate-phase sets ($\Phi\to\Phi+\pi$): the lenses disappear and the soft case becomes hysteretic.
+   degenerate-phase sets ($\Phi\to\Phi+\pi$): the lenses disappear and the induced case becomes hysteretic.
 
 7. **Excluded volume turns the sink into a clog.** The core holds only 4–5 colloids; afterwards a
    compressed single-file queue (density $\rho_j=a/\sigma$ per site) grows upstream at the
@@ -52,7 +52,7 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
    in-plane moments. A fully occupied pinned lattice feels no net dipolar force, so lockstep transport
    survives up to $\Lambda=U_{dd}(a)/U_0\approx0.1$ (linear threshold 0.080–0.132 along the loop);
    beyond, a finite-$q$ instability pairs the colloids head-to-tail along $\hat{\mathbf H}_\parallel$
-   and transport stops. For a soft pattern $\Lambda\simeq\chi_bV/(4\pi a^3\varepsilon)$ does not depend
+   and transport stops. For an induced pattern $\Lambda\simeq\chi_bV/(4\pi a^3\varepsilon)$ does not depend
    on the drive amplitude. A dislocation sink nucleates the collapse already at $\Lambda=0.1$.
 
 10. **Loop design.** Every circle of radius $\rho<60°-\gamma_c$ around a lens is in the same class.
@@ -204,7 +204,7 @@ src/frt/transport.py   field loops (circle, cone, great circle, meridian rectang
 src/frt/lens.py        closed-form lens latitude and half-width
 scripts/01_control_space_maps.py   fig1  (~45 s)
 scripts/02_rho_transition.py       fig2, data/transport_vs_rho.csv, great_circle_sectors.csv, lens_geometry.csv (~10 min)
-scripts/03_soft_pump.py            fig3, data/lens_loops.csv (~20 s)
+scripts/03_induced_pump.py         fig3, data/lens_loops.csv (~20 s)
 scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)
 scripts/05_robustness.py           data/robustness.csv (~3 min)
 scripts/06_exclusion_clog.py       fig5, data/exclusion_clog*.csv (~6 min; needs script 04's cache)
@@ -277,6 +277,6 @@ Dislocation phases $\theta_i=\mathbf G_i\cdot\mathbf r+(\mathbf G_i\cdot\mathbf 
 
 First-harmonic, linear-response model; colloid interactions are a soft excluded volume and induced
 point dipoles along the drive (no field from neighbouring colloids acting back on the pattern); the stray field is evaluated in the
-local plane-wave form near the dislocation core. The exact correspondence of the hard limit with the
+local plane-wave form near the dislocation core. The exact correspondence of the remanent limit with the
 hexagonal-pattern results of Loehr et al., *Nat. Commun.* 7, 11745 (2016) has not yet been checked
 against the paper.

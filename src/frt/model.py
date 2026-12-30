@@ -12,7 +12,7 @@ Paramagnetic colloid, leading order in the pattern field:
 Pattern magnetization:
     M = (1 - lam) Mr zhat + lam chi (kappa H0z zhat + H0_par)
     rho = chi H0 / Mr = lam / (1 - lam);  kappa = chi_perp / chi_par.
-lam = 0: hard (remanent, field-cooled along +z);  lam = 1: soft (purely induced).
+lam = 0: remanent pattern (field-cooled along +z);  lam = 1: purely induced pattern.
 Height, elevation and overall scale drop out of the positions of the minima.
 
 Units: |G| = 1, so the lattice constant is a = 4 pi / sqrt(3).

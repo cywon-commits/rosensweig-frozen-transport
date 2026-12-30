@@ -1,4 +1,4 @@
-"""Soft pattern with a second height harmonic (second shell |k| = sqrt 3), first-order colloid energy.
+"""Induced pattern with a second height harmonic (second shell |k| = sqrt 3), first-order colloid energy.
 
 U(r; H) = -sum_k (h_k/2)|k| Re[ (H_z - i H.khat)^2 e^{i k.r} ],  h_k = 1 (first shell), eta (second shell),
 e3 (optional third shell 2G);

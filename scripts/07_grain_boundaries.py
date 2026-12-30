@@ -4,7 +4,7 @@
     (b x D).z / A_cell per dislocation per loop; transparent for D || b.
 (b, c) high-angle boundary between grains rotated by theta: a lens loop of radius r_L moves only grains
     whose lens lies inside it, so transport stops at boundaries with theta >~ r_L (orientation filter).
-Soft pattern, non-interacting particles.  ~4 min.
+Induced pattern, non-interacting particles.  ~4 min.
 """
 from _common import *
 import numpy as np

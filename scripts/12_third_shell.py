@@ -1,7 +1,7 @@
 """Fig. 11 - third height harmonic (2G): lens -> point -> fence, and what sets the filter edge.
 
 On the channel line theta_1 = pi a Fourier component k and its mirror image across the line add with relative
-phase exp(2 pi i k_x): half-integer k_x cancel, integer k_x survive (k parallel to D is killed by the soft weight).
+phase exp(2 pi i k_x): half-integer k_x cancel, integer k_x survive (k parallel to D is killed by the induced-pattern weight).
 The first surviving term is the third shell 2G; it corrugates the channel with period a/2 and gives the
 along-channel curvature eps = -3 e3. The inversion-centre Hessian at the lens direction is
     [[1 - 9 e3, kappa], [kappa, -3 e3]],   kappa = (sqrt3 - 27 eta)/8,

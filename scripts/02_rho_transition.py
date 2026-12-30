@@ -1,5 +1,5 @@
 """Fig. 2 - (a) transport per vertical-plane rotation vs rho*kappa (step 1 -> 2 at rho*kappa = 1);
-(b) lens latitude and half-width vs rho.  Also writes the azimuth-sector table for hard / soft.  ~3 min.
+(b) lens latitude and half-width vs rho.  Also writes the azimuth-sector table for remanent / induced.  ~3 min.
 """
 from _common import *
 import numpy as np
@@ -22,7 +22,7 @@ with open(DATA / 'transport_vs_rho.csv', 'w', newline='') as f:
 # azimuth sectors of the vertical-plane rotation
 with open(DATA / 'great_circle_sectors.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['pattern', 'azimuth_deg', 'n1', 'n2'])
-    for name, lam in (('hard', 0.0), ('soft', 1.0)):
+    for name, lam in (('remanent', 0.0), ('induced', 1.0)):
         for g0 in range(0, 181, 5):
             d = displacement_per_loop(great_circle(np.radians(g0), T=600), lam, nper=2)[0][1]
             w.writerow([name, g0, int(round(d[0])), int(round(d[1]))])

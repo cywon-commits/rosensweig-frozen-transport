@@ -1,4 +1,4 @@
-"""Fig. 3 - soft pattern: small loops around the equatorial lenses each pump one nearest-neighbour
+"""Fig. 3 - induced pattern: small loops around the equatorial lenses each pump one nearest-neighbour
 vector, smoothly (no bistable crossing).  Also writes the lens-loop table.  ~30 s.
 """
 from _common import *
@@ -31,9 +31,9 @@ for g0, col in ((0, C1), (60, C2), (120, C3)):
     ax.plot(*tr[-1], 'o', color=col, ms=6)
 ax.set_aspect('equal'); ax.set_xlim(-14, 24); ax.set_ylim(-20, 16)
 ax.set_xticks([]); ax.set_yticks([])
-ax.set_title('Soft pattern: one small field loop (6°) around each lens\n'
+ax.set_title('Induced pattern: one small field loop (6°) around each lens\n'
              'moves the particle by one nearest-neighbour vector (2 loops shown)', fontsize=9.5, color=INK)
 ax.legend(frameon=False, fontsize=8, loc='upper left')
 fig.tight_layout()
-fig.savefig(FIG / 'fig3_soft_pump.png')
+fig.savefig(FIG / 'fig3_induced_pump.png')
 plt.close(fig)

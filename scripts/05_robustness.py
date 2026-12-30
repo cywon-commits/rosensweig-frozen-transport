@@ -1,4 +1,4 @@
-"""Robustness of the soft-pattern results beyond first order, and diamagnetic colloids.
+"""Robustness of the induced-pattern results beyond first order, and diamagnetic colloids.
 
 eps : pattern field / drive field (keeps the |h|^2 term);  eta : weight of the second height harmonic.
 Writes data/robustness.csv.  ~3 min.

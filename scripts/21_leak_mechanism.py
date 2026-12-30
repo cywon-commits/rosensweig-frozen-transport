@@ -1,6 +1,6 @@
 """Why the 30-deg loop leaks even without dipoles (5.18): barriers into the neighbouring rows along the loop.
 
-Perfect soft pattern, first harmonic.  Along each loop (transport +a2) the occupied trap r*(t) is tracked;
+Perfect induced pattern, first harmonic.  Along each loop (transport +a2) the occupied trap r*(t) is tracked;
 for each of its six neighbours r* + d (d = +-a1, +-a2, +-(a1 - a2)) the barrier is estimated on the straight
 path with relaxation perpendicular to it.  The two row-neighbour directions (+-a2, along D) are the transport
 channel; the other four lead into the neighbouring rows.  Also: the softest Hessian direction relative to D.

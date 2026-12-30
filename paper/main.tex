@@ -1,0 +1,329 @@
+\documentclass[reprint,aps,pre,superscriptaddress,longbibliography,floatfix,
+               amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\Hh}{\hat{\bm H}}
+\newcommand{\Gh}{\hat{\bm G}}
+\newcommand{\RP}{\mathbb{RP}^2}
+
+% DRAFT v0 (2026-12-30): title, abstract, Secs. I-III written; Secs. IV-X are outlines (see plan.md).
+
+\begin{document}
+
+\title{Colloid transport above a frozen Rosensweig lattice: induced patterns, a projective control space, and dislocations as quantized sinks}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+A magnetic fluid in a normal field forms a hexagonal lattice of peaks, and the lattice can be arrested by solidifying the fluid.
+We study theoretically the frozen lattice as a magnetic pattern above which paramagnetic colloids are moved by slow loops of a uniform field.
+When the magnetization of the pattern is remanent, the first-harmonic model reduces to the known case of a permanently magnetized hexagonal pattern, and the field directions form a sphere.
+When the magnetization is induced by the driving field itself, the energy landscape is even in the field, and opposite directions must be identified: the control space becomes the projective plane.
+The singular set then shrinks from a cap of the sphere to three narrow lenses, of half-width $2.05^\circ$ in the first-harmonic model, and a small loop around one lens carries every colloid by one nearest-neighbor vector without any jump.
+For a pattern that is partly remanent, the transport per rotation of the field in a vertical plane steps from one lattice vector to two where the induced moment cancels the remanent one at the pole.
+The frozen lattice also keeps the defects of the liquid pattern.
+A dislocation with Burgers vector $\bm b$ collects $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ colloids per loop of transport vector $\bm D$, with $A_c$ the area of the unit cell, and is transparent when $\bm D$ is parallel to $\bm b$.
+Whether the collected colloids stay at the core or merge into a neighboring row is decided by a singular point or line that the core adds to the control space.
+We describe how excluded volume, induced dipoles, and grain boundaries change these rules, and we propose measurements.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A layer of magnetic fluid in a uniform field normal to its surface develops a hexagonal lattice of peaks above a threshold field, the Rosensweig instability~\cite{cowley1967,gailitis1977}.
+The lattice constant is set by the capillary length and is typically of the order of a centimeter.
+The pattern needs the field to persist in a liquid.
+In a magnetic gel it does not: Rosensweig peaks have been produced in thermoreversible ferrogels whose viscoelastic properties are tuned by temperature~\cite{gollwitzer2009}, which suggests cooling in the field as a route to arresting the lattice.
+The arrested layer is a self-assembled periodic magnetic pattern.
+Its height and its magnetization are modulated on the same lattice, and a stray field leaks out above it.
+This paper asks what such a pattern does to magnetic colloids placed above it.
+
+The question has a well-developed counterpart.
+Colloids above the bubble lattice of a ferrite garnet film have long been moved with modulated fields~\cite{tierno2007}, and paramagnetic and diamagnetic colloids above such a lattice can be transported by loops of a uniform external field~\cite{loehr2016}.
+The direction of the field is a point on a sphere, the control space, and the position of a colloid in the unit cell is a point on a torus.
+Loehr \emph{et al.} showed that the transport per loop is a pair of winding numbers on the torus, and that it is fixed by the way in which the loop winds around special lines and points of the control space~\cite{loehr2016}.
+The same construction has been carried out for square patterns~\cite{delasheras2016}, for edges between two lattices~\cite{massanacid2019}, for macroscopic objects and droplets~\cite{rossi2019}, and for patterns that are inhomogeneous by design, including a pattern with a topological defect that attracts or repels the particles~\cite{stuhlmuller2023}.
+In these studies the pattern is fabricated, and its magnetization is treated as given, independent of the driving field.
+
+A frozen Rosensweig lattice differs in two respects, and each of them changes the problem.
+
+The first is the origin of the magnetization.
+A solidified magnetic fluid whose particles remain superparamagnetic has no moment of its own.
+Its magnetization is induced by the same uniform field that drives the colloids.
+Reversing the field then reverses the stray field as well, and the energy of a paramagnetic colloid, which is quadratic in the total field, does not change.
+Opposite directions of the field are therefore the same point of the control space, which becomes the projective plane $\RP$ in place of the sphere.
+If the particles are blocked and the layer was solidified in the field, the magnetization is remanent and the sphere is recovered.
+A partly remanent pattern interpolates between the two, with the strength of the driving field as the interpolation parameter.
+
+The second is the origin of the pattern.
+A pattern formed by an instability is never a perfect crystal.
+It contains dislocations and grain boundaries, and their density depends on how the pattern was grown~\cite{won_threshold}.
+Transport above such a pattern must be understood on defects that were not designed.
+
+We treat both respects within one model, in which the height of the frozen layer is a sum of three plane waves and the colloid energy is taken to first order in the stray field.
+Section~\ref{sec:model} derives the model and shows that its remanent limit coincides with the hexagonal pattern of Ref.~\cite{loehr2016}.
+Section~\ref{sec:sym} gives the symmetry argument for the projective control space and its consequences.
+The later sections treat, in turn, the singular objects and the transport on a perfect lattice (Sec.~\ref{sec:perfect}), dislocations (Secs.~\ref{sec:disl} and~\ref{sec:core}), interactions between colloids (Sec.~\ref{sec:int}), and grain boundaries and polycrystals (Sec.~\ref{sec:poly}).
+We have no experiment to report.
+The results are stated as predictions, and Sec.~\ref{sec:discussion} collects the measurements that would test them.
+
+\section{Model}\label{sec:model}
+
+\subsection{Stray field of the frozen layer}
+
+Let the upper surface of the solid layer be
+\begin{equation}
+h(\bm r)=h_1\sum_{i=1}^{3}\cos(\bm G_i\cdot\bm r),\qquad \bm G_1+\bm G_2+\bm G_3=0,
+\label{eq:height}
+\end{equation}
+with $|\bm G_i|=G$ and $\bm G_i$ at the azimuths $\gamma_i=0$, $2\pi/3$, $4\pi/3$.
+The lattice constant is $a=4\pi/(\sqrt3\,G)$ and the unit cell has the area $A_c=\sqrt3a^2/2$.
+The peaks sit on the triangular lattice $\bm G_i\cdot\bm r\equiv0$ when $h_1>0$.
+We assume a uniform magnetization $\bm M$ in the layer and a flat lower surface.
+Above the layer the stray field is $\bm H_p=-\nabla\psi$, and to first order in $Gh_1$
+\begin{equation}
+\psi(\bm r,z)=\frac{h_1}{4}\,e^{-Gz}\sum_{\pm\bm G_i}\big(M_z-i\,\bm M\cdot\Gh\big)\,e^{i\bm G\cdot\bm r}.
+\label{eq:psi}
+\end{equation}
+The two terms have simple origins.
+The normal component $M_z$ puts a uniform magnetic charge on the surface; displacing this charge by $h(\bm r)$ is equivalent to a dipole sheet of density $M_zh$.
+The in-plane component produces the charge density $-\bm M_\parallel\cdot\nabla h$ on the tilted surface.
+A flat lower surface adds only a uniform field.
+Higher harmonics of the height decay faster with elevation, so that Eq.~\eqref{eq:psi} is also the far field of a lattice of sharp peaks; their effect at lower elevation is examined in Sec.~\ref{sec:perfect}.
+
+\subsection{Energy of a colloid}
+
+A colloid of volume $V$ and effective susceptibility $\chi_b$ in the total field $\bm H_0+\bm H_p$ has the energy $-\tfrac12\mu_0\chi_bV|\bm H_0+\bm H_p|^2$.
+The driving field $\bm H_0$ is uniform, with magnitude $H_0$ and direction $\Hh=(\sin\beta\cos\gamma,\sin\beta\sin\gamma,\cos\beta)$.
+To first order in the stray field only the cross term depends on position, and with Eq.~\eqref{eq:psi} it becomes
+\begin{equation}
+U(\bm r)=-U_0\sum_{i=1}^{3}\mathrm{Re}\!\left[c_i\,e^{-i\bm G_i\cdot\bm r}\right],\qquad c_i=w_i\,\mu_i ,
+\label{eq:U}
+\end{equation}
+\begin{equation}
+w_i=\hat H_z+i\,\Hh\cdot\Gh_i,\qquad \mu_i=\big(M_z+i\,\bm M\cdot\Gh_i\big)/M_* ,
+\label{eq:wmu}
+\end{equation}
+with $U_0=\tfrac12\mu_0\chi_bVH_0M_*\,Gh_1e^{-Gz}$ and $M_*$ a reference magnetization fixed below.
+The drive and the pattern enter through the same complex combination: $w_i$ is the component of the field, and $\mu_i$ that of the magnetization, along the complex direction $\hat{\bm z}+i\Gh_i$.
+For a diamagnetic colloid $\chi_b<0$ and the sign of $U$ is reversed.
+The term quadratic in $\bm H_p$ is of relative order $H_p/H_0$; it is restored in Sec.~\ref{sec:perfect}.
+
+The elevation, the amplitude $h_1$, and the strength of the field appear only in $U_0$.
+The positions of the minima of $U$ are fixed by the three complex numbers $c_i$ alone.
+
+\subsection{Remanent and induced magnetization}
+
+We write the magnetization of the layer as a remanent part along the normal and a part induced by the drive,
+\begin{equation}
+\bm M=M_r\hat{\bm z}+\chi_\parallel\bm H_{0\parallel}+\chi_\perp H_{0z}\hat{\bm z}.
+\label{eq:M}
+\end{equation}
+The remanent part is taken to be rigid and the induced part linear and reversible.
+The two susceptibilities differ because of the demagnetizing field: a thin layer of intrinsic susceptibility $\chi$ has $\chi_\parallel=\chi$ and $\chi_\perp=\chi/(1+\chi)$.
+With the two dimensionless parameters
+\begin{equation}
+\rho=\frac{\chi_\parallel H_0}{M_r},\qquad \kappa=\frac{\chi_\perp}{\chi_\parallel},
+\end{equation}
+and $M_*=M_r+\chi_\parallel H_0$, Eqs.~\eqref{eq:wmu} and~\eqref{eq:M} give
+\begin{equation}
+c_i=\frac{(\cos\beta+i\,a_i)\,\big[1+\rho\,(\kappa\cos\beta+i\,a_i)\big]}{1+\rho},
+\label{eq:c}
+\end{equation}
+where $a_i=\sin\beta\cos(\gamma-\gamma_i)$ is the component of $\Hh$ along $\bm G_i$.
+The parameter $\rho$ is the ratio of induced to remanent magnetization, and it is proportional to the driving field.
+Two limits will be used throughout.
+
+\emph{Remanent pattern}, $\rho\to0$.
+Then $c_i=w_i$, and $U$ is linear in the direction of the field.
+This is the state of a layer whose particles are blocked and which was solidified, or cooled, in the normal field.
+
+\emph{Induced pattern}, $\rho\to\infty$.
+Then $c_i=(\cos\beta+ia_i)(\kappa\cos\beta+ia_i)$, which for $\kappa=1$ is $w_i^2$, and $U$ is quadratic in the direction of the field.
+This is the state of a layer whose particles remain superparamagnetic.
+
+\subsection{Three-wave landscapes}\label{sec:three}
+
+A translation $\bm r\to\bm r+\bm r_0$ changes the phases of the $c_i$ by $\bm G_i\cdot\bm r_0$, which sum to zero.
+The shape of the landscape, as opposed to its position, therefore depends only on the three moduli $|c_i|$ and on the total phase
+\begin{equation}
+\Phi=\arg c_1+\arg c_2+\arg c_3 \pmod{2\pi}.
+\label{eq:Phi}
+\end{equation}
+Inversion $\bm r\to-\bm r$ about a suitable center maps $\Phi$ to $-\Phi$.
+The landscape is thus inversion symmetric exactly when $\Phi\equiv0$ or $\Phi\equiv\pi$.
+For equal moduli, $\Phi\equiv0$ gives one minimum per unit cell, on a triangular lattice, and $\Phi\equiv\pi$ gives two degenerate minima per unit cell, on a honeycomb lattice, exchanged by the inversion.
+For unequal moduli and $\Phi\equiv\pi$ the two minima can merge into a single minimum on the inversion center.
+The directions of the field at which $\Phi\equiv\pi$ are where minima are degenerate or bifurcate, and they organize everything that follows.
+
+\subsection{Dynamics and transport}
+
+The colloids are overdamped, $\dot{\bm r}=-\Gamma\nabla U$, and the field direction is moved along a closed loop slowly compared with the relaxation in a well.
+A colloid then follows a minimum of $U$ for as long as the minimum exists, and falls into a neighboring minimum when it is annihilated at a fold.
+After one loop the landscape has returned to itself, and a colloid that follows a minimum throughout has moved by a lattice vector $\bm D$, the transport vector of the loop.
+Loops are specified by their path on the control space; their speed does not matter in the adiabatic limit.
+The numerical procedures are described in Appendix~\ref{app:numerics}.
+
+\subsection{Relation to the garnet-film pattern}\label{sec:loehr}
+
+For the remanent pattern, Eq.~\eqref{eq:U} is the leading far-field potential of any hexagonal pattern magnetized along the normal, and it has the form of Eq.~(1) of Ref.~\cite{loehr2016}.
+One difference is a matter of variables.
+In Ref.~\cite{loehr2016} the colloids are immersed in a ferrofluid film, which reduces the normal component of the external field by the factor $1/(1+\chi)$; here the colloids are in a nonmagnetic liquid and the drive enters unscaled, while the same demagnetizing factor appears in $\kappa$ for the pattern.
+
+We have checked the correspondence directly.
+The fold line of the minima of Eq.~\eqref{eq:U} at $\rho=0$, obtained by solving $\nabla U=0$ and $\det\nabla\nabla U=0$, agrees with the border given by Eqs.~(7)--(9) of Ref.~\cite{loehr2016} within $0.02^\circ$ on 13 azimuths.
+The border consists of twelve segments around the pole at which the field opposes the remanent moment.
+Its vertices alternate every $30^\circ$ of azimuth between $69.03^\circ$ from the pole, where a minimum splits in a pitchfork on a mirror meridian, and $63.43^\circ=\arctan2$~\footnote{The text of Ref.~\cite{loehr2016} quotes the polar angles of the two kinds of vertices as $\pi/3$ and $0.381\pi$. Their Eq.~(8) and the conditions solved here give $0.3524\pi$ and $0.3835\pi$. We compare with Eq.~(8).}.
+Inside the border there are two minima per unit cell [Fig.~\ref{fig:control}(a)].
+The remanent pattern thus reproduces the known phenomenology, with paramagnetic colloids transported by loops that cross this border; we do not repeat it and use it as the reference against which the induced pattern is compared.
+
+\begin{figure*}[t]
+\includegraphics[width=0.95\textwidth]{figures/fig1_draft.png}
+\caption{\label{fig:control}
+[Draft figure, to be redrawn.]
+Field directions with two coexisting minima of the colloid energy (shaded), for a paramagnetic colloid in the first-harmonic model, as a function of the polar angle $\beta$ and the azimuth $\gamma$ of the driving field.
+(a) Remanent pattern, $\rho=0$: a cap around the pole at which the field opposes the remanent moment, bounded by twelve segments.
+(b) Partly remanent pattern, $\rho\kappa=1.2$: lenses on the latitude of Eq.~\eqref{eq:betastar} (dashed).
+(c) Induced pattern, $\rho\to\infty$: lenses on the equator, drawn enlarged; opposite lenses are the same object on the projective plane.}
+\end{figure*}
+
+\section{Symmetry and the control space}\label{sec:sym}
+
+\subsection{Remanent pattern: the sphere}
+
+For $\rho=0$ the energy is odd in the field, $U(\bm r;-\Hh)=-U(\bm r;\Hh)$.
+Opposite directions give opposite landscapes, the landscape of a paramagnetic colloid at $-\Hh$ is that of a diamagnetic colloid at $\Hh$, and the control space is the sphere $S^2$.
+At the pole $\beta=0$ all $c_i=1$ and $\Phi\equiv0$: the minima sit on the peaks.
+At the opposite pole all $c_i=-1$ and $\Phi\equiv\pi$: the minima form a honeycomb and are doubly degenerate.
+Tilting the field away from this pole changes $\Phi$ by $\sum_i\arg(1-i a_i/|\cos\beta|)$, and since $\sum_ia_i=0$ the first-order term vanishes.
+The degeneracy is lifted only at third order in the tilt, in proportion to $\cos3\gamma$.
+This is why the bistable region of the remanent pattern is a wide cap [Fig.~\ref{fig:control}(a)].
+
+\subsection{Induced pattern: the projective plane}
+
+Suppose that the layer has no remanence and that its magnetization curve is reversible and odd, $\bm M(-\bm H)=-\bm M(\bm H)$.
+Reversing the driving field then reverses the magnetization everywhere in the layer and with it the stray field, $\bm H_p(\bm r;-\bm H_0)=-\bm H_p(\bm r;\bm H_0)$.
+The energy of a colloid depends on $|\bm H_0+\bm H_p|^2$ and is unchanged:
+\begin{equation}
+U(\bm r;-\Hh)=U(\bm r;\Hh).
+\label{eq:even}
+\end{equation}
+This statement does not rely on the first-harmonic model, on linear response, or on the neglect of the term quadratic in $\bm H_p$.
+It holds for any shape of the layer and any odd magnetization curve.
+In the model it is the statement that $c_i$ is quadratic in $\Hh$ for $\rho\to\infty$.
+
+The directions $\Hh$ and $-\Hh$ are therefore one point of the control space, which is the projective plane $\RP$.
+In terms of magnetic symmetry, the pattern with its induced magnetization is invariant under time reversal combined with the reversal of the drive, and its group is the grey group $6mm1'$, whereas the remanent pattern has the magnetic point group $6m'm'$.
+
+\subsection{Consequences for transport}\label{sec:topo}
+
+The transport vectors of closed loops form a subgroup of the lattice translations, which is isomorphic to $\mathbb Z^2$.
+Suppose that on some region of the control space the occupied minimum can be followed continuously and uniquely.
+Then the transport vector of a loop inside the region depends only on its homotopy class there.
+
+On the sphere every loop is contractible.
+Transport requires a singular set, the lines at which minima are created or annihilated, and loops are classified by how they cross or encircle it~\cite{loehr2016}.
+
+The projective plane adds a loop that is closed but not contractible: a path from $\Hh$ to $-\Hh$, for example half a rotation of the field in a vertical plane.
+Its class generates the fundamental group $\pi_1(\RP)=\mathbb Z_2$.
+Because $\mathbb Z^2$ has no element of order two, a continuous assignment of transport vectors would force the transport of the half rotation to vanish.
+We find in Sec.~\ref{sec:perfect} that half a rotation carries the colloids by one lattice vector.
+Singular objects are therefore unavoidable on the projective plane as well, and three consequences follow.
+
+(i) A full rotation of the field in a vertical plane is two traversals of the same closed loop of $\RP$, and it transports by twice a lattice vector.
+
+(ii) The singular set can be small.
+On the sphere, the set at which $\Phi\equiv\pi$ for the remanent pattern is a pole, and it is surrounded by a cap of bistability.
+For the induced pattern with $\kappa=1$, $c_i=(\cos\beta+ia_i)^2$ gives $\Phi=2\sum_i\arg(\cos\beta+ia_i)$, which is zero at both poles and equals $\pi$ on the equator, where all $c_i=-a_i^2$ are real and negative.
+The equator is a mirror line of the control space, because the twofold rotation about the normal combined with the reversal of the drive maps $\beta$ to $\pi-\beta$.
+Bifurcations of the minimum are tied to this line, and we show in Sec.~\ref{sec:perfect} that they are confined to short lenses around the six azimuths $\gamma=k\pi/3$.
+Antipodal lenses are identified, which leaves three.
+
+(iii) A small loop around one lens need not cross any region of bistability, so that the transport it produces involves no jump.
+
+\subsection{Partly remanent pattern}\label{sec:mixed}
+
+For finite $\rho$ the control space is again the sphere, but the organizing line of the induced pattern survives as a latitude.
+The imaginary part of $c_i$ in Eq.~\eqref{eq:c} is proportional to $a_i\,[1+(1+\kappa)\rho\cos\beta]$ and vanishes for all three waves at
+\begin{equation}
+\cos\beta^*=-\frac{1}{(1+\kappa)\rho},
+\label{eq:betastar}
+\end{equation}
+for every azimuth, provided that $(1+\kappa)\rho\ge1$.
+On this latitude $c_i=-\rho\,(\cos^2\beta^*+a_i^2)/(1+\rho)$ is real and negative, so that $\Phi\equiv\pi$ and the landscape is inversion symmetric.
+The latitude moves from the pole to the equator as $\rho$ grows.
+
+A second special point is the pole $\beta=\pi$ itself.
+There the magnetization of the layer is $(M_r-\chi_\perp H_0)\hat{\bm z}$, which vanishes at
+\begin{equation}
+\rho\kappa=\frac{\chi_\perp H_0}{M_r}=1 .
+\label{eq:rhokappa}
+\end{equation}
+At this value all $c_i$ vanish at the pole and the landscape is flat there.
+A loop through the pole changes its class when $\rho\kappa$ passes through one, and since $\rho$ is proportional to $H_0$, the strength of the driving field alone selects the class.
+Section~\ref{sec:perfect} shows that the transport per rotation changes from one lattice vector to two at this point.
+
+% ---------------------------------------------------------------------------------------------
+% OUTLINE of the remaining sections (plan.md; R numbers refer to README.md, 5.x to notes/).
+% ---------------------------------------------------------------------------------------------
+
+\section{Perfect lattice: lenses, the smooth pump, and the integer step}\label{sec:perfect}
+% Fig. 2. R2, R3, R4, R6, R11-R13.
+% - lens condition 1/q_l > 1/q_j + 1/q_k on the latitude (15); half-width tan(gamma_c) = s/sqrt3, (1-s^2)^2 = 16 s -> 2.051 deg;
+%   growth of gamma_c at finite rho; merging into a ring at cos^2(beta*) > 3/7.
+% - small loop around one lens: D = nearest-neighbour vector, reversible, no bistable region crossed; D perpendicular to the lens azimuth.
+% - vertical-plane rotation: 1 lattice vector (remanent), 2 (induced); step at rho*kappa = 1 (kappa = 1 and 0.6).
+% - relation between the half rotation and the three lens loops.
+% - robustness: |H_p|^2 term, second and third height harmonics, diamagnetic colloids.
+[To be written.]
+
+\section{Dislocations as quantized sinks}\label{sec:disl}
+% Fig. 3. R5, R8. Phase form theta_i = G_i.r + n_i phi, n_i = G_i.b/2pi; conserved phase of the wave K perpendicular to D;
+% dN/d(loop) = (b x D).z / A_c; transparent for D parallel to b; Burgers-vector readout with the three lens loops.
+[To be written.]
+
+\section{The singular point of a core}\label{sec:core}
+% Fig. 4. R31, R32, R35, R36. Opening radius = angular distance from the loop centre to H*; cusp detached from the lens;
+% two-wave reduction and the rate 1/4; where H* is not a point.
+[To be written.]
+
+\section{Interacting colloids}\label{sec:int}
+% Fig. 5. R7, R9, R10, R14, R16. Excluded volume: sink -> clog, Rankine-Hugoniot rate; induced dipoles: sigma_v T symmetry,
+% tolerance set by the distance to the next lens; what fails on polycrystals (R33).
+[To be written.]
+
+\section{Grain boundaries and polycrystals}\label{sec:poly}
+% Figs. 6, 7. R8, R30, R37-R40. Low-angle boundary = line sink; sites and windows of closed boundaries;
+% transport on Kibble-Zurek polycrystals versus loop radius; reference to the single-crystal threshold [won_threshold].
+[To be written.]
+
+\section{Discussion}\label{sec:discussion}
+% Materials (blocked versus superparamagnetic particles; coercivity; kappa), length scales, proposed measurements (1-3 of notes Sec. 4),
+% comparison with designed inhomogeneous patterns [stuhlmuller2023], limits of the model.
+[To be written.]
+
+\section{Conclusion}\label{sec:conclusion}
+[To be written.]
+
+\begin{acknowledgments}
+% TODO(author): funding and AI-use statement, as in the companion papers.
+\end{acknowledgments}
+
+\section*{Data availability}
+The codes and data that support the findings of this article are openly available~\cite{repo}.
+
+\appendix
+
+\section{Numerical details}\label{app:numerics}
+[To be written.]
+
+\bibliography{refs}
+
+\end{document}

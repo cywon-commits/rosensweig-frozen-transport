@@ -99,4 +99,17 @@ for rho in (50, 56):
 for m, lo, hi in ((3, 0.5, None), (16, None, 2)):
     ph = math.atan(r3 / (2 * m + 1)); g = (m - 1) * math.sin(ph) * 2 / r3
     chk(f'gain per a, m = {m}, across (x2 along)', lo if lo else hi / 2, g, 0.1)
+# Sec. VIII C (second crossing loop) and Eq. sigma
+L2 = rows('boundary_second_lens_loop.csv')
+sym = [r for r in L2 if max(float(r['core_correlation_mirror']), float(r['core_correlation_glide'])) >= 0.989]
+chk('symmetric boundaries (correlation >= 0.989)', 5, len(sym), 0)
+chk('symmetric boundaries: largest difference of the two loops (deg)', 5, max(abs(float(r['largest_radius_with_sink_lens60']) - float(r['largest_radius_with_sink_lens120'])) for r in sym), 0)
+for rho, q in ((30, 0.30), (60, 0.51)):
+    nu = rho / 30 if rho <= 30 else rho / 15 - 1
+    chk(f'sigma / a at {rho} deg', q, math.sqrt(nu - 36 / math.pi ** 2 * math.sin(math.radians(rho)) ** 2), 6e-3)
+X = {int(float(r['loop_radius_deg'])): r for r in rows('kz_excess_vs_jump.csv')}
+for rho, q in ((32, 0.063), (56, 0.079), (68, 0.065)):
+    chk(f'excess per colloid in the first loop at {rho} deg', q, float(X[rho]['excess_per_colloid_first_loop_mean']), 6e-4)
+gp = np.array([float(r['mean_positive_jump_over_a']) for r in X.values()]); ex = np.array([float(r['excess_per_colloid_first_loop_mean']) for r in X.values()]); c = np.sum(gp * ex) / np.sum(gp ** 2)
+chk('excess / (c <g+>) min', 0.87, float((ex / (c * gp)).min()), 6e-3); chk('excess / (c <g+>) max', 1.22, float((ex / (c * gp)).max()), 6e-3)
 print('\n' + ('all checks passed' if not bad else f'{bad} differences'))

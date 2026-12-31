@@ -13,3 +13,14 @@
 | won_threshold | 논문 IV 초고 | 결함 밀도가 성장 방식에 달려 있다는 문장. 출판 정보 미정 |
 
 서지 정보의 출처: loehr2016은 PDF, gollwitzer2009·massanacid2019는 RSC 페이지, stuhlmuller2023은 PMC·학술지 표기, delasheras2016은 IOP PDF 표지, rossi2019는 arXiv와 RSC 페이지(권·연도·DOI), tierno2007은 Loehr 2016의 목록.
+
+## 2026-12-31 추가
+
+| 키 | 읽은 정도 | 원고에서 쓰는 내용 |
+|---|---|---|
+| ciliberto1990 | 초록(웹 검색: Phys. Rev. Lett. 65, 2370–2373, 1990) | 육각 패턴의 penta-hepta 결함 |
+| pismen1993 | 초록(웹 검색: Europhys. Lett. 24(6), 461–465, 1993). DOI 미확인이라 넣지 않음 | penta-hepta 결함은 서로 다른 두 파동의 전위 쌍 |
+| swift1977 | 서지(Phys. Rev. A 15, 319–328, 1977) | 부록 A의 모형 방정식의 출처 |
+| rossi2019 | RSC 페이지에서 Soft Matter 15, 42호, 2019 확인. **쪽 번호는 여전히 미확인** | 거시 구와 액적의 수송 |
+
+Crossref 기록으로 대조하지 못했다(셸에서 막힘). 위 서지는 웹 검색 결과의 색인·출판사 페이지에서 확인한 것이고, 철회·정정 여부는 확인하지 않았다.

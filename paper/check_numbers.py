@@ -1,0 +1,91 @@
+"""Checks numbers quoted in main.tex against closed forms and the data files.  Usage: python check_numbers.py
+Each line prints the quoted value, the value recomputed here, and OK or DIFF.  Not every number of the paper is covered:
+the list is the closed-form values and Sec. VIII (see CHANGES.md for what was taken from the notes without recomputation)."""
+import csv, math
+from pathlib import Path
+import numpy as np
+from scipy.optimize import brentq
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+bad = 0
+
+
+def chk(name, quoted, value, tol):
+    global bad
+    ok = abs(quoted - value) <= tol; bad += not ok
+    print(f'{"OK  " if ok else "DIFF"} {name}: quoted {quoted:g}, computed {value:.5g}')
+
+
+def rows(f):
+    return list(csv.DictReader(open(DATA / f)))
+
+
+r3 = math.sqrt(3)
+# closed forms
+s = brentq(lambda s: (1 - s * s) ** 2 - 16 * s, 0, 0.5); gc = math.degrees(math.atan(s / r3))
+chk('lens half-width (deg), Eq. gammac', 2.051, gc, 5e-4)
+chk('1/(16 sqrt3) rad in deg, "close to"', 2.07, math.degrees(1 / (16 * r3)), 0.01)
+chk('six lenses cover of the equator (%)', 7, 100 * 12 * gc / 360, 0.5)
+chk('eta* = sqrt3/27', 0.064, r3 / 27, 5e-4)
+chk('vertex atan 2 (deg)', 63.43, math.degrees(math.atan(2)), 5e-3)
+chk('Rankine-Hugoniot rate at f = 0.75, sigma = 0.6a', 1.36, 0.75 * (1 / 0.6) / (1 / 0.6 - 0.75), 5e-3)
+chk('elevation coefficient 1/((sqrt3-1) G a)', 0.19, 1 / ((r3 - 1) * 4 * math.pi / r3), 5e-3)
+chk('(6/pi) sin 40 deg', 1.23, 6 / math.pi * math.sin(math.radians(40)), 5e-3)
+chk('(6/pi) sin 60 deg', 1.65, 6 / math.pi * math.sin(math.radians(60)), 5e-3)
+chk('(1+kappa) rho bound sqrt(7/3)', 1.5275, math.sqrt(7 / 3), 1e-3)
+for m, tilt in ((3, 27.8), (16, 6.0)):
+    chk(f'tilt angle for m = {m} (deg)', tilt, 2 * math.degrees(math.atan(r3 / (2 * m + 1))), 0.05)
+# Sec. VIII A-C
+R = rows('grain_boundary_line_sink.csv'); c = [int(r['D=a2']) for r in R]; p = [int(r['D=a1 (parallel to b)']) for r in R]
+chk('line sink: start', 15, c[0], 0); chk('line sink: after 12 loops', 63, c[12], 0); chk('line sink: all increments 4', 4, max(np.diff(c[:13])), 0); chk('line sink: min increment', 4, min(np.diff(c[:13])), 0)
+chk('D parallel b: min', 12, min(p), 0); chk('D parallel b: max', 20, max(p), 0)
+R = rows('grain_boundary_transmission.csv'); T = {float(r['misorientation_deg']): float(r['relative_to_theta0']) for r in R}
+for th, q in ((2, 0.93), (3, 0.73), (4, 0.55), (5, 0.43)):
+    chk(f'transmission at {th} deg', q, T[th], 6e-3)
+chk('transmission: max for theta >= 6', 0, max(v for k, v in T.items() if k >= 6), 0)
+R = rows('boundary_structures.csv'); al = [float(r['largest_radius_with_sink_along']) for r in R]; ac = [float(r['largest_radius_with_sink_across']) for r in R]
+chk('tilt boundaries', 28, len(R), 0); chk('along: largest radius with a sink, max', 30, max(al), 0); chk('along: min', 15, min(al), 0)
+chk('across: open from 30 deg', 23, sum(v <= 25 for v in ac), 0); chk('across: closed up to 45 deg', 5, sum(v >= 45 for v in ac), 0)
+# Sec. VIII D
+P = rows('kz_scan_seeds_patterns.csv'); df = [float(r['defect_fraction']) for r in P]; xi = [float(r['xi6']) / (4 * math.pi / r3) for r in P]
+chk('defect fraction min (%)', 17, 100 * min(df), 0.6); chk('defect fraction max (%)', 18, 100 * max(df), 0.6); chk('xi6 / a min', 3.0, min(xi), 0.05); chk('xi6 / a max', 3.6, max(xi), 0.05)
+G = np.array([[float(v) for v in r.values()] for r in rows('kz_lens_rule_per_grain.csv')])
+chk('share following the rule (%)', 94, 100 * np.sum(G[:, 3] * G[:, 5]) / G[:, 3].sum(), 0.5)
+for k, lo, hi in ((1, 1.00, 1.01), (2, 1.66, 1.74), (3, 1.95, 2.00)):
+    m = G[:, 2] == k; chk(f'median step, {k} lens(es), min', lo, G[m, 6].min(), 6e-3); chk(f'median step, {k} lens(es), max', hi, G[m, 6].max(), 6e-3)
+m = (G[:, 0] == 28) & (G[:, 2] == 0); chk('no-lens share at 28 deg, min (%)', 5, 100 * G[m, 4].min(), 0.5); chk('no-lens share at 28 deg, max (%)', 7, 100 * G[m, 4].max(), 0.5)
+D = rows('kz_lens_rule_drift.csv')
+
+
+def ratio(lam, sel, den):
+    q = [float(r['late_drift_over_a']) / float(r[den]) for r in D if r['interactions'] == lam and sel(float(r['loop_radius_deg']))]
+    return min(q), max(q)
+
+
+for lam, sel, lo, hi, name in (('none', lambda x: x >= 32, 0.90, 1.02, 'none, >= 32'), ('0.1', lambda x: x >= 32, 0.96, 1.01, 'Lambda 0.1, >= 32'),
+                               ('none', lambda x: x == 28, 0.31, 0.49, 'none, 28'), ('0.1', lambda x: x == 28, 0.84, 0.86, 'Lambda 0.1, 28')):
+    a, b = ratio(lam, sel, 'rule_with_measured_grain_angles'); chk(f'drift / rule ({name}) min', lo, a, 6e-3); chk(f'drift / rule ({name}) max', hi, b, 6e-3)
+q = [float(r['rule_with_measured_grain_angles']) / float(r['rule_with_uniform_angles']) for r in D]
+chk('rule measured / uniform min', 0.96, min(q), 6e-3); chk('rule measured / uniform max', 1.05, max(q), 6e-3)
+for rho, v in ((40, 0.70), (60, 0.80)):
+    q = [float(r['late_drift_over_a']) / float(r['rule_with_uniform_angles']) for r in D if r['interactions'] == '0.3' and float(r['loop_radius_deg']) == rho]
+    chk(f'Lambda 0.3: mean drift / (6/pi) sin rho at {rho}', v, float(np.mean(q)), 6e-3)
+S = rows('kz_scan_seeds.csv')
+
+
+def rng(lam, rho, key):
+    v = [float(r[key]) for r in S if r['interactions'] == lam and float(r['loop_radius_deg']) == rho]
+    return min(v), max(v)
+
+
+for lam, rho, key, lo, hi in (('none', 28, 'permanently_stalled', 0.45, 0.57), ('none', 32, 'stalled_per_loop_last5', 0.07, 0.14), ('none', 40, 'stalled_per_loop_last5', 0.015, 0.027),
+                              ('0.1', 32, 'stalled_per_loop_last5', 0.05, 0.08)):
+    a, b = rng(lam, rho, key); chk(f'{key} ({lam}, {rho}) min', lo, a, 6e-3 if lo > 0.03 else 6e-4); chk(f'{key} ({lam}, {rho}) max', hi, b, 6e-3 if hi > 0.03 else 6e-4)
+chk('none: stalled per loop from 48 deg, max (< 0.005)', 0.0043, max(float(r['stalled_per_loop_last5']) for r in S if r['interactions'] == 'none' and float(r['loop_radius_deg']) >= 48), 1e-4)
+chk('Lambda 0.1: permanently stalled from 32 deg, max', 0, max(float(r['permanently_stalled']) for r in S if r['interactions'] == '0.1' and float(r['loop_radius_deg']) >= 32), 0)
+chk('Lambda 0.1: stalled per loop at 40 deg, mean (about 0.009)', 0.009, float(np.mean(rng('0.1', 40, 'stalled_per_loop_last5'))), 6e-4)
+chk('Lambda 0.1: stalled per loop at 64 deg, max (< 0.001)', 0.0007, rng('0.1', 64, 'stalled_per_loop_last5')[1], 1e-4)
+v = [float(r['stalled_per_loop_last5']) for r in S if r['interactions'] == '0.3']
+chk('Lambda 0.3: stalled per loop min (%)', 4, 100 * min(v), 0.5); chk('Lambda 0.3: stalled per loop max (%)', 15, 100 * max(v), 0.5)
+chk('Lambda 0.3: permanently stalled, max', 0, max(float(r['permanently_stalled']) for r in S if r['interactions'] == '0.3'), 0)
+print('\n' + ('all checks passed' if not bad else f'{bad} differences'))

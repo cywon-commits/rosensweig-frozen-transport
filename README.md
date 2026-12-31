@@ -218,6 +218,7 @@ scripts/40_paper_fig12_data.py     data/paper_borders.csv, paper_minima_count.cs
 scripts/41_paper_trajectories.py   data/paper_trajectories.csv: lens loops and vertical-plane rotations (~15 s)
 scripts/42_kz_scan_seeds.py        data/kz_scan_seeds.csv: loop radius 28-68 deg on three KZ patterns, none / Lambda 0.1 / 0.3 (fields | run | table; ~1 h 50 min on two cores)
 scripts/43_kz_scan_per_grain.py    data/kz_lens_rule_*.csv: lens-counting rule per grain and mean drift (~15 s)
+paper/check_numbers.py             numbers quoted in the manuscript against closed forms and data (~1 s)
 paper/figures/make_figures.py      figures of the paper from data/
 scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)
 scripts/05_robustness.py           data/robustness.csv (~3 min)

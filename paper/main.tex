@@ -8,7 +8,7 @@
 \newcommand{\Gh}{\hat{\bm G}}
 \newcommand{\RP}{\mathbb{RP}^2}
 
-% DRAFT v5 (2026-12-31): title, abstract, Secs. I-VIII written; Secs. IX-X and the appendix are outlines (see plan.md).
+% v6 (2026-12-31): complete draft. Open points for the author are marked TODO(author); history in CHANGES.md.
 
 \begin{document}
 
@@ -30,7 +30,9 @@ For a pattern that is partly remanent, the transport per rotation of the field i
 The frozen lattice also keeps the defects of the liquid pattern.
 A dislocation with Burgers vector $\bm b$ collects $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ colloids per loop of transport vector $\bm D$, with $A_c$ the area of the unit cell, and is transparent when $\bm D$ is parallel to $\bm b$.
 Whether the collected colloids stay at the core or merge into a neighboring row is decided by a singular point or line that the core adds to the control space.
-We describe how excluded volume, induced dipoles, and grain boundaries change these rules, and we propose measurements.
+With excluded volume a sink that keeps its colloids jams the row that ends at it, and induced dipoles are tolerated best by loops that stay far from all lenses.
+On a polycrystal a loop of angular radius $\varrho$ moves each grain by the sum of the lattice vectors of the lenses that it encloses, and the mean displacement per loop is $(6a/\pi)\sin\varrho$.
+We propose measurements that test these statements.
 \end{abstract}
 
 \maketitle
@@ -272,10 +274,6 @@ At this value all $c_i$ vanish at the pole and the landscape is flat there.
 A loop through the pole changes its class when $\rho\kappa$ passes through one, and since $\rho$ is proportional to $H_0$, the strength of the driving field alone selects the class.
 Section~\ref{sec:perfect} shows that the transport per rotation changes from one lattice vector to two at this point.
 
-% ---------------------------------------------------------------------------------------------
-% OUTLINE of the remaining sections (plan.md; R numbers refer to README.md, 5.x to notes/).
-% ---------------------------------------------------------------------------------------------
-
 \section{Perfect lattice: lenses, the smooth pump, and the integer step}\label{sec:perfect}
 
 \subsection{Lenses on the symmetric latitude}\label{sec:lens}
@@ -449,8 +447,7 @@ We describe a dislocation with Burgers vector $\bm b$ and core position $\bm r_c
 \end{equation}
 where $\varphi$ is the polar angle around the core.
 The $n_i$ are integers and sum to zero.
-For a primitive Burgers vector two of them are $+1$ and $-1$ and the third vanishes: two waves have a dislocation each and the third has none, which is the penta-hepta defect of a hexagonal pattern.
-% TODO(author): reference for penta-hepta defects of hexagonal patterns.
+For a primitive Burgers vector two of them are $+1$ and $-1$ and the third vanishes: two waves have a dislocation each and the third has none, which is the penta-hepta defect of a hexagonal pattern~\cite{ciliberto1990,pismen1993}.
 The amplitudes of the two wound waves vanish at the core over a length $\xi$, and the colloid energy is
 \begin{equation}
 U(\bm r)=-U_0\sum_iA_i(\bm r)\,\mathrm{Re}\!\left[c_i\,e^{-i\theta_i(\bm r)}\right],
@@ -874,15 +871,104 @@ In (b)--(d) the symbols are means over three patterns and the bars their full ra
 \end{figure*}
 
 \section{Discussion}\label{sec:discussion}
-% Materials (blocked versus superparamagnetic particles; coercivity; kappa), length scales, proposed measurements (1-3 of notes Sec. 4),
-% comparison with designed inhomogeneous patterns [stuhlmuller2023], limits of the model.
-[To be written.]
+
+\subsection{What rests on symmetry and what on the model}
+
+The results are of three kinds, and they should be trusted to different degrees.
+
+The first kind follows from symmetry or from counting and does not depend on the first-harmonic model.
+The energy above an induced pattern is even in the field for any shape of the layer and any odd magnetization curve [Eq.~\eqref{eq:even}], so that the control space is the projective plane and a full rotation transports by twice a lattice vector.
+The transport vector of a lens loop is perpendicular to the lens azimuth because of a mirror.
+The step in the transport per rotation lies where the normal magnetization of the layer vanishes at the pole, $H_0=M_r/\chi_\perp$, whatever the shape of the peaks.
+A dislocation takes the colloids of $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ rows because that many rows end at it [Eq.~\eqref{eq:sink}], and a low-angle boundary takes the difference of the rows of its two grains [Eq.~\eqref{eq:linesink}].
+On a polycrystal, the sum over enclosed lenses [Eq.~\eqref{eq:count}] and the mean displacement $(6a/\pi)\sin\varrho$ [Eq.~\eqref{eq:meandrift}] need only the positions of the lenses, which are fixed by the mirrors, and the commutativity of translations.
+
+The second kind depends on the model in its numbers and not in its form.
+The lenses exist on the symmetric latitude for any pattern with the symmetry of the lattice, but their half-width, $2.05^\circ$ for three waves, changes with the harmonics of the height as in Eq.~\eqref{eq:weta}.
+The tolerance against dipoles is set by the distance of the loop from the nearest lens [Eq.~\eqref{eq:kmin}], because the softest curvature of a trap vanishes at a bifurcation and grows linearly away from it; the coefficient is that of the three-wave energy.
+The growth of a queue follows from the conservation of colloids [Eq.~\eqref{eq:RH}] with the spacing in the queue as its only parameter.
+
+The third kind is specific to the structure of the defects: the position of the point $H^*$ of a core, the radius at which a sink opens, and the boundaries that stay closed.
+For these we used cores and boundaries relaxed in a Swift--Hohenberg model, which shares the symmetry and the resonance of three waves with the Rosensweig pattern but not its nonlocal energy.
+What the model fixes by symmetry, the glide coordinate $x=\tfrac16$, will hold for the real pattern; the climb phase, and with it the opening radius within its range from $6^\circ$ to $36^\circ$, may differ.
+The conclusion drawn from them is the one that does not depend on this value: every isolated dislocation is open for loops beyond about $36^\circ$.
+
+\subsection{Materials and scales}
+
+Whether a frozen layer is induced or remanent is a property of its particles.
+In a solid matrix the particles cannot rotate, and their moments follow the field only by relaxation within the particle.
+If this relaxation is fast compared with the period of the loop, the layer has no memory of the field in which it was solidified, and the pattern is induced.
+If the moments are blocked, the layer keeps a remanent magnetization along the normal, and the pattern is partly remanent, with $\rho=\chi_\parallel H_0/M_r$ tuned by the driving field.
+The thermoreversible ferrogels of Ref.~\cite{gollwitzer2009} are a candidate for the matrix; we do not know of a measurement of the remanence of such a layer after cooling in the field.
+The demagnetizing field enters through $\kappa=1/(1+\chi)$ for a thin layer.
+It does not move the lenses of the induced pattern, which lie on the equator with the half-width of Eq.~\eqref{eq:gammac} for every $\kappa$, because on the equator the coefficients $c_i=-a_i^2$ do not contain $\kappa$.
+It does set the field of the step, $M_r/\chi_\perp=(1+\chi)M_r/\chi$, and counting the lattice vectors per rotation as the field is raised measures this ratio.
+A real layer has hysteresis, and the linear and reversible response of Eq.~\eqref{eq:M} is the idealization of a small coercive field; the step should then be rounded over the range of fields in which the remanent moment begins to switch.
+
+The model has no length other than the lattice constant.
+All positions scale with $a$, the elevation enters as $Gz$, and the energy scale $U_0$ only sets the time of relaxation.
+The lattice constant of a Rosensweig pattern is of the order of a centimeter, nearly three orders of magnitude above that of the lithographic patterns, $14~\mu$m in Ref.~\cite{stuhlmuller2023}.
+The objects to be transported are correspondingly of millimeter size, and thermal motion plays no role; macroscopic spheres and droplets have been transported above a magnetic pattern by the same kind of loop in Ref.~\cite{rossi2019}.
+The elevation is the one free parameter of the geometry.
+The second shell of reciprocal vectors is weaker than the first by the factor $e^{-(\sqrt3-1)Gz}$, and the condition $\eta\lesssim0.15$ for the smooth pump (Sec.~\ref{sec:robust}) is met at
+\begin{equation}
+z\gtrsim\frac{\ln(\eta_0/0.15)}{(\sqrt3-1)\,G}\simeq0.19\,a\,\ln\frac{\eta_0}{0.15},
+\end{equation}
+where $\eta_0$ is the weight of the second shell at the surface.
+The price of elevation is the energy scale, which falls as $e^{-Gz}$, and the dipolar strength $\Lambda$, which grows as $e^{Gz}$ for the induced pattern (Sec.~\ref{sec:int}).
+A higher plane makes the pump smoother and the colloids less tolerant of one another, and the two requirements fix a window of elevation for a given object.
+
+\subsection{Proposed measurements}
+
+The predictions can be tested in the order of increasing demand on the sample.
+
+(1) Rotate the field in a vertical plane and count the lattice vectors per rotation: one for a remanent layer and two for an induced one.
+This needs no control of the shape of the peaks and no perfect lattice.
+
+(2) For a layer with some remanence, raise the driving field.
+The count changes from one to two at $H_0=M_r/\chi_\perp$.
+
+(3) For an induced layer, move the field on a small cone around an in-plane direction along one of the $\pm\bm G_i$.
+The objects move by one nearest-neighbor distance per loop, perpendicular to the axis of the cone, without jumps and along the same path in both senses.
+A cone of the same size around a direction midway between two such axes transports nothing.
+
+(4) At a dislocation, apply the three lens loops in turn.
+Under one of them nothing happens, under the other two the objects accumulate at the core or a row is emptied, and the triple identifies the Burgers vector.
+With a cone of more than about $36^\circ$ the accumulation stops.
+
+(5) On a pattern of many grains, a cone of half-angle below $30^\circ$ moves only the grains within that angle of the chosen axis, which maps their orientations.
+Beyond $30^\circ$ all grains move, and the mean displacement per loop is $(6a/\pi)\sin\varrho$, that is, $1.23a$ at $40^\circ$ and $1.65a$ at $60^\circ$, with individual grains stepping by $a$, $\sqrt3a$, or $2a$.
+
+\subsection{Frozen and designed patterns}
+
+A lithographic pattern is perfect where it is meant to be and defective where it is designed to be~\cite{stuhlmuller2023}.
+A frozen instability offers the opposite bargain: a pattern of large area without fabrication, with defects that were not chosen.
+The results above say what these defects cost and how the cost is avoided.
+Dislocations are harmless for large loops.
+Grain boundaries are not all harmless, and they are the reason for the loss that remains on a polycrystal at any radius.
+The remedy on the side of the drive is a large loop with a moderate dipolar repulsion and an occupancy below one (Sec.~\ref{sec:count}); the remedy on the side of the pattern is to grow it as a single crystal~\cite{won_threshold}.
+
+Three questions are left open.
+We have not found what distinguishes the tilt boundaries that keep a sink at every radius from those that open (Sec.~\ref{sec:poly}).
+We have not explained why the grains of a polycrystal whose lens lies close to the loop do not fail under dipoles in the way that Eq.~\eqref{eq:kmin} suggests.
+And the hydrodynamic interaction between the transported objects, which we have neglected throughout, may matter in a queue, where they are in contact.
 
 \section{Conclusion}\label{sec:conclusion}
-[To be written.]
+
+A frozen Rosensweig lattice differs from the magnetic patterns on which topological transport has been studied in that its magnetization can be induced by the drive and in that it carries the defects of an instability.
+The first difference replaces the sphere of field directions by the projective plane.
+The singular set shrinks to three lenses, a small loop around one of them pumps the colloids by a nearest-neighbor vector without a jump, and for a partly remanent layer the strength of the field selects between one and two lattice vectors per rotation.
+The second difference turns out to be governed by integers as well.
+A dislocation takes the colloids of a number of rows fixed by its Burgers vector and the transport vector, a core adds its own singular point to the control space, which decides whether these colloids are kept or passed on, and on a polycrystal each grain is moved by the sum of the lattice vectors of the lenses inside the loop, with the mean $(6a/\pi)\sin\varrho$.
+Excluded volume and induced dipoles change what the integers count, from colloids to jammed rows, and they single out large loops, far from all lenses, as the ones that work on an imperfect pattern.
+All of this is prediction.
+The simplest test, counting one or two lattice vectors per rotation of the field, needs neither a perfect lattice nor a knowledge of the shape of the peaks.
 
 \begin{acknowledgments}
-% TODO(author): funding and AI-use statement, as in the companion papers.
+% TODO(author): confirm the funding line (copied from the companion paper) and the name of the AI system.
+This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government (NRF-2023R1A2C1006050).
+An AI system (Claude, Anthropic) assisted in writing the codes and in drafting the manuscript.
+The author takes full responsibility for the content.
 \end{acknowledgments}
 
 \section*{Data availability}
@@ -891,7 +977,43 @@ The codes and data that support the findings of this article are openly availabl
 \appendix
 
 \section{Numerical details}\label{app:numerics}
-[To be written.]
+
+Lengths are in units of $1/G$, so that $a=4\pi/\sqrt3$, and energies in units of $U_0$.
+
+\emph{Transport of a single colloid.}
+A loop is discretized into 1500 field directions.
+At each direction the colloid is relaxed by 60 steps of gradient descent, $\bm r\to\bm r-0.3\,\nabla U/\max_i|c_i|$, and the transport vector is the displacement after the loop.
+Circular loops of angular radius $\varrho$ are circles on the unit sphere around the stated direction.
+
+\emph{Borders in control space.}
+Fold lines are solutions of $\nabla U=0$ and $\det\nabla\nabla U=0$, found by Newton iteration from random starting points at fixed azimuth or elevation, and cusps are solutions of Eq.~\eqref{eq:cuspeq}.
+The number of minima at a given field direction is counted by gradient descent from a grid of starting points in the unit cell.
+The opening radius of a sink is found by bisection in the loop radius, with the fate of a colloid placed at the end of the terminating row as the criterion.
+
+\emph{Patterns with defects.}
+Relaxed cores, bicrystals, and polycrystals are solutions of the Swift--Hohenberg equation~\cite{swift1977} with a quadratic term,
+\begin{equation}
+\partial_tu=\varepsilon u-(1+\nabla^2)^2u+g_2u^2-u^3 ,
+\label{eq:sh}
+\end{equation}
+with $g_2=1$, integrated in a periodic box by a pseudospectral method with exponential time differencing of first order and a time step of $0.5$.
+Its critical wave number is one, which matches $G$.
+Dislocation cores were relaxed from quadrupoles of dislocations placed at many positions in the unit cell, in a nearly square periodic box of side $26a$, and the phases $(x,\psi)$ of a relaxed core were read from the three complex amplitudes around it; the reading was checked on synthetic cores.
+Symmetric tilt bicrystals were set up at the angles at which both grains are periodic along the boundary, $\cot\phi=(2m+1)/\sqrt3$ with tilt $2\phi$ and $m=3$, 4, 5, 6, 8, 11, and 16, and relaxed at $\varepsilon=0.3$ from two initial conditions each.
+Polycrystals were produced by a ramp $\varepsilon=-0.2+\mu t$ with $\mu=10^{-3}$ on a grid of $512^2$ points with the spacing $\pi/4$, with additive noise of strength $10^{-10}$, stopped at twice the value of $\varepsilon$ at which the pattern appears.
+
+\emph{Colloid energy on a general pattern.}
+For a height $u(\bm r)$ that is not a sum of three waves, the stray field of the induced pattern is computed from all Fourier components of $u$ with Eq.~\eqref{eq:psi} applied to each wave vector, at the elevation $z=2/G$.
+The energy is quadratic in the components of $\Hh$, so that six gradient fields on the grid suffice for all field directions; they are interpolated bilinearly.
+The orientation of a grain at the position of a colloid is the phase of the sixfold bond order of the peaks within $1.5a$, and a colloid is assigned to the interior of a grain when the modulus of this order exceeds $0.8$.
+
+\emph{Interacting colloids.}
+Excluded volume is a soft repulsion $\tfrac12k(\sigma-r)^2$ for $r<\sigma$, with $\sigma=0.6a$ unless stated otherwise and $k=4$ in the runs with dipoles.
+The dipolar energy of Eq.~\eqref{eq:dd} is summed over pairs within $3a$ and evaluated at $\max(r,\sigma)$, which keeps pairs in contact from collapsing.
+In these runs the colloids are relaxed by 35 steps of size $0.2$ per field direction, with the displacement in one step limited to $0.05a$.
+The runs with excluded volume alone use $k=2$ and 25 steps of size $0.3$.
+The runs on polycrystals use 300 field directions per loop, a periodic box, and colloids placed at the start in a random selection of $75\%$ of the minima.
+The linear threshold of a full lattice is the smallest $\Lambda$ at which an eigenvalue of the sum of the pinning Hessian and the dipolar dynamical matrix vanishes for some wave vector of the Brillouin zone.
 
 \bibliography{refs}
 

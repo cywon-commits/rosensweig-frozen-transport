@@ -854,7 +854,14 @@ In a polycrystal some grain always has a lens close to the loop, where its traps
 We see the order that it predicts and not the failure.
 With $\delta$ the angular distance between the loop and the nearest lens of the grain in which a colloid sits, the fraction of colloids in the interior of grains that miss a step falls from $1.6\times10^{-3}$ per loop for $\delta<10^\circ$ to $6\times10^{-5}$ for $\delta>20^\circ$ at $\Lambda=0.1$, and from $0.09$ to $0.04$ at $\Lambda=0.3$ (radii $40^\circ$ to $60^\circ$).
 The grains with a close lens are thus the weaker ones, but they lose a colloid now and then and do not collapse.
-The thresholds of Sec.~\ref{sec:int} are those of a full lattice, and here a quarter of the minima are empty; whether the vacancies are what prevents the collapse we have not tested.
+Two tests on a single perfect grain show why.
+The vacancies are not the reason: with a quarter of the colloids removed, a lattice under a lens loop of $6^\circ$ is stalled completely at $\Lambda=0.125$, $0.2$, and $0.3$, as the full lattice is, and so it is at $\Lambda=0.2$ with a tenth or a half removed.
+The reason is the length of the soft part of the loop.
+A lens loop of $6^\circ$ stays at $\delta=6^\circ$ from its lens all the way around, whereas a large loop comes close to a lens of a given grain only on a short arc.
+A grain under a loop of $44^\circ$ that passes $3^\circ$ from one of its lenses, where the linear threshold is about $0.03$, moves every colloid by the step $\sqrt3\,a$ of Eq.~\eqref{eq:count} at $\Lambda=0.1$, at full occupancy and at $f=0.75$, and also when the loop is four times slower.
+At $\Lambda=0.3$ the same grain loses the exact step without stalling and moves by $0.66$ to $0.77$ of the rule, which is what the polycrystals do.
+The lattice that is unstable on the soft arc re-forms on the stiff part of the loop.
+The smallest threshold along the loop, used in Sec.~\ref{sec:int}, is therefore the right measure for a loop centered on a lens, on which $\delta$ hardly varies, and too strict for a loop that only passes one; these two tests are for one patch of $10a\times10a$ each.
 
 The loop that we recommend for a quenched pattern is therefore a large one, $\varrho\approx40^\circ$ to $60^\circ$, together with a moderate dipolar repulsion and an occupancy below one.
 Its advantage lies in the reliability and not in the speed, by Eq.~\eqref{eq:meandrift}.
@@ -894,6 +901,15 @@ The third kind is specific to the structure of the defects: the position of the 
 For these we used cores and boundaries relaxed in a Swift--Hohenberg model, which shares the symmetry and the resonance of three waves with the Rosensweig pattern but not its nonlocal energy.
 What the model fixes by symmetry, the glide coordinate $x=\tfrac16$, will hold for the real pattern; the climb phase, and with it the opening radius within its range from $6^\circ$ to $36^\circ$, may differ.
 The conclusion drawn from them is the one that does not depend on this value: every isolated dislocation is open for loops beyond about $36^\circ$.
+
+The neglect of hydrodynamic interactions belongs to the first kind in most of its consequences.
+With them the motion of all colloids is $\dot{\bm R}=-\mathsf M(\bm R)\,\nabla U$, where $\bm R$ collects the positions and the mobility matrix $\mathsf M$ is symmetric and positive definite.
+The stationary configurations are those of $U$ and do not contain $\mathsf M$.
+Their stability does not contain it either: with $\mathsf K$ the Hessian of $U$, the matrix $\mathsf M\mathsf K$ has the eigenvalues of $\mathsf M^{1/2}\mathsf K\mathsf M^{1/2}$, which is congruent to $\mathsf K$ and has, by Sylvester's law of inertia, the same number of negative eigenvalues.
+Whatever follows from the minima and from the field directions at which a minimum is lost is therefore the same for any mobility: the transport vectors, the lenses and fold lines, the counts of Eqs.~\eqref{eq:sink} and~\eqref{eq:count}, the linear thresholds against dipoles, and, by conservation, the growth of a queue.
+The mobility can change which of several minima is reached after a minimum has been lost, and anything that depends on a rate.
+For a single colloid above a plane the in-plane mobility is a scalar, so that the fate of a colloid at a core is not affected.
+The collective cases are: the windows in $\Lambda$ and in the occupancy in which a sink leaks or captures its neighbors (Sec.~\ref{sec:int}) are those of a scalar mobility and may shift.
 
 \subsection{Materials and scales}
 
@@ -950,10 +966,9 @@ Dislocations are harmless for large loops.
 Grain boundaries are not all harmless, and they are the reason for the loss that remains on a polycrystal at any radius.
 The remedy on the side of the drive is a large loop with a moderate dipolar repulsion and an occupancy below one (Sec.~\ref{sec:count}); the remedy on the side of the pattern is to grow it as a single crystal~\cite{won_threshold}.
 
-Three questions are left open.
+Two questions are left open.
 We have not found what distinguishes the tilt boundaries that keep a sink at every radius from those that open (Sec.~\ref{sec:poly}).
-We have not explained why the grains of a polycrystal whose lens lies close to the loop are weaker, as Eq.~\eqref{eq:kmin} says, but do not collapse (Sec.~\ref{sec:count}).
-And the hydrodynamic interaction between the transported objects, which we have neglected throughout, may matter in a queue, where they are in contact.
+We have no criterion for how long a soft arc a lattice survives under dipoles: a grain that passes close to a lens is weakened and recovers (Sec.~\ref{sec:count}), a lattice that stays close to one collapses (Sec.~\ref{sec:int}), and the boundary between the two has not been determined.
 
 \section{Conclusion}\label{sec:conclusion}
 

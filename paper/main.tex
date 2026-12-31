@@ -800,7 +800,13 @@ Nor is it a single threshold: under the loop at $120^\circ$ two boundaries hold 
 A model wall, two arrays of dislocations in the energy of Eq.~\eqref{eq:Udisl} with phases that become those of the rotated lattices away from the wall (Appendix~\ref{app:numerics}), shows the same variety.
 Of 160 arrangements of the two arrays and of the lattice at the tilt $21.8^\circ$, 75 hold no sink from $20^\circ$, 66 open between $20^\circ$ and $35^\circ$, and 19 hold a sink up to $40^\circ$ or $45^\circ$; in four the sinks disappear and return as the radius grows.
 For 11 of 16 positions of the lattice relative to the core that takes the row, the largest radius with a sink changes by at most $5^\circ$ when the other array is moved along the wall, and it depends on both the glide and the climb coordinate of that core.
-Fitted to the four relaxed boundaries of this tilt, the model gives the sinks of the two early ones at 22 of 24 radii; for the two late ones the fit does not fix the coordinates of the cores, and the comparison is inconclusive.
+The model wall can be read off a relaxed boundary: the phases of the two grains fix the translation of the lattice and the positions of the two arrays along the wall, and a fit within $3a$ of the wall their distances from it (Appendix~\ref{app:numerics}).
+Run at the parameters read from the 28 relaxed boundaries, the model does not reproduce the late ones.
+In the 12 cases, counting a boundary under each of the two loops, in which the relaxed boundary still holds a sink at $40^\circ$ or $45^\circ$, the model holds none beyond $25^\circ$, and it agrees with the relaxed boundaries at 226 of 336 radii, fewer than the 267 of the statement that every boundary opens at $25^\circ$.
+The coordinates that are read nevertheless separate the late cases.
+In 8 of the 12 the core that takes the row has a glide coordinate within $0.09$ of zero (in a wall it is defined modulo $1/2$) and a climb coordinate between $0.08$ and $0.27$, in units of $2\pi$; none of the 44 other cases lies in this region, which was drawn after the fact.
+Without a choice of region, giving each case the outcome of its nearest neighbour in these two coordinates among the other bicrystals recovers 9 of the 12 late and 39 of the 44 early cases, which none of 5000 permutations of the outcomes among the 14 bicrystals reaches.
+Late opening is thus tied to the position of the lattice relative to one core, as for the isolated dislocation, but the model wall does not give the position: its cores keep their row longest at the glide coordinate $-0.03$ and the climb coordinate $0.44$ (7 of 10 arrangements).
 A boundary has several sites per period, each of which is a sink over its own range of radii, and in the late boundaries these ranges overlap.
 We have not found what separates the two kinds: neither the symmetry of the boundary (mirror or glide) nor its energy does, and a drive that is sixteen times slower changes nothing.
 The loop is centered on the lens of the mean lattice and is off the lens of either grain by half the tilt, $\phi\le13.9^\circ$, but this offset is too small to carry the $36^\circ$ of an isolated core to the radii found here, and the dislocations of these boundaries, $2a$ to $4a$ apart, are not isolated cores.
@@ -1018,7 +1024,7 @@ Most grain boundaries open as well, some of those that we relaxed only for loops
 The remedy on the side of the drive is a large loop with a moderate dipolar repulsion and an occupancy below one (Sec.~\ref{sec:count}); the remedy on the side of the pattern is to grow it as a single crystal~\cite{won_threshold}.
 
 Two questions are left open.
-We have not found what distinguishes the dislocations of a tilt boundary that keep their row for every loop around a single lens from those that pass it on from $30^\circ$; the property belongs to the dislocation and not to the boundary, and it is not a single threshold in the radius (Sec.~\ref{sec:poly}).
+The dislocations of a tilt boundary that keep their row for every loop around a single lens are, in two cases out of three, those with the lattice at one position relative to the core (Sec.~\ref{sec:poly}), but we cannot derive this position: the wall of two arrays with a $\tanh$ core, run at the parameters read from the relaxed boundaries, opens early in every case. The zeros of the wave amplitudes of the relaxed boundaries lie between $0.1a$ and $1.1a$ (median $0.3a$) from the cores of the fitted wall, and the structure of the core, which the model wall lacks, is the likely missing piece; the property belongs to the dislocation and not to the boundary, and it is not a single threshold in the radius.
 We have no criterion for how long a soft arc a lattice survives under dipoles: a grain that passes close to a lens is weakened and recovers (Sec.~\ref{sec:count}), a lattice that stays close to one collapses (Sec.~\ref{sec:int}), and the boundary between the two has not been determined.
 
 \section{Conclusion}\label{sec:conclusion}
@@ -1079,6 +1085,10 @@ A symmetric tilt boundary at $x=0$ with the period $L_y=2\pi/(G\sin\phi)$ is mod
 with $z=x+iy$, the windings $n^{(1)}=(1,0,-1)$ of $\bm b=\bm a_1$ and $n^{(2)}=(1,-1,0)$ of $\bm b=\bm a_1-\bm a_2$, and the amplitude $\tanh(\varrho_k/\xi)$, $\varrho_k=(L_y/\pi)|\sinh[\pi(z-z_k)/L_y]|$, for the waves that wind at array $k$; $\xi G=2.5$.
 Far from the wall these are the phases of the lattices rotated by $\pm\phi$, the sum of the three phases vanishes everywhere, and the wall gains one colloid per period and loop across it, as Eq.~\eqref{eq:jump} requires.
 The parameters are the translation $\bm t$ of the lattice and the positions $z_k$ of the two arrays.
+To read these parameters from a relaxed boundary, the pattern is projected on the three waves of each grain more than $3a$ from the walls; with $S_i=\sum_k n_i^{(k)}(\pi y_k/L_y+\pi/2)$ the phases found are $\bm G_i\cdot\bm t\mp S_i$ in the two grains, which gives $\bm t$ and the positions $y_k$ for a given position of the wall plane.
+The plane, the distances $x_k$ of the arrays from it and $\xi$ follow from a least-squares fit of the model pattern to the relaxed one within $3a$ of the wall (correlation $0.955$--$0.982$); on model patterns with noise the reading returns the glide and climb coordinates within $0.03$, and on the relaxed boundaries they change by $0.03$ (median; at most $0.17$) when the fit is extended to $4.5a$.
+The glide coordinate of a core in a wall is defined modulo $1/2$, because moving an array by one period gives the same pattern and changes the smooth phase of the first wave at its cores by $\pi$.
+The transport runs use the fitted $\xi$, not below $\xi G=1$.
 
 \emph{Colloid energy on a general pattern.}
 For a height $u(\bm r)$ that is not a sum of three waves, the stray field of the induced pattern is computed from all Fourier components of $u$ with Eq.~\eqref{eq:psi} applied to each wave vector, at the elevation $z=2/G$.

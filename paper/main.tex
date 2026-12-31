@@ -780,15 +780,18 @@ This can be used to read the orientations of the grains of a frozen pattern from
 \subsection{Relaxed tilt boundaries}
 
 A boundary of large angle is not a row of separate cores, and Sec.~\ref{sec:core} does not apply to it as it stands.
-We relaxed symmetric tilt bicrystals of seven tilt angles between $6.0^\circ$ and $27.8^\circ$ with the Swift--Hohenberg equation of Appendix~\ref{app:numerics}, 28 boundaries in all, and drove non-interacting colloids with loops of $15^\circ$ to $45^\circ$ in steps of $5^\circ$.
+We relaxed symmetric tilt bicrystals of seven tilt angles between $6.0^\circ$ and $27.8^\circ$ with the Swift--Hohenberg equation of Appendix~\ref{app:numerics}, 28 boundaries in all, and drove non-interacting colloids with loops of $15^\circ$ to $56^\circ$ around a lens of the mean lattice.
 If the transport runs along the boundary, the largest radius at which a boundary holds an accumulating sink is $15^\circ$ to $30^\circ$, and all 28 boundaries are free of sinks from $35^\circ$ [Fig.~\ref{fig:gb}(c)].
 If the transport crosses the boundary, 23 boundaries are free of sinks from $30^\circ$.
-The other five hold one accumulating sink per period at every radius up to $45^\circ$, the largest that we tested, which no isolated core does (Sec.~\ref{sec:core}).
-The same tilt, $21.8^\circ$, is closed in one relaxed structure and open in another.
-A boundary has several sites per period, each of which is a sink over its own range of radii, and in the closed boundaries these ranges overlap.
+The other five, at the tilts $15.2^\circ$, $21.8^\circ$, and $27.8^\circ$, hold one accumulating sink per period up to $45^\circ$, beyond the largest opening radius of an isolated core (Sec.~\ref{sec:core}).
+Loops of $46^\circ$ to $56^\circ$ show that they open as well: the two at $15.2^\circ$ between $45^\circ$ and $48^\circ$, and the three at $21.8^\circ$ and $27.8^\circ$ between $48^\circ$ and $50^\circ$.
+The same tilt, $21.8^\circ$, opens at $30^\circ$ in one relaxed structure and near $49^\circ$ in another.
+A boundary has several sites per period, each of which is a sink over its own range of radii, and in the late boundaries these ranges overlap.
 We have not found what separates the two kinds: neither the symmetry of the boundary (mirror or glide) nor its energy does, and a drive that is sixteen times slower changes nothing.
-We report this as an open question.
-Opening by the loop radius is therefore a rule for dislocations and for most boundaries, and not for all.
+A likely reason for the late opening is the position of the loop.
+It is centered on the lens of the mean lattice and is therefore off the lens of either grain by half the tilt, $\phi$, and an opening radius is the distance from the center of the loop to the singular point of the core (Sec.~\ref{sec:core}).
+The late boundaries open at radii that grow with the tilt, roughly the $36^\circ$ of an isolated core plus $\phi$; we have not tested this beyond the three tilts.
+Opening by the loop radius is thus a rule for dislocations and for all 28 boundaries, with a larger radius for some boundaries of large angle.
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figures/fig6_boundaries.pdf}
@@ -797,7 +800,7 @@ Grain boundaries.
 (a) Colloids within $a$ of the cores of a row of four dislocations, $\bm b=\bm a_1$, against the number of lens loops of $6^\circ$; the line is Eq.~\eqref{eq:linesink} at $f=1$.
 (b) Transmission of a lens loop of $6^\circ$ through a boundary of misorientation $\theta$, relative to $\theta=0$; the dashed line is $\theta=\varrho$.
 (c) Largest loop radius at which a relaxed symmetric tilt boundary holds an accumulating sink, for transport along and across the boundary; four boundaries per tilt angle, equal values stacked.
-The largest radius tested is $45^\circ$.}
+The radii tested are $15^\circ$ to $45^\circ$ in steps of $5^\circ$ and $46^\circ$, $48^\circ$, $50^\circ$, $52^\circ$, and $56^\circ$.}
 \end{figure*}
 
 \subsection{Polycrystals: counting lenses}\label{sec:count}
@@ -868,6 +871,31 @@ Its advantage lies in the reliability and not in the speed, by Eq.~\eqref{eq:mea
 The remaining loss is tied to the boundaries, and the direct remedy is a pattern without them, for which the conditions of growth are given in Ref.~\cite{won_threshold}.
 These results are for one ramp rate, one occupancy, 20 loops, and three patterns of about 3500 peaks, and the patterns are those of a model equation and not of a ferrofluid surface.
 
+\subsection{What a boundary receives}\label{sec:jump}
+
+Each grain has its transport vector, Eq.~\eqref{eq:count}, and the colloids are conserved.
+A boundary with the unit normal $\hat{\bm n}$ pointing from grain 1 to grain 2 therefore gains
+\begin{equation}
+\frac{dN}{d(\text{loop})\,d\ell}=f\,\frac{(\bm D_1-\bm D_2)\cdot\hat{\bm n}}{A_c}
+\label{eq:jump}
+\end{equation}
+colloids per loop and unit length, whatever its structure.
+Equation~\eqref{eq:linesink} is the case of a small misorientation.
+The structure decides only what becomes of the gain: an open boundary passes it on, in traps that hold more than one colloid, and a closed one keeps it.
+
+For the symmetric tilt bicrystals of Fig.~\ref{fig:gb}(c), with the grains rotated by $\pm\phi$ and $\cot\phi=(2m+1)/\sqrt3$, the period of the boundary is $2\pi/(G\sin\phi)$, and Eq.~\eqref{eq:jump} gives a whole number of colloids per period and loop.
+As long as each grain encloses one lens, $\varrho<60^\circ-\phi$, the number is 2 for a loop that transports along the boundary and 1 for a loop across it.
+Beyond $60^\circ-\phi$ each grain encloses a second lens, a different one in the two grains, and the numbers are $2(m-1)$ and $m-1$, with the opposite sign: the boundary that gains under the smaller loop loses under the larger one.
+In units of the lattice constant the larger gain is between $0.5$ and $2$ colloids per $a$ of boundary and loop.
+
+We measured the gain as the number of colloids minus the number of traps between the mid-planes of the two grains after two loops, in 392 runs: seven tilts with two relaxed structures each, both kinds of loop in both senses, and radii of $30^\circ$ and $45^\circ$ to $56^\circ$.
+In the 304 runs in which the loop passes no lens of either grain within $2^\circ$, the gain per period and loop is the integer of Eq.~\eqref{eq:jump} at one boundary in every run and at both boundaries in 285, and the steps in the interior of the grains agree with Eq.~\eqref{eq:count} to within $0.03a$.
+At $50^\circ$ and at $56^\circ$ none of the 28 boundaries holds an accumulating sink for either kind of loop; one boundary of $15.2^\circ$ has sinks again at $52^\circ$, where the loop passes $0.4^\circ$ from a lens.
+
+In a polycrystal and for $30^\circ<\varrho<60^\circ$, the grains on the two sides of a boundary often enclose different numbers of lenses.
+By Eq.~\eqref{eq:jump} such a boundary gains or loses colloids at the larger rate.
+This is consistent with the density that becomes uneven beyond $44^\circ$ in the runs without interactions [Fig.~\ref{fig:poly}(d)]; we have not resolved it boundary by boundary.
+
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figures/fig7_polycrystal.pdf}
 \caption{\label{fig:poly}
@@ -889,7 +917,7 @@ The first kind follows from symmetry or from counting and does not depend on the
 The energy above an induced pattern is even in the field for any shape of the layer and any odd magnetization curve [Eq.~\eqref{eq:even}], so that the control space is the projective plane and a full rotation transports by twice a lattice vector.
 The transport vector of a lens loop is perpendicular to the lens azimuth because of a mirror.
 The step in the transport per rotation lies where the normal magnetization of the layer vanishes at the pole, $H_0=M_r/\chi_\perp$, whatever the shape of the peaks.
-A dislocation takes the colloids of $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ rows because that many rows end at it [Eq.~\eqref{eq:sink}], and a low-angle boundary takes the difference of the rows of its two grains [Eq.~\eqref{eq:linesink}].
+A dislocation takes the colloids of $(\bm b\times\bm D)\cdot\hat{\bm z}/A_c$ rows because that many rows end at it [Eq.~\eqref{eq:sink}], and a boundary gains what the jump of the transport vector across it brings [Eq.~\eqref{eq:jump}].
 On a polycrystal, the sum over enclosed lenses [Eq.~\eqref{eq:count}] and the mean displacement $(6a/\pi)\sin\varrho$ [Eq.~\eqref{eq:meandrift}] need only the positions of the lenses, which are fixed by the mirrors, and the commutativity of translations.
 
 The second kind depends on the model in its numbers and not in its form.
@@ -897,7 +925,7 @@ The lenses exist on the symmetric latitude for any pattern with the symmetry of 
 The tolerance against dipoles is set by the distance of the loop from the nearest lens [Eq.~\eqref{eq:kmin}], because the softest curvature of a trap vanishes at a bifurcation and grows linearly away from it; the coefficient is that of the three-wave energy.
 The growth of a queue follows from the conservation of colloids [Eq.~\eqref{eq:RH}] with the spacing in the queue as its only parameter.
 
-The third kind is specific to the structure of the defects: the position of the point $H^*$ of a core, the radius at which a sink opens, and the boundaries that stay closed.
+The third kind is specific to the structure of the defects: the position of the point $H^*$ of a core and the radius at which a core or a boundary opens.
 For these we used cores and boundaries relaxed in a Swift--Hohenberg model, which shares the symmetry and the resonance of three waves with the Rosensweig pattern but not its nonlocal energy.
 What the model fixes by symmetry, the glide coordinate $x=\tfrac16$, will hold for the real pattern; the climb phase, and with it the opening radius within its range from $6^\circ$ to $36^\circ$, may differ.
 The conclusion drawn from them is the one that does not depend on this value: every isolated dislocation is open for loops beyond about $36^\circ$.
@@ -963,11 +991,11 @@ A lithographic pattern is perfect where it is meant to be and defective where it
 A frozen instability offers the opposite bargain: a pattern of large area without fabrication, with defects that were not chosen.
 The results above say what these defects cost and how the cost is avoided.
 Dislocations are harmless for large loops.
-Grain boundaries are not all harmless, and they are the reason for the loss that remains on a polycrystal at any radius.
+Grain boundaries open as well, some only near $50^\circ$, but a boundary between grains with different transport vectors gains or loses colloids whatever its structure [Eq.~\eqref{eq:jump}], and boundaries are the reason for the loss that remains on a polycrystal at any radius.
 The remedy on the side of the drive is a large loop with a moderate dipolar repulsion and an occupancy below one (Sec.~\ref{sec:count}); the remedy on the side of the pattern is to grow it as a single crystal~\cite{won_threshold}.
 
 Two questions are left open.
-We have not found what distinguishes the tilt boundaries that keep a sink at every radius from those that open (Sec.~\ref{sec:poly}).
+We have not found what distinguishes the tilt boundaries that open only near $50^\circ$ from those of the same tilt that open at $30^\circ$; the offset of the loop from the lenses of the two grains is a likely part of the answer (Sec.~\ref{sec:poly}).
 We have no criterion for how long a soft arc a lattice survives under dipoles: a grain that passes close to a lens is weakened and recovers (Sec.~\ref{sec:count}), a lattice that stays close to one collapses (Sec.~\ref{sec:int}), and the boundary between the two has not been determined.
 
 \section{Conclusion}\label{sec:conclusion}

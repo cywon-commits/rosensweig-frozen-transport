@@ -227,7 +227,15 @@ def fig6():
     a.axvline(6, color=GREY, lw=0.6, ls=(0, (4, 3))); a.plot(th, tr, 'o-', ms=3.8, color=IND, mew=0, lw=0.7); a.text(6.8, 0.93, r'$\theta=\varrho$', ha='left', va='center', fontsize=8, color=GREY)
     a.set_xlim(-1, 31); a.set_ylim(-0.05, 1.08); a.set_xticks([0, 10, 20, 30]); a.set_yticks([0, 0.5, 1]); a.set_xlabel(r'misorientation $\theta$ (deg)', labelpad=1); a.set_ylabel('relative transmission', labelpad=1); a.set_title('(b)', pad=3, loc='left')
     # (c) relaxed tilt boundaries: largest loop radius at which a boundary still holds a sink
-    a = ax[2]; Rr = rd('boundary_structures.csv')
+    a = ax[2]; Rr = rd('boundary_structures.csv'); new = {}
+    for r in rd('boundary_flux_large_loops.csv'):                      # radii 45 ... 56 deg (script 47) extend the scan of script 35
+        for bb in ('1', '2'):
+            if int(r[f'accumulating_sites_boundary_{bb}']) > 0:
+                k = (r['m'], r['seed'], bb, {'0': 'largest_radius_with_sink_along', '60': 'largest_radius_with_sink_across'}[r['lens_azimuth_deg']])
+                new[k] = max(new.get(k, 0), float(r['loop_radius_deg']))
+    for r in Rr:
+        for key in ('largest_radius_with_sink_along', 'largest_radius_with_sink_across'):
+            r[key] = max(float(r[key]), new.get((r['m'], r['seed'], r['boundary'], key), 0))
     for key, col, mk, lab, off in (('largest_radius_with_sink_along', GREY, 'o', 'transport along', -0.55), ('largest_radius_with_sink_across', IND, 's', 'transport across', 0.55)):
         cnt = {}
         for r in Rr:
@@ -236,7 +244,7 @@ def fig6():
         for (t, y), v in sorted(cnt.items()):
             k = len(v); xs = t + off + 0.5 * (np.arange(k) - (k - 1) / 2) * (1 if off > 0 else -1) * 0; ys = y + 1.7 * (np.arange(k) - (k - 1) / 2)
             a.plot(np.full(k, t + off), ys, mk, ms=2.6, color=col, mew=0, label=lab if first else None); first = False
-    a.set_xlim(3, 31); a.set_ylim(9, 58); a.set_xticks([5, 10, 15, 20, 25, 30]); a.set_yticks([15, 25, 35, 45]); a.set_xlabel('tilt angle (deg)', labelpad=1); a.set_ylabel(r'largest $\varrho$ with a sink (deg)', labelpad=1)
+    a.set_xlim(3, 31); a.set_ylim(9, 64); a.set_xticks([5, 10, 15, 20, 25, 30]); a.set_yticks([15, 25, 35, 45, 55]); a.set_xlabel('tilt angle (deg)', labelpad=1); a.set_ylabel(r'largest $\varrho$ with a sink (deg)', labelpad=1)
     a.legend(loc='upper left', fontsize=7, handletextpad=0.2, borderaxespad=0.1, labelspacing=0.2, ncols=2, columnspacing=0.8); a.set_title('(c)', pad=3, loc='left')
     return fig
 

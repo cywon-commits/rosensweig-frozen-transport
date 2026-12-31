@@ -88,4 +88,15 @@ chk('Lambda 0.1: stalled per loop at 64 deg, max (< 0.001)', 0.0007, rng('0.1', 
 v = [float(r['stalled_per_loop_last5']) for r in S if r['interactions'] == '0.3']
 chk('Lambda 0.3: stalled per loop min (%)', 4, 100 * min(v), 0.5); chk('Lambda 0.3: stalled per loop max (%)', 15, 100 * max(v), 0.5)
 chk('Lambda 0.3: permanently stalled, max', 0, max(float(r['permanently_stalled']) for r in S if r['interactions'] == '0.3'), 0)
+# Sec. VIII E
+B = rows('boundary_flux_large_loops.csv'); far = [r for r in B if abs(float(r['loop_radius_deg']) - float(r['second_lens_enters_at_deg'])) > 2]
+dev = lambda r: sorted(abs(abs(float(r[k])) - float(r['rule_gain_per_period_per_loop'])) for k in ('gain_boundary_1', 'gain_boundary_2'))
+chk('boundary runs', 392, len(B), 0); chk('runs with no lens within 2 deg of the loop', 304, len(far), 0)
+chk('gain = integer at one boundary', 304, sum(dev(r)[0] < 1e-9 for r in far), 0); chk('gain = integer at both boundaries', 285, sum(dev(r)[1] < 1e-9 for r in far), 0)
+chk('largest step error in grains (a)', 0.03, max(max(float(r['step_error_A']), float(r['step_error_B'])) for r in far), 5e-3)
+for rho in (50, 56):
+    chk(f'boundaries with accumulating sinks at {rho} deg (runs)', 0, sum(int(r['accumulating_sites_boundary_1']) + int(r['accumulating_sites_boundary_2']) > 0 for r in B if int(r['loop_radius_deg']) == rho), 0)
+for m, lo, hi in ((3, 0.5, None), (16, None, 2)):
+    ph = math.atan(r3 / (2 * m + 1)); g = (m - 1) * math.sin(ph) * 2 / r3
+    chk(f'gain per a, m = {m}, across (x2 along)', lo if lo else hi / 2, g, 0.1)
 print('\n' + ('all checks passed' if not bad else f'{bad} differences'))

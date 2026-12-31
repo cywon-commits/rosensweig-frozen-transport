@@ -223,6 +223,7 @@ scripts/45_vacancies_dipolar_tolerance.py data/vacancies_dipolar_tolerance.csv: 
 scripts/46_soft_arc_passage.py            data/soft_arc_passage.csv: a grain under a large loop that passes close to a lens (~8 min)
 scripts/47_boundary_flux_large_loops.py   data/boundary_flux_large_loops.csv: gain of tilt boundaries against the jump of the transport vector; loops of 45-56 deg (relax | run | table; ~17 min)
 scripts/48_boundary_second_lens_loop.py   data/boundary_second_lens_loop.csv: tilt boundaries under the loop around the lens at 120 deg (run | table; ~12 min)
+scripts/49_two_array_boundary_model.py    data/two_array_boundary_model*.csv, two_array_fit_m4.csv: tilt wall as two arrays of dislocations (test | run ~50 min | table | fit ~8 min)
 paper/check_numbers.py             numbers quoted in the manuscript against closed forms and data (~1 s)
 paper/figures/make_figures.py      figures of the paper from data/
 scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)

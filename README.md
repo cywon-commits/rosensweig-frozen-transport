@@ -193,6 +193,14 @@ Companion repositories: [`rosensweig-lattice-dynamics`](https://github.com/cywon
 50. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Planted nuclei.
 51. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* $k$ enters through the non-resonant harmonics.
 52. *(moved to [`hexagon-single-crystal-threshold`](https://github.com/cywon-commits/hexagon-single-crystal-threshold))* Why about 12 $\xi$ (attempt, not a derivation).
+53. **Counting lenses on a polycrystal.** A circle of radius $\varrho$ moves a grain of orientation $\theta$ by the sum of the
+    lattice vectors of the lenses it encloses, $|\theta+60°n|<\varrho$: steps 0, $a$, $\sqrt3a$, $2a$. For uniform orientations the mean
+    drift is $(6a/\pi)\sin\varrho$, i.e. $3a/\pi^2$ per unit length of the field path at every radius (this is the flat gain of 40).
+    Three KZ patterns remade with the corrected time step, 28–68 deg (`scripts/42_kz_scan_seeds.py`, `43_kz_scan_per_grain.py`):
+    94 % of the colloids inside grains follow the rule in the first loop; late drift / rule = 0.90–1.02 (no interactions) and
+    0.96–1.01 ($\Lambda=0.1$) for $\varrho\ge32°$, 0.70–0.80 at $\Lambda=0.3$. At 28 deg only 5–7 % of the colloids sit in grains without a
+    lens, yet the drift is 0.31–0.49 of the rule: blocked grains act as walls. `data/kz_radius_scan.csv` and `big_loops.csv` (39, 40)
+    used the patterns made before the correction; seed 0 agrees with the new runs within a few per cent.
 
 The derivations are in [`notes/theory.md`](notes/theory.md) and, from result 31 on, [`notes/theory_cores_fronts.md`](notes/theory_cores_fronts.md) (Korean).
 
@@ -208,6 +216,8 @@ scripts/03_induced_pump.py         fig3, data/lens_loops.csv (~20 s)
 scripts/39_loehr_fence_check.py    data/loehr_fence_check.csv: remanent limit vs Loehr 2016, Eqs. (7)-(9) (~10 s)
 scripts/40_paper_fig12_data.py     data/paper_borders.csv, paper_minima_count.csv: fold borders of the cap and the lenses (~2.5 min)
 scripts/41_paper_trajectories.py   data/paper_trajectories.csv: lens loops and vertical-plane rotations (~15 s)
+scripts/42_kz_scan_seeds.py        data/kz_scan_seeds.csv: loop radius 28-68 deg on three KZ patterns, none / Lambda 0.1 / 0.3 (fields | run | table; ~1 h 50 min on two cores)
+scripts/43_kz_scan_per_grain.py    data/kz_lens_rule_*.csv: lens-counting rule per grain and mean drift (~15 s)
 paper/figures/make_figures.py      figures of the paper from data/
 scripts/04_dislocation_sink.py     fig4, data/dislocation_core_counts.csv (~4 min)
 scripts/05_robustness.py           data/robustness.csv (~3 min)
@@ -269,7 +279,7 @@ python scripts/01_control_space_maps.py   # each script is independent and deter
 **Correction of 2026-12-28.** The time-step coefficient of `src/frt/sh.py` and script 29 was computed in single precision; in 512² boxes a few modes on the
 critical ring did not grow. It is fixed. Checked with the corrected code: the relaxed bicrystals and dislocation cores keep their cones (median shift
 about 1 % of the lattice constant or less), and the uniform ramps at $g_2=1$ keep their defect fractions within the scatter between seeds. The transport runs on ramped
-patterns were not repeated.
+patterns were not repeated, except the loop-radius scan (result 53, `scripts/42_kz_scan_seeds.py`).
 
 ## Conventions
 

@@ -8,7 +8,7 @@
 \newcommand{\Gh}{\hat{\bm G}}
 \newcommand{\RP}{\mathbb{RP}^2}
 
-% DRAFT v4 (2026-12-31): title, abstract, Secs. I-VII written; Secs. VIII-X are outlines (see plan.md).
+% DRAFT v5 (2026-12-31): title, abstract, Secs. I-VIII written; Secs. IX-X and the appendix are outlines (see plan.md).
 
 \begin{document}
 
@@ -751,9 +751,126 @@ These results are for one dislocation and one or a few realizations of the occup
 Their consequence for a pattern with many defects is examined in the next section.
 
 \section{Grain boundaries and polycrystals}\label{sec:poly}
-% Figs. 6, 7. R8, R30, R37-R40. Low-angle boundary = line sink; sites and windows of closed boundaries;
-% transport on Kibble-Zurek polycrystals versus loop radius; reference to the single-crystal threshold [won_threshold].
-[To be written.]
+
+A lattice that grows from the flat state at many places at once consists of grains, and most of its defects lie in the boundaries between them~\cite{won_threshold}.
+A boundary acts on the transport in two ways, which belong to the two descriptions of a boundary: as a row of dislocations it is a line of sinks, and as a jump of the lattice orientation it moves the lenses of one grain away from those of the other.
+
+\subsection{Low-angle boundary: a line sink}
+
+A boundary of small misorientation $\theta$ is a row of dislocations of Burgers vector $\bm b$ with the spacing $d=|\bm b|/[2\sin(\theta/2)]$.
+By Eq.~\eqref{eq:sink} it absorbs
+\begin{equation}
+\frac{dN}{d(\text{loop})\,d\ell}=f\,\frac{(\bm b\times\bm D)\cdot\hat{\bm z}}{A_c\,d}
+\label{eq:linesink}
+\end{equation}
+colloids per loop and unit length.
+This is the difference between the numbers of rows that the two grains bring to a unit length of the boundary, as it must be, because rows end at cores and nowhere else.
+For four dislocations with $\bm b=\bm a_1$ at a spacing of $5a$ and $\bm D=\bm a_2$, the number of colloids within $a$ of the cores grows from 15 to 63 in twelve loops, by four in every loop [Fig.~\ref{fig:gb}(a)].
+For $\bm D\parallel\bm b$ the same number stays between 12 and 20, and the boundary is transparent.
+
+\subsection{High-angle boundary: an orientation filter}
+
+The lenses belong to the lattice and turn with it.
+In a grain that is rotated by $\theta$ they lie at the azimuths $\theta+n\,60^\circ$.
+A loop of radius $\varrho<30^\circ$ around a lens of the first grain therefore encloses no lens of the second grain if $\varrho<|\theta|$, with $\theta$ reduced to the interval from $-30^\circ$ to $30^\circ$.
+The second grain is then at rest, and the colloids that the first grain delivers stop at the boundary.
+For two grains that are blended over a width of $0.5a$ and a loop of $6^\circ$, the fraction of colloids that cross the boundary is $0.93$, $0.73$, $0.55$, and $0.43$ of its value without misorientation for $\theta=2^\circ$, $3^\circ$, $4^\circ$, and $5^\circ$, and it is zero for all $\theta\ge6^\circ$ that we tested [Fig.~\ref{fig:gb}(b)].
+The decrease below the edge comes from the blended zone, in which the pattern is that of neither grain.
+A small loop is thus selective: it moves the grains of one orientation, within $\pm\varrho$, and no others.
+This can be used to read the orientations of the grains of a frozen pattern from the motion of the colloids, and it must be avoided if the whole pattern is to transport.
+
+\subsection{Relaxed tilt boundaries}
+
+A boundary of large angle is not a row of separate cores, and Sec.~\ref{sec:core} does not apply to it as it stands.
+We relaxed symmetric tilt bicrystals of seven tilt angles between $6.0^\circ$ and $27.8^\circ$ with the Swift--Hohenberg equation of Appendix~\ref{app:numerics}, 28 boundaries in all, and drove non-interacting colloids with loops of $15^\circ$ to $45^\circ$ in steps of $5^\circ$.
+If the transport runs along the boundary, the largest radius at which a boundary holds an accumulating sink is $15^\circ$ to $30^\circ$, and all 28 boundaries are free of sinks from $35^\circ$ [Fig.~\ref{fig:gb}(c)].
+If the transport crosses the boundary, 23 boundaries are free of sinks from $30^\circ$.
+The other five hold one accumulating sink per period at every radius up to $45^\circ$, the largest that we tested, which no isolated core does (Sec.~\ref{sec:core}).
+The same tilt, $21.8^\circ$, is closed in one relaxed structure and open in another.
+A boundary has several sites per period, each of which is a sink over its own range of radii, and in the closed boundaries these ranges overlap.
+We have not found what separates the two kinds: neither the symmetry of the boundary (mirror or glide) nor its energy does, and a drive that is sixteen times slower changes nothing.
+We report this as an open question.
+Opening by the loop radius is therefore a rule for dislocations and for most boundaries, and not for all.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig6_boundaries.pdf}
+\caption{\label{fig:gb}
+Grain boundaries.
+(a) Colloids within $a$ of the cores of a row of four dislocations, $\bm b=\bm a_1$, against the number of lens loops of $6^\circ$; the line is Eq.~\eqref{eq:linesink} at $f=1$.
+(b) Transmission of a lens loop of $6^\circ$ through a boundary of misorientation $\theta$, relative to $\theta=0$; the dashed line is $\theta=\varrho$.
+(c) Largest loop radius at which a relaxed symmetric tilt boundary holds an accumulating sink, for transport along and across the boundary; four boundaries per tilt angle, equal values stacked.
+The largest radius tested is $45^\circ$.}
+\end{figure*}
+
+\subsection{Polycrystals: counting lenses}\label{sec:count}
+
+In a pattern of many grains the loop cannot be centered on a lens of every grain.
+What a given loop does in each grain follows from the lenses that it encloses.
+All circles around one lens that enclose no other lens transport by the same vector (Sec.~\ref{sec:pump}), and the transport vectors of the three lenses are lattice vectors at $60^\circ$ to one another.
+Translations commute, so that a loop around several lenses transports by the sum of their vectors.
+For the induced pattern, a circle of radius $\varrho<90^\circ$ around the azimuth $0$ on the equator therefore moves the colloids of a grain of orientation $\theta$ by
+\begin{equation}
+\bm D(\theta)=a\sum_{n:\,|\theta+n\,60^\circ|<\varrho}\hat{\bm e}(\theta+n\,60^\circ)
+\label{eq:count}
+\end{equation}
+per loop, where $\hat{\bm e}(\gamma)=(-\sin\gamma,\cos\gamma)$ and the size of the lenses has been neglected against $\varrho$.
+The step is $0$, $a$, $\sqrt3\,a$, or $2a$ for no, one, two, or three enclosed lenses.
+Below $30^\circ$ the grains with $|\theta|>\varrho$ are at rest, which is the filter of the preceding subsection, and from $30^\circ$ on every grain moves.
+
+If the grains have all orientations with equal weight, the lenses are uniformly distributed in azimuth, one per $60^\circ$.
+A lens at the azimuth $\gamma$ contributes $a\cos\gamma$ along the mean direction, and the mean displacement per loop is
+\begin{equation}
+\langle D\rangle=\frac{3a}{\pi}\int_{-\varrho}^{\varrho}\cos\gamma\,d\gamma=\frac{6a}{\pi}\sin\varrho .
+\label{eq:meandrift}
+\end{equation}
+The length of the loop on the unit sphere is $2\pi\sin\varrho$.
+The displacement per unit length of the path of the field is therefore $3a/\pi^2$ for every radius.
+A larger loop does not transport faster for a given rate of change of the field.
+What it changes is the number of grains that move and, as shown below, the number of colloids that are lost.
+
+We tested Eqs.~\eqref{eq:count} and \eqref{eq:meandrift} on patterns that contain the defects of a fast quench.
+The Swift--Hohenberg model of Appendix~\ref{app:numerics} was ramped through its threshold at the rate $\mu=10^{-3}$, in three realizations of the noise.
+Each pattern has about 3500 peaks, of which $17$ to $18\%$ have five or seven neighbors, and the orientation is correlated over $3.0a$ to $3.6a$.
+The colloid energy of the induced pattern was computed from all Fourier components of the height.
+The colloids occupy $75\%$ of the minima and are driven by 20 loops of radius $28^\circ$ to $68^\circ$.
+
+Without interactions and in the first loop, before the colloids have rearranged, $94\%$ of the colloids in the interior of grains move by the vector of Eq.~\eqref{eq:count} to within $0.3a$.
+The median step is $1.00a$ to $1.01a$ in the grains with one enclosed lens, $1.66a$ to $1.74a$ with two, and $1.95a$ to $2.00a$ with three [Fig.~\ref{fig:poly}(a)].
+The mean displacement per loop over the last ten loops is $0.90$ to $1.02$ times the mean of Eq.~\eqref{eq:count} over the measured orientations for all radii from $32^\circ$, and the latter is $0.96$ to $1.05$ times Eq.~\eqref{eq:meandrift} [Fig.~\ref{fig:poly}(b)].
+
+At $28^\circ$ the result is different.
+Only $5$ to $7\%$ of the colloids lie in grains that enclose no lens, but the displacement is $0.31$ to $0.49$ of the prediction, and $45$ to $57\%$ of the colloids do not move at all in the last ten loops.
+The grains at rest act as walls, and the colloids that the other grains deliver collect in front of them.
+A few blocked grains thus stop about half of the pattern, and a loop for a polycrystal must have $\varrho>30^\circ$.
+
+Beyond $30^\circ$ the colloids that stall are those at the sinks of the boundaries, and their number falls with the radius, as the results for single cores and for boundaries lead one to expect.
+The fraction of colloids that move less than $a/2$ in a loop is $0.07$ to $0.14$ at $32^\circ$, $0.015$ to $0.027$ at $40^\circ$, and below $0.005$ from $48^\circ$ [Fig.~\ref{fig:poly}(c)].
+The colloids that pass a sink without interactions do so stacked on one another, however, and the density becomes more uneven beyond $44^\circ$ [Fig.~\ref{fig:poly}(d)].
+
+With excluded volume and dipoles of strength $\Lambda=0.1$ no colloid is stalled permanently at any radius from $32^\circ$ in any of the three patterns.
+The stalled fraction per loop falls from $0.05$ to $0.08$ at $32^\circ$ to about $0.009$ at $40^\circ$ and to less than $0.001$ at $64^\circ$, and the displacement is $0.96$ to $1.01$ times the prediction from the measured orientations.
+At $28^\circ$ the dipoles restore most of the transport, to $0.84$ to $0.86$ of the prediction, presumably by the sideways hops that empty the queue at a single sink (Sec.~\ref{sec:int}); we have not followed the colloids at the blocked grains.
+At $\Lambda=0.3$, which is the bulk tolerance of the best loop on a perfect lattice (Sec.~\ref{sec:int}), the transport does not collapse.
+The displacement is $0.70$ of Eq.~\eqref{eq:meandrift} at $40^\circ$ and $0.80$ at $60^\circ$, between $4$ and $15\%$ of the colloids miss a step in each loop, none is stalled permanently, and the density stays nearly as uniform as at the start.
+In a polycrystal some grain always has a lens close to the loop, where its traps are soft, and Eq.~\eqref{eq:kmin} would predict the failure of that grain at small $\Lambda$.
+We do not see it: the stalled fraction varies smoothly with $\Lambda$ and with the radius.
+A grain is a few lattice constants wide, and the soft mode of the perfect lattice may not fit into it; we have not tested this explanation.
+
+The loop that we recommend for a quenched pattern is therefore a large one, $\varrho\approx40^\circ$ to $60^\circ$, together with a moderate dipolar repulsion and an occupancy below one.
+Its advantage lies in the reliability and not in the speed, by Eq.~\eqref{eq:meandrift}.
+The remaining loss is tied to the boundaries, and the direct remedy is a pattern without them, for which the conditions of growth are given in Ref.~\cite{won_threshold}.
+These results are for one ramp rate, one occupancy, 20 loops, and three patterns of about 3500 peaks, and the patterns are those of a model equation and not of a ferrofluid surface.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig7_polycrystal.pdf}
+\caption{\label{fig:poly}
+Transport on quenched polycrystals.
+(a) Length of the first step of every colloid in the interior of a grain against the orientation of the grain, for loops of three radii and no interactions; the lines are Eq.~\eqref{eq:count}.
+(b) Mean displacement per loop over the last ten of 20 loops against the loop radius, without interactions and with excluded volume and dipoles of strength $\Lambda$; the line is Eq.~\eqref{eq:meandrift}.
+(c) Fraction of colloids that move less than $a/2$ in a loop, in the last five loops; values below $3\times10^{-4}$ are drawn at that value.
+(d) Variation of the density after 20 loops, the standard deviation of the number of colloids in $8\times8$ cells divided by its mean; the dashed line is the initial value.
+In (b)--(d) the symbols are means over three patterns and the bars their full range.}
+\end{figure*}
 
 \section{Discussion}\label{sec:discussion}
 % Materials (blocked versus superparamagnetic particles; coercivity; kappa), length scales, proposed measurements (1-3 of notes Sec. 4),

@@ -213,8 +213,83 @@ def fig5():
     return fig
 
 
+def fig6():
+    """grain boundaries: line sink, orientation filter, relaxed tilt boundaries"""
+    W, H = TEXTW, 2.30; fig = plt.figure(figsize=(W, H)); y0, ph, pw = 0.42, 1.56, 1.72; x0 = [0.50, 2.80, 5.10]; OR = '#E69F00'
+    ax = [fig.add_axes([x / W, y0 / H, pw / W, ph / H]) for x in x0]
+    # (a) low-angle boundary: colloids within a of the four cores
+    a = ax[0]; Rr = rd('grain_boundary_line_sink.csv'); n = np.array([int(r['loop']) for r in Rr]); c2 = np.array([int(r['D=a2']) for r in Rr]); c1 = np.array([int(r['D=a1 (parallel to b)']) for r in Rr])
+    a.plot(n, c2[0] + 4 * n, color=INK, lw=0.9, label='four per loop'); a.plot(n, c2, 'o', ms=3.8, color=IND, mew=0, label=r'$\mathbf{D}=\mathbf{a}_2$'); a.plot(n, c1, '^', ms=3.8, color=GREY, mew=0, label=r'$\mathbf{D}\parallel\mathbf{b}$')
+    a.set_xlim(-0.6, 12.6); a.set_ylim(0, 70); a.set_xticks([0, 4, 8, 12]); a.set_yticks([0, 20, 40, 60]); a.set_xlabel('loops', labelpad=1); a.set_ylabel('colloids at the cores', labelpad=1)
+    a.legend(loc='upper left', fontsize=7, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.2, handlelength=1.4); a.set_title('(a)', pad=3, loc='left')
+    # (b) high-angle boundary: transmission of a 6 deg lens loop
+    a = ax[1]; Rr = rd('grain_boundary_transmission.csv'); th = np.array([float(r['misorientation_deg']) for r in Rr]); tr = np.array([float(r['relative_to_theta0']) for r in Rr])
+    a.axvline(6, color=GREY, lw=0.6, ls=(0, (4, 3))); a.plot(th, tr, 'o-', ms=3.8, color=IND, mew=0, lw=0.7); a.text(6.8, 0.93, r'$\theta=\varrho$', ha='left', va='center', fontsize=8, color=GREY)
+    a.set_xlim(-1, 31); a.set_ylim(-0.05, 1.08); a.set_xticks([0, 10, 20, 30]); a.set_yticks([0, 0.5, 1]); a.set_xlabel(r'misorientation $\theta$ (deg)', labelpad=1); a.set_ylabel('relative transmission', labelpad=1); a.set_title('(b)', pad=3, loc='left')
+    # (c) relaxed tilt boundaries: largest loop radius at which a boundary still holds a sink
+    a = ax[2]; Rr = rd('boundary_structures.csv')
+    for key, col, mk, lab, off in (('largest_radius_with_sink_along', GREY, 'o', 'transport along', -0.55), ('largest_radius_with_sink_across', IND, 's', 'transport across', 0.55)):
+        cnt = {}
+        for r in Rr:
+            cnt.setdefault((float(r['tilt_deg']), float(r[key])), []).append(1)
+        first = True
+        for (t, y), v in sorted(cnt.items()):
+            k = len(v); xs = t + off + 0.5 * (np.arange(k) - (k - 1) / 2) * (1 if off > 0 else -1) * 0; ys = y + 1.7 * (np.arange(k) - (k - 1) / 2)
+            a.plot(np.full(k, t + off), ys, mk, ms=2.6, color=col, mew=0, label=lab if first else None); first = False
+    a.set_xlim(3, 31); a.set_ylim(9, 58); a.set_xticks([5, 10, 15, 20, 25, 30]); a.set_yticks([15, 25, 35, 45]); a.set_xlabel('tilt angle (deg)', labelpad=1); a.set_ylabel(r'largest $\varrho$ with a sink (deg)', labelpad=1)
+    a.legend(loc='upper left', fontsize=7, handletextpad=0.2, borderaxespad=0.1, labelspacing=0.2, ncols=2, columnspacing=0.8); a.set_title('(c)', pad=3, loc='left')
+    return fig
+
+
+def fig7():
+    """transport on quenched polycrystals: the lens-counting rule and the loop radius"""
+    W, H = TEXTW, 2.30; fig = plt.figure(figsize=(W, H)); y0, ph, pw = 0.42, 1.56, 1.22; x0 = [0.50, 2.24, 3.98, 5.72]; OR, PU = '#E69F00', '#882255'
+    # (a) first step against the grain angle, three radii
+    hh = ph / 3
+    for i, rho in enumerate((68, 44, 28)):
+        a = fig.add_axes([x0[0] / W, (y0 + i * hh) / H, pw / W, (hh - 0.035) / H]); d = np.loadtxt(DATA / f'kz_lens_rule_colloids_r{rho}.csv', delimiter=',', skiprows=1); d = d[d[:, 3] > 0.8]
+        a.plot(d[:, 2], np.hypot(d[:, 4], d[:, 5]), '.', ms=1.6, color=IND, mew=0, alpha=0.5, rasterized=True)
+        t = np.linspace(-30, 30, 1201); nl = sum((np.abs(t + 60 * k) < rho).astype(int) for k in (-1, 0, 1)); a.plot(t, np.array([0, 1, np.sqrt(3), 2])[nl], color=INK, lw=0.7)
+        a.set_xlim(-31, 31); a.set_ylim(-0.25, 2.45); a.set_yticks([0, 1, 2]); a.set_xticks([-30, -15, 0, 15, 30]); a.text(0.97, 0.10 if rho > 30 else 0.80, rf'${rho}^\circ$', transform=a.transAxes, ha='right', va='bottom' if rho > 30 else 'top', fontsize=7)
+        if i:
+            a.set_xticklabels([])
+        else:
+            a.set_xlabel(r'grain angle $\theta$ (deg)', labelpad=1)
+        if i == 1:
+            a.set_ylabel(r'first step / $a$', labelpad=1)
+        if i == 2:
+            a.set_title('(a)', pad=3, loc='left')
+    ax = [fig.add_axes([x / W, y0 / H, pw / W, ph / H]) for x in x0[1:]]
+    Rr = rd('kz_scan_seeds.csv'); CASES = (('none', IND, 'o', 'none'), ('0.1', OR, 's', r'$\Lambda=0.1$'), ('0.3', PU, '^', r'$\Lambda=0.3$'))
+
+    def series(lam, key):
+        out = []
+        for rho in sorted({float(r['loop_radius_deg']) for r in Rr if r['interactions'] == lam}):
+            v = [float(r[key]) for r in Rr if r['interactions'] == lam and float(r['loop_radius_deg']) == rho]; out.append((rho, np.mean(v), min(v), max(v)))
+        return np.array(out).reshape(-1, 4)
+    # (b) drift
+    a = ax[0]; rr = np.linspace(20, 72, 300); s = np.pi / 6; q = np.radians(rr)
+    a.plot(rr, 6 / np.pi * np.sin(q), color=INK, lw=0.9, label=r'$(6/\pi)\sin\varrho$')
+    for lam, col, mk, lab in CASES:
+        v = series(lam, 'drift_over_a_per_loop_last10'); a.errorbar(v[:, 0], v[:, 1], yerr=[v[:, 1] - v[:, 2], v[:, 3] - v[:, 1]], fmt=mk, ms=3.2, color=col, mew=0, lw=0.7, capsize=0, label=lab)
+    a.set_xlim(24, 72); a.set_ylim(0, 2.0); a.set_xticks([30, 45, 60]); a.set_yticks([0, 0.5, 1, 1.5, 2]); a.set_xlabel(r'loop radius $\varrho$ (deg)', labelpad=1); a.set_ylabel(r'drift per loop / $a$', labelpad=1)
+    a.legend(loc='lower right', fontsize=7, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.2, handlelength=1.2); a.set_title('(b)', pad=3, loc='left')
+    # (c) stalled share per loop
+    a = ax[1]
+    for lam, col, mk, lab in CASES:
+        v = series(lam, 'stalled_per_loop_last5'); fl = 3e-4; a.errorbar(v[:, 0], np.maximum(v[:, 1], fl), yerr=[np.maximum(v[:, 1], fl) - np.maximum(v[:, 2], fl), np.maximum(v[:, 3], fl) - np.maximum(v[:, 1], fl)], fmt=mk + '-', ms=3.2, color=col, mew=0, lw=0.7, capsize=0)
+    a.set_yscale('log'); a.set_xlim(24, 72); a.set_ylim(2e-4, 1.5); a.set_xticks([30, 45, 60]); a.set_yticks([1e-3, 1e-2, 1e-1, 1]); a.set_yticklabels(['0.001', '0.01', '0.1', '1']); a.set_xlabel(r'loop radius $\varrho$ (deg)', labelpad=1); a.set_ylabel('stalled share per loop', labelpad=1); a.set_title('(c)', pad=3, loc='left')
+    # (d) non-uniformity of the density after 20 loops
+    a = ax[2]
+    for lam, col, mk, lab in CASES:
+        v = series(lam, 'density_cv_after_20_loops'); a.errorbar(v[:, 0], v[:, 1], yerr=[v[:, 1] - v[:, 2], v[:, 3] - v[:, 1]], fmt=mk + '-', ms=3.2, color=col, mew=0, lw=0.7, capsize=0)
+    v0 = [float(r['density_cv_start']) for r in Rr]; a.axhline(np.mean(v0), color=GREY, lw=0.6, ls=(0, (4, 3)))
+    a.set_xlim(24, 72); a.set_ylim(0, 0.8); a.set_xticks([30, 45, 60]); a.set_yticks([0, 0.2, 0.4, 0.6, 0.8]); a.set_xlabel(r'loop radius $\varrho$ (deg)', labelpad=1); a.set_ylabel('density variation', labelpad=1); a.set_title('(d)', pad=3, loc='left')
+    return fig
+
+
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['1', '2', '3', '4', '5']
-    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation'), '4': (fig4, 'fig4_core'), '5': (fig5, 'fig5_interactions')}.items():
+    which = sys.argv[1:] or ['1', '2', '3', '4', '5', '6', '7']
+    for k, (f, name) in {'1': (fig1, 'fig1_control_space'), '2': (fig2, 'fig2_pump_step'), '3': (fig3, 'fig3_dislocation'), '4': (fig4, 'fig4_core'), '5': (fig5, 'fig5_interactions'), '6': (fig6, 'fig6_boundaries'), '7': (fig7, 'fig7_polycrystal')}.items():
         if k in which:
             save(f(), name)
